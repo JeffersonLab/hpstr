@@ -9,8 +9,21 @@
 ClassImp(Track)
 
 Track::Track()
-    : TObject() { 
+    : TObject() {
+    memset(isolation_, 0, sizeof(isolation_));
+    for (int i = 0; i < 14; ++i) lambda_kinks_[i] = phi_kinks_[i] = -999.;
+    resetHitLevel();
     }
+
+void Track::resetHitLevel() {
+    for (int i = 0; i < 14; ++i) {
+        ub_res_[i] = ub_res_var_[i] = ub_pred_var_[i] = -999.0;
+        gbl_res_[i] = gbl_res_var_[i] = -999.0;
+        hit_time_[i] = hit_rawcharge_[i] = -999.0;
+        hit_nstrips_[i] = -999;
+    }
+    shared_hit_mask_ = 0;
+}
 
 //TODO Fix particle->track->tracker hits relation. If Track is object of Particle then tracker_hits in on the stack and delete make it crash?
 Track::~Track() {
@@ -24,8 +37,9 @@ void Track::Clear(Option_t* /* option */) {
     TObject::Clear();
     //if (tracker_hits_) 
     //   tracker_hits_->Delete();
-    memset(isolation_, 0, sizeof(isolation_)); 
-    n_hits_ = 0; 
+    memset(isolation_, 0, sizeof(isolation_));
+    n_hits_ = 0;
+    resetHitLevel();
 }
 
 void Track::setTrackParameters(double d0, double phi0, double omega,

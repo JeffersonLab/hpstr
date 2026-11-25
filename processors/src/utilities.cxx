@@ -1,6 +1,7 @@
 #include "utilities.h"
 
 #include <algorithm>
+#include <cmath>
 #include <memory>
 /*
    void utils::buildTrackCollection(std::vector<Track*>& tracks,
@@ -1054,4 +1055,85 @@ void utils::debug_target_projection(double target_pos, Vertex* vtx) {
               << " py/pz=" << p.Y()/p.Z() << ")" << std::endl;
     std::cout << "[tgt_proj_debug] delta  : dx=" << (manual_x - lcio_x)
               << " dy=" << (manual_y - lcio_y) << std::endl;
+}
+
+int utils::kfMillepedeToLayer(int millepedeID) {
+    if (millepedeID >= 1 && millepedeID <= 8) return millepedeID - 1;
+    if (millepedeID >= 9 && millepedeID <= 20) {
+        int k = millepedeID - 9;
+        return 8 + 2 * (k / 4) + (k % 2);
+    }
+    return -1;
+}
+
+std::unique_ptr<UTIL::LCRelationNavigator> utils::optionalNavigator(Event* event, const std::string& name) {
+    if (name.empty()) return nullptr;
+    try {
+        return std::make_unique<UTIL::LCRelationNavigator>(event->getLCCollection(name.c_str()));
+    } catch (EVENT::DataNotAvailableException&) {
+        return nullptr;
+    }
+}
+
+namespace {
+// The single GenericObject related to a track through a navigator (from-object = data, to = track).
+IMPL::LCGenericObjectImpl* relatedData(UTIL::LCRelationNavigator* nav, EVENT::Track* lc_track) {
+    if (!nav) return nullptr;
+    EVENT::LCObjectVec objs = nav->getRelatedFromObjects(lc_track);
+    if (objs.size() != 1) return nullptr;
+    return static_cast<IMPL::LCGenericObjectImpl*>(objs.at(0));
+}
+}  // namespace
+
+void utils::fillKalmanHitLevel(EVENT::Track* lc_track, Track* track,
+                               UTIL::LCRelationNavigator* xKinkNav, UTIL::LCRelationNavigator* zKinkNav,
+                               UTIL::LCRelationNavigator* resNav, UTIL::LCRelationNavigator* intNav,
+                               UTIL::LCRelationNavigator* gblResNav) {
+    // Kinks: per hit, keyed by millepede ID.
+    for (bool isX : {true, false}) {
+        auto* k = relatedData(isX ? xKinkNav : zKinkNav, lc_track);
+        if (!k) continue;
+        int nHitsK = k->getNInt() - 1;  // last int is the tracker volume
+        for (int i = 0; i < nHitsK && i < k->getNDouble(); ++i) {
+            int layer = kfMillepedeToLayer(k->getIntVal(i));
+            if (layer < 0) continue;
+            if (isX) track->setPhiKink(layer, k->getDoubleVal(i));
+            else     track->setLambdaKink(layer, k->getDoubleVal(i));
+        }
+    }
+
+    // Unbiased residuals: per hit, keyed by millepede ID.
+    if (auto* r = relatedData(resNav, lc_track)) {
+        int nRes = r->getNInt() - 1;  // last int is the tracker volume
+        for (int i = 0; i < nRes && i < r->getNDouble() && i < r->getNFloat(); ++i) {
+            int layer = kfMillepedeToLayer(r->getIntVal(i));
+            if (layer < 0) continue;
+            track->setUnbiasedResidual(layer, r->getDoubleVal(i), r->getFloatVal(i));
+        }
+    }
+
+    // GBL unbiased residuals (KFGblUnbiasRes): same layout; var -1 = failed fit.
+    if (auto* g = relatedData(gblResNav, lc_track)) {
+        int nRes = g->getNInt() - 1;  // last int is the tracker volume
+        for (int i = 0; i < nRes && i < g->getNDouble() && i < g->getNFloat(); ++i) {
+            int layer = kfMillepedeToLayer(g->getIntVal(i));
+            if (layer < 0) continue;
+            track->setGblResidual(layer, g->getDoubleVal(i), g->getFloatVal(i));
+        }
+    }
+
+    // Unbiased prediction variance: one entry per layer 0-13 (holes included; -999 = no site,
+    // 666 = no intersection). Kept only on the sensors where the track has a hit.
+    if (auto* u = relatedData(intNav, lc_track)) {
+        std::vector<int> hitLayers = track->getHitLayers();
+        int nLay = u->getNInt() - 1;  // last int is the tracker volume
+        for (int i = 0; i < nLay && i < u->getNFloat(); ++i) {
+            int layer = u->getIntVal(i);
+            float var = u->getFloatVal(i);
+            if (layer < 0 || layer >= 14) continue;
+            if (std::find(hitLayers.begin(), hitLayers.end(), layer) == hitLayers.end()) continue;
+            if (!std::isfinite(var) || var < 0.f || var == 666.f) continue;
+            track->setUnbiasedPredVar(layer, var);
+        }
+    }
 }

@@ -326,6 +326,50 @@ class Track : public TObject {
          */
         double getPhiKink(const int layer) const { return phi_kinks_[layer]; }
 
+        /*
+         * Per-sensor hit-level quantities, indexed like hit_layers_ (sensor 0-13); -999 where the
+         * track has no hit on that sensor.
+         */
+
+        /** Kalman unbiased residual of the hit on this sensor and its variance (sigma_hit^2 + sigma_pred^2) */
+        void setUnbiasedResidual(const int layer, const float res, const float var) {
+            ub_res_[layer] = res;
+            ub_res_var_[layer] = var;
+        }
+        float getUnbiasedResidual(const int layer) const { return ub_res_[layer]; }
+        float getUnbiasedResidualVar(const int layer) const { return ub_res_var_[layer]; }
+
+        /** Variance of the unbiased prediction on this sensor, sigma_pred^2 ;
+         *  sigma_hit^2 = getUnbiasedResidualVar - getUnbiasedPredVar. */
+        void setUnbiasedPredVar(const int layer, const float var) { ub_pred_var_[layer] = var; }
+        float getUnbiasedPredVar(const int layer) const { return ub_pred_var_[layer]; }
+
+        /** GBL (with the Kalman kinks) unbiased residual of the hit on this sensor and its variance;
+         *  var -1 = GBL fit failed or degenerate hit. */
+        void setGblResidual(const int layer, const float res, const float var) {
+            gbl_res_[layer] = res;
+            gbl_res_var_[layer] = var;
+        }
+        float getGblResidual(const int layer) const { return gbl_res_[layer]; }
+        float getGblResidualVar(const int layer) const { return gbl_res_var_[layer]; }
+
+        /** Time, raw charge and strip multiplicity of the hit on this sensor. */
+        void setHitInfo(const int layer, const float time, const float rawcharge, const int nstrips) {
+            hit_time_[layer] = time;
+            hit_rawcharge_[layer] = rawcharge;
+            hit_nstrips_[layer] = nstrips;
+        }
+        float getHitTime(const int layer) const { return hit_time_[layer]; }
+        float getHitRawCharge(const int layer) const { return hit_rawcharge_[layer]; }
+        int getHitNStrips(const int layer) const { return hit_nstrips_[layer]; }
+
+        /** Bit s set: the hit on sensor s is also used by another track in the collection. */
+        void setSharedHitMask(const int mask) { shared_hit_mask_ = mask; }
+        int getSharedHitMask() const { return shared_hit_mask_; }
+
+        /** Set every per-sensor hit-level quantity back to its default (-999, mask 0). */
+        void resetHitLevel();
+
         /**
          * @returns True if the track is in the top SVT volume, false otherwise.
          */
@@ -452,7 +496,19 @@ class Track : public TObject {
         double lambda_kinks_[14];  
 
         /** Array used to store the phi kinks for each of the sensor layers. */
-        double phi_kinks_[14];  
+        double phi_kinks_[14];
+
+        /** Per-sensor hit-level quantities.
+         *  -999 = not set. */
+        float ub_res_[14];
+        float ub_res_var_[14];
+        float ub_pred_var_[14];
+        float gbl_res_[14];
+        float gbl_res_var_[14];
+        float hit_time_[14];
+        float hit_rawcharge_[14];
+        int hit_nstrips_[14];
+        int shared_hit_mask_{0};
 
         /** Track momentum. */
         double px_{-9999.}; 
@@ -480,7 +536,7 @@ class Track : public TObject {
         /** Reference to MC Particle. */
         TRef mcp_link_;
         
-        ClassDef(Track, 1);
+        ClassDef(Track, 2);
 }; // Track
 
 #endif // __TRACK_H__

@@ -1,5 +1,5 @@
 
-#include "TrackingProcessor.h" 
+#include "TrackingProcessor.h"
 #include "utilities.h"
 
 TrackingProcessor::TrackingProcessor(const std::string& name, Process& process)
@@ -27,6 +27,12 @@ void TrackingProcessor::configure(const ParameterSet& parameters) {
         trackStateLocation_      = parameters.getString("trackStateLocation",trackStateLocation_);
         useTrackerHits_          = parameters.getInteger("useTrackerHits",useTrackerHits_);
         bfield_                  = parameters.getDouble("bfield",bfield_);//this will overwrite the momentum; only use for pre-v3 slcio
+        kfXKinkRelCollLcio_      = parameters.getString("kfXKinkRelCollLcio", kfXKinkRelCollLcio_);
+        kfZKinkRelCollLcio_      = parameters.getString("kfZKinkRelCollLcio", kfZKinkRelCollLcio_);
+        kfUnbiasResRelCollLcio_  = parameters.getString("kfUnbiasResRelCollLcio", kfUnbiasResRelCollLcio_);
+        kfUnbiasIntRelCollLcio_  = parameters.getString("kfUnbiasIntRelCollLcio", kfUnbiasIntRelCollLcio_);
+        kfGblUnbiasResRelCollLcio_ = parameters.getString("kfGblUnbiasResRelCollLcio", kfGblUnbiasResRelCollLcio_);
+        saveHitInfo_             = parameters.getInteger("saveHitInfo", saveHitInfo_);
         
         //Residual plotting is done in this processor for the moment.
         doResiduals_             = parameters.getInteger("doResiduals",doResiduals_);
@@ -142,7 +148,14 @@ bool TrackingProcessor::process(IEvent* ievent) {
         SharedHitsLy0[itrack] = false;
         SharedHitsLy1[itrack] = false;
     }
-    
+
+    // Optional per-sensor Kalman quantities.
+    auto xKinkNav = utils::optionalNavigator(event, kfXKinkRelCollLcio_);
+    auto zKinkNav = utils::optionalNavigator(event, kfZKinkRelCollLcio_);
+    auto resNav   = utils::optionalNavigator(event, kfUnbiasResRelCollLcio_);
+    auto intNav   = utils::optionalNavigator(event, kfUnbiasIntRelCollLcio_);
+    auto gblResNav = utils::optionalNavigator(event, kfGblUnbiasResRelCollLcio_);
+
     // Loop over all the LCIO Tracks and add them to the HPS event.
     for (int itrack = 0; itrack < tracks->getNumberOfElements(); ++itrack) {
 
@@ -234,6 +247,11 @@ bool TrackingProcessor::process(IEvent* ievent) {
 		track->addHit(tracker_hit);
 		track->addHitLayer(tracker_hit->getLayer());
 		hits_.push_back(tracker_hit);
+
+		// Per-sensor hit info (saveHitInfo): time, raw charge, strip multiplicity
+		if (saveHitInfo_ && tracker_hit->getLayer() >= 0 && tracker_hit->getLayer() < 14)
+		    track->setHitInfo(tracker_hit->getLayer(), tracker_hit->getTime(), tracker_hit->getRawCharge(),
+				      static_cast<int>(tracker_hit->getRawHitStripNumbers().size()));
 		
 		//Get shared Hits information
 		for (int jtrack = itrack+1; jtrack < tracks->getNumberOfElements(); ++jtrack) {
@@ -262,7 +280,24 @@ bool TrackingProcessor::process(IEvent* ievent) {
 	    track->setNShared(SharedHits[itrack].size());
 	    track->setSharedLy0(SharedHitsLy0[itrack]);
 	    track->setSharedLy1(SharedHitsLy1[itrack]);
+
+	    
+	    if (saveHitInfo_) {
+		int mask = 0;
+		const TRefArray onTrackHits = track->getSvtHits();  // returned by value: copy once
+		for (int ih = 0; ih < onTrackHits.GetEntries(); ++ih) {
+		    auto* h = static_cast<TrackerHit*>(onTrackHits.At(ih));
+		    if (h->getLayer() < 0 || h->getLayer() >= 14) continue;
+		    if (std::find(SharedHits[itrack].begin(), SharedHits[itrack].end(), h->getID()) != SharedHits[itrack].end())
+			mask |= (1 << h->getLayer());
+		}
+		track->setSharedHitMask(mask);
+	    }
         }
+
+        // Optional per-sensor Kalman quantities (kinks, unbiased residuals and predictions)
+        utils::fillKalmanHitLevel(lc_track, track, xKinkNav.get(), zKinkNav.get(), resNav.get(), intNav.get(),
+                                  gblResNav.get());
 	    
         //Get the truth tracks relations:
         
@@ -369,7 +404,7 @@ bool TrackingProcessor::process(IEvent* ievent) {
     return true;
 }
 
-void TrackingProcessor::finalize() { 
+void TrackingProcessor::finalize() {
 
     if (doResiduals_) {
         TFile* outfile = new TFile(resoutname_.c_str(),"RECREATE");
