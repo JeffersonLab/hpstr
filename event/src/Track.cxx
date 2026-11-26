@@ -25,6 +25,22 @@ void Track::resetHitLevel() {
     shared_hit_mask_ = 0;
 }
 
+void Track::copyHitLevel(const Track& other) {
+    for (int i = 0; i < 14; ++i) {
+        lambda_kinks_[i] = other.lambda_kinks_[i];
+        phi_kinks_[i] = other.phi_kinks_[i];
+        ub_res_[i] = other.ub_res_[i];
+        ub_res_var_[i] = other.ub_res_var_[i];
+        ub_pred_var_[i] = other.ub_pred_var_[i];
+        gbl_res_[i] = other.gbl_res_[i];
+        gbl_res_var_[i] = other.gbl_res_var_[i];
+        hit_time_[i] = other.hit_time_[i];
+        hit_rawcharge_[i] = other.hit_rawcharge_[i];
+        hit_nstrips_[i] = other.hit_nstrips_[i];
+    }
+    shared_hit_mask_ = other.shared_hit_mask_;
+}
+
 //TODO Fix particle->track->tracker hits relation. If Track is object of Particle then tracker_hits in on the stack and delete make it crash?
 Track::~Track() {
     Clear();

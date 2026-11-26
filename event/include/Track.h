@@ -370,6 +370,9 @@ class Track : public TObject {
         /** Set every per-sensor hit-level quantity back to its default (-999, mask 0). */
         void resetHitLevel();
 
+        /** Copy the per-sensor hit-level quantities and the kinks from another track. */
+        void copyHitLevel(const Track& other);
+
         /**
          * @returns True if the track is in the top SVT volume, false otherwise.
          */

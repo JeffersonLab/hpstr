@@ -98,13 +98,12 @@ track.parameters["hitFitsCollLcio"] = 'SVTFittedRawTrackerHits'
 track.parameters["rawhitCollRoot"] = 'SVTRawHitsOnTrack_KF'
 track.parameters["trackStateLocation"]='AtTarget'
 if options.hitLevel:
-    # Per-sensor Kalman quantities on the KF and vertex tracks
-    for proc in (track, vtx, cvtx):
-        proc.parameters["kfXKinkRelCollLcio"] = 'KFXKinkRelations'
-        proc.parameters["kfZKinkRelCollLcio"] = 'KFZKinkRelations'
-        proc.parameters["kfUnbiasResRelCollLcio"] = 'KFUnbiasResRelations'
-        proc.parameters["kfUnbiasIntRelCollLcio"] = 'KFUnbiasIntRelations'
-        proc.parameters["kfGblUnbiasResRelCollLcio"] = 'KFGblUnbiasResRelations'
+    # Per-sensor Kalman quantities on the KF tracks
+    track.parameters["kfXKinkRelCollLcio"] = 'KFXKinkRelations'
+    track.parameters["kfZKinkRelCollLcio"] = 'KFZKinkRelations'
+    track.parameters["kfUnbiasResRelCollLcio"] = 'KFUnbiasResRelations'
+    track.parameters["kfUnbiasIntRelCollLcio"] = 'KFUnbiasIntRelations'
+    track.parameters["kfGblUnbiasResRelCollLcio"] = 'KFGblUnbiasResRelations'
     track.parameters["saveHitInfo"] = 1
 
 if (not options.isData):
