@@ -92,7 +92,7 @@ int main(int argc, char **argv) {
     } catch (exception& e) { 
         std::cerr << "Error! [" << e.what() << "] \n";
         std::cerr << "Program aborted. " << std::endl;
-
+        return EXIT_FAILURE;
     } 
 
     return EXIT_SUCCESS;
