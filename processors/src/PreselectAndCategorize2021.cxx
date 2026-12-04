@@ -88,6 +88,11 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
 
     calTimeOffset_ = parameters.getDouble("calTimeOffset");
     isData_ = parameters.getInteger("isData") != 0;
+    const auto maskPath = parameters.getString("svtTimingVetoFile", "");
+    if (isData_ && !maskPath.empty()) {
+        svtTimingMask_.emplace(maskPath);
+        std::cout << "Using SVT position timing mask " << maskPath << std::endl;
+    }
     isSimpSignal_ = parameters.getInteger("isSimpSignal") != 0;
     isApSignal_ = parameters.getInteger("isApSignal") != 0;
     if (isSimpSignal_ || isApSignal_) isSignal_ = true;
@@ -438,6 +443,18 @@ void PreselectAndCategorize2021::initialize(TTree* tree) {
     vertex_cf_.set_label_names(labels_vertex_cf);
 
     /* event selection after vertex selection */
+    if (svtTimingMask_) {
+        event_cf_.add("svt_position", 2, -0.5, 1.5);
+        svtTimingStatus_ = std::make_unique<TH1D>("svt_position_timing_h",
+            "SVT position timing before selection;Position state;Events", 4, -0.5, 3.5);
+        svtTimingStatus_->SetDirectory(nullptr);
+        auto* axis = svtTimingStatus_->GetXaxis();
+        using State = SvtPositionTimingMask::State;
+        axis->SetBinLabel(1 + static_cast<int>(State::Nominal), "nominal");
+        axis->SetBinLabel(1 + static_cast<int>(State::Off), "off");
+        axis->SetBinLabel(1 + static_cast<int>(State::Guard), "guard");
+        axis->SetBinLabel(1 + static_cast<int>(State::Uncovered), "uncovered");
+    }
     event_cf_.add("single_trigger", 2, -0.5, 1.5);
     event_cf_.add("at_least_one_v0", 10, 0.0, 10.0);
     event_cf_.add("at_least_one_vertex", 10, 0.0, 10.0);
@@ -454,6 +471,7 @@ void PreselectAndCategorize2021::initialize(TTree* tree) {
     std::string trig_label = (triggerSelection_ == "pairs") ? "pairs trigger" : "single2 or 3 trigger";
     std::string no_extra_vtx_label = requireSingleVertex_ ? "N_{vtx}^{presel} < 2" : "best #chi^{2} selected";
     std::vector<std::string> labels_event_cf = {"readout", trig_label, "N_{v0}^{raw} >= 1", "N_{vtx}^{presel} >= 1", no_extra_vtx_label};
+    if (svtTimingMask_) labels_event_cf.insert(labels_event_cf.begin() + 1, "SVT position veto");
     event_cf_.set_label_names(labels_event_cf);
 
     n_vertices_h_ = std::make_unique<TH2F>(
@@ -608,14 +626,8 @@ bool PreselectAndCategorize2021::process(IEvent*) {
     // the truth match succeeds.
     bus_.clear_outputs();
 
-    const auto& tsbank{bus_.get<TSData>("TSBank")};
     const auto& eh{bus_.get<EventHeader>("EventHeader")};
     int run_number = eh.getRunNumber();
-    if (corrector_) {
-        const std::vector<MCParticle*>* mcParticles =
-            bus_.has(mcColl_) ? &bus_.get<std::vector<MCParticle*>>(mcColl_) : nullptr;
-        corrector_->beginEvent(run_number, mcParticles);
-    }
     // Set immediately after clear_outputs so the identity is recorded no matter which
     // of the many early returns below ends up rejecting the event.
     bus_.set("run_number", run_number);
@@ -623,6 +635,21 @@ bool PreselectAndCategorize2021::process(IEvent*) {
     bus_.set("input_entry", ++input_entry_);
 
     event_cf_.begin_event();
+    if (svtTimingMask_) {
+        const auto state = svtTimingMask_->classify(run_number, eh.getEventTime());
+        svtTimingStatus_->Fill(static_cast<int>(state));
+        const bool keep = state != SvtPositionTimingMask::State::Off;
+        event_cf_.apply("svt_position", keep);
+        event_cf_.fill_nm1("svt_position", keep);
+        if (!keep) return true;  // skip this processor's candidate evaluation and output
+    }
+
+    if (corrector_) {
+        const std::vector<MCParticle*>* mcParticles =
+            bus_.has(mcColl_) ? &bus_.get<std::vector<MCParticle*>>(mcColl_) : nullptr;
+        corrector_->beginEvent(run_number, mcParticles);
+    }
+    const auto& tsbank{bus_.get<TSData>("TSBank")};
 
     // re-apply trigger desicion to data sample since it contains
     // other triggers within it
@@ -1418,6 +1445,7 @@ bool PreselectAndCategorize2021::process(IEvent*) {
 void PreselectAndCategorize2021::finalize() {
     outF_->cd();
     output_tree_->Write();
+    if (svtTimingStatus_) svtTimingStatus_->Write();
     n_vertices_h_->Write();
     multivtx_chosen_chi2_h_->Write();
     multivtx_discarded_chi2_h_->Write();

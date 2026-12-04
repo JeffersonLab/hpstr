@@ -25,6 +25,18 @@ parser.add_argument('--infile', '-i', type=str, dest="inFilename", metavar='infi
 parser.add_argument('--seed', '-s', type=int, dest='seed',metavar='seed',default=42)
 
 
+def parse_args_with_svt_timing_veto():
+    """Enable the SVT timing mask option for 2021 preselection steering."""
+    parser.add_argument(
+        '--svt-timing-veto-file', default='',
+        help='Data only: veto confirmed off-position SVT intervals from this version-1 TI mask'
+    )
+    options = parser.parse_args()
+    if options.svt_timing_veto_file and options.isData not in (0, 1):
+        parser.error('specify -t 1 for data or -t 0 for MC when providing an SVT timing mask')
+    return options
+
+
 #options = parser.parse_args()
 #if options.analysis != "simps" and options.analysis != "vertex":
 #    print("WARNING analysis not set to simps or vertex -- truth info will be weird")

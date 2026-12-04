@@ -7,6 +7,7 @@
 #ifndef __PRESELECT_AND_CATEGORIZE_2021_H__
 #define __PRESELECT_AND_CATEGORIZE_2021_H__
 
+#include <optional>
 #include <sstream>
 #include <string>
 #include <set>
@@ -14,6 +15,8 @@
 
 #include "Math/Vector4D.h"
 #include "PreselectAndCategorize.h"
+#include "SvtPositionTimingMask.h"
+#include "TH1D.h"
 #include "TMath.h"
 #include "TSData.h"
 #include "TrackBiasingTool.h"
@@ -33,6 +36,8 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
     virtual void finalize() final;
 
   private:
+    std::optional<SvtPositionTimingMask> svtTimingMask_;
+    std::unique_ptr<TH1D> svtTimingStatus_;
     std::string trkColl_{"KalmanFullTracks"};
     // std::string hitColl_{"SiClustersOnTrack"};
     // Track corrections: one TrackCorrector JSON; the per-job settings below stay parameters.
