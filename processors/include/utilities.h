@@ -225,11 +225,13 @@ namespace utils {
 
     /**
      * Fill the per-sensor Kalman quantities of one track from hps-java's per-track GenericObjects,
-     * each related to the LCIO track by an LCRelation: */
+     * each related to the LCIO track by an LCRelation */
     void fillKalmanHitLevel(EVENT::Track* lc_track, Track* track,
                             UTIL::LCRelationNavigator* xKinkNav, UTIL::LCRelationNavigator* zKinkNav,
                             UTIL::LCRelationNavigator* resNav, UTIL::LCRelationNavigator* intNav,
-                            UTIL::LCRelationNavigator* gblResNav = nullptr);
+                            UTIL::LCRelationNavigator* gblResNav = nullptr,
+                            UTIL::LCRelationNavigator* hitInfoNav = nullptr,
+                            UTIL::LCRelationNavigator* swapRobustNav = nullptr);
 }
 
 #endif //UTILITIES

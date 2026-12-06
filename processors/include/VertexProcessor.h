@@ -167,6 +167,8 @@ class VertexProcessor : public Processor {
         std::string kfUnbiasResRelCollLcio_{""};
         std::string kfUnbiasIntRelCollLcio_{""};
         std::string kfGblUnbiasResRelCollLcio_{""};
+        std::string kfHitInfoRelCollLcio_{""};
+        std::string kfSwapRobustRelCollLcio_{""};
 
         int truthClosure_{0}; //!< Run the truth-link closure test and print a summary in finalize()
 

@@ -138,6 +138,10 @@ class TrackingProcessor : public Processor {
         std::string kfUnbiasIntRelCollLcio_{""};
         /** GBL unbiased residuals (hps-java addGblResiduals / GblUnbiasedResidualsDriver) */
         std::string kfGblUnbiasResRelCollLcio_{""};
+        /** Hit info and GBL fit state (GblHitVariablesDriver KFHitInfo) */
+        std::string kfHitInfoRelCollLcio_{""};
+        /** Hit swaps and leave-one-out (GblHitVariablesDriver KFSwapRobust, V0 legs) */
+        std::string kfSwapRobustRelCollLcio_{""};
         /** If set (and useTrackerHits), store per-sensor hit time, raw charge, strip multiplicity and
          *  the shared-hit mask on each track. */
         int saveHitInfo_{0};

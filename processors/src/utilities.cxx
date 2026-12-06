@@ -1088,7 +1088,8 @@ IMPL::LCGenericObjectImpl* relatedData(UTIL::LCRelationNavigator* nav, EVENT::Tr
 void utils::fillKalmanHitLevel(EVENT::Track* lc_track, Track* track,
                                UTIL::LCRelationNavigator* xKinkNav, UTIL::LCRelationNavigator* zKinkNav,
                                UTIL::LCRelationNavigator* resNav, UTIL::LCRelationNavigator* intNav,
-                               UTIL::LCRelationNavigator* gblResNav) {
+                               UTIL::LCRelationNavigator* gblResNav, UTIL::LCRelationNavigator* hitInfoNav,
+                               UTIL::LCRelationNavigator* swapRobustNav) {
     // Kinks: per hit, keyed by millepede ID.
     for (bool isX : {true, false}) {
         auto* k = relatedData(isX ? xKinkNav : zKinkNav, lc_track);
@@ -1134,6 +1135,72 @@ void utils::fillKalmanHitLevel(EVENT::Track* lc_track, Track* track,
             if (std::find(hitLayers.begin(), hitLayers.end(), layer) == hitLayers.end()) continue;
             if (!std::isfinite(var) || var < 0.f || var == 666.f) continue;
             track->setUnbiasedPredVar(layer, var);
+        }
+    }
+
+    // Hit info and GBL fit state (KFHitInfo, all tracks): ints [version, volume, (mpid, nStrips, shared)...],
+    // floats [gblChi2, gblNdf, chi2Hit, chi2Kink, a[5], C[15], ref[3], (time, rawCharge, sigma)...].
+    // Replaces the hit values filled from the hit collections.
+    if (auto* h = relatedData(hitInfoNav, lc_track); h && h->getIntVal(0) == 1) {
+        int nHit = (h->getNInt() - 2) / 3, mask = 0, nShared = 0;
+        if (h->getNFloat() == 27 + 3 * nHit) {
+            for (int i = 0; i < nHit; ++i) {
+                int layer = kfMillepedeToLayer(h->getIntVal(2 + 3 * i));
+                if (layer < 0) continue;
+                track->setHitInfo(layer, h->getFloatVal(27 + 3 * i), h->getFloatVal(28 + 3 * i), h->getIntVal(3 + 3 * i));
+                track->setMeasErr(layer, h->getFloatVal(29 + 3 * i));
+                if (h->getIntVal(4 + 3 * i)) {
+                    mask |= (1 << layer);
+                    ++nShared;
+                }
+            }
+            track->setSharedHitMask(mask);
+            track->setNShared(nShared);
+            track->setGblChi2Ndf(h->getFloatVal(0), static_cast<int>(h->getFloatVal(1)));
+            float a[5], cov[15], ref[3];
+            for (int k = 0; k < 5; ++k) a[k] = h->getFloatVal(4 + k);
+            for (int k = 0; k < 15; ++k) cov[k] = h->getFloatVal(9 + k);
+            for (int k = 0; k < 3; ++k) ref[k] = h->getFloatVal(24 + k);
+            track->setGblNominal(a, cov, ref, h->getFloatVal(2), h->getFloatVal(3));
+        }
+    }
+
+    // Hit swap and leave-one-out (KFSwapRobust, V0 legs only): ints [version, volume, bestSwapMpid, nHit, nSite,
+    // nCand, (mpid, status, nOther) x nHit, (mpid) x nSite, (mpid, nStrips, shared) x nCand], floats [swapDa[5],
+    // swapDchi2, swapSigma, (gain, altChi2, K[5], da[5], dchi2Hit, dchi2Kink) x nHit, (kinkLambda, kinkPhi, theta0)
+    // x nSite, (dv, sigma, time, rawCharge) x nCand]; -999 = not computable.
+    if (auto* s = relatedData(swapRobustNav, lc_track); s && s->getIntVal(0) == 1 && s->getNInt() >= 6) {
+        int nHit = s->getIntVal(3), nSite = s->getIntVal(4), nCand = s->getIntVal(5);
+        if (s->getNInt() == 6 + 3 * nHit + nSite + 3 * nCand && s->getNFloat() == 7 + 14 * nHit + 3 * nSite + 4 * nCand) {
+            int ii = 6, fi = 7;
+            for (int i = 0; i < nHit; ++i, ii += 3, fi += 14) {
+                int layer = kfMillepedeToLayer(s->getIntVal(ii));
+                if (layer < 0) continue;
+                float K[5], da[5];
+                for (int k = 0; k < 5; ++k) {
+                    K[k] = s->getFloatVal(fi + 2 + k);
+                    da[k] = s->getFloatVal(fi + 7 + k);
+                }
+                track->setSwap(layer, s->getFloatVal(fi), s->getFloatVal(fi + 1));
+                track->setLoo(layer, s->getIntVal(ii + 1), K, da, s->getFloatVal(fi + 12), s->getFloatVal(fi + 13),
+                              s->getIntVal(ii + 2));
+            }
+            for (int i = 0; i < nSite; ++i, ii += 1, fi += 3) {
+                int layer = kfMillepedeToLayer(s->getIntVal(ii));
+                if (layer < 0) continue;
+                track->setSite(layer, s->getFloatVal(fi), s->getFloatVal(fi + 1), s->getFloatVal(fi + 2));
+            }
+            for (int i = 0; i < nCand; ++i, ii += 3, fi += 4) {
+                int layer = kfMillepedeToLayer(s->getIntVal(ii));
+                if (layer < 0) continue;
+                track->addSwapCandidate(layer, s->getIntVal(ii + 1), s->getIntVal(ii + 2), s->getFloatVal(fi),
+                                        s->getFloatVal(fi + 1), s->getFloatVal(fi + 2), s->getFloatVal(fi + 3));
+            }
+            int best = s->getIntVal(2), bestLayer = -1;
+            if (best >= 0) bestLayer = kfMillepedeToLayer(best);
+            float swapDa[5];
+            for (int k = 0; k < 5; ++k) swapDa[k] = s->getFloatVal(k);
+            track->setBestSwap(bestLayer, swapDa, s->getFloatVal(5), s->getFloatVal(6));
         }
     }
 }

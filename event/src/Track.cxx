@@ -21,8 +21,31 @@ void Track::resetHitLevel() {
         gbl_res_[i] = gbl_res_var_[i] = -999.0;
         hit_time_[i] = hit_rawcharge_[i] = -999.0;
         hit_nstrips_[i] = -999;
+        swap_gain_[i] = swap_alt_chi2_[i] = -999.0;
+        meas_err_[i] = -999.0;
+        loo_status_[i] = -999;
+        for (int k = 0; k < 5; ++k) loo_K_[i][k] = loo_da_[i][k] = -999.0;
+        loo_dchi2_hit_[i] = loo_dchi2_kink_[i] = -999.0;
+        n_other_[i] = -999;
+        gbl_kink_lambda_[i] = gbl_kink_phi_[i] = ms_theta0_[i] = -999.0;
     }
     shared_hit_mask_ = 0;
+    gbl_chi2_ = -999.0;
+    gbl_ndf_ = -999;
+    swap_sensor_ = -1;
+    for (int k = 0; k < 5; ++k) swap_da_[k] = -999.0;
+    swap_dchi2_ = swap_sigma_ = -999.0;
+    for (int k = 0; k < 5; ++k) gbl_perigee_[k] = -999.0;
+    for (int k = 0; k < 15; ++k) gbl_cov_[k] = -999.0;
+    for (int k = 0; k < 3; ++k) gbl_ref_[k] = -999.0;
+    gbl_chi2_hit_ = gbl_chi2_kink_ = -999.0;
+    cand_sensor_.clear();
+    cand_nstrips_.clear();
+    cand_shared_.clear();
+    cand_dv_.clear();
+    cand_sigma_.clear();
+    cand_time_.clear();
+    cand_rawcharge_.clear();
 }
 
 void Track::copyHitLevel(const Track& other) {
@@ -37,8 +60,41 @@ void Track::copyHitLevel(const Track& other) {
         hit_time_[i] = other.hit_time_[i];
         hit_rawcharge_[i] = other.hit_rawcharge_[i];
         hit_nstrips_[i] = other.hit_nstrips_[i];
+        swap_gain_[i] = other.swap_gain_[i];
+        swap_alt_chi2_[i] = other.swap_alt_chi2_[i];
+        meas_err_[i] = other.meas_err_[i];
+        loo_status_[i] = other.loo_status_[i];
+        for (int k = 0; k < 5; ++k) {
+            loo_K_[i][k] = other.loo_K_[i][k];
+            loo_da_[i][k] = other.loo_da_[i][k];
+        }
+        loo_dchi2_hit_[i] = other.loo_dchi2_hit_[i];
+        loo_dchi2_kink_[i] = other.loo_dchi2_kink_[i];
+        n_other_[i] = other.n_other_[i];
+        gbl_kink_lambda_[i] = other.gbl_kink_lambda_[i];
+        gbl_kink_phi_[i] = other.gbl_kink_phi_[i];
+        ms_theta0_[i] = other.ms_theta0_[i];
     }
     shared_hit_mask_ = other.shared_hit_mask_;
+    nShared_ = other.nShared_;
+    gbl_chi2_ = other.gbl_chi2_;
+    gbl_ndf_ = other.gbl_ndf_;
+    swap_sensor_ = other.swap_sensor_;
+    for (int k = 0; k < 5; ++k) swap_da_[k] = other.swap_da_[k];
+    swap_dchi2_ = other.swap_dchi2_;
+    swap_sigma_ = other.swap_sigma_;
+    for (int k = 0; k < 5; ++k) gbl_perigee_[k] = other.gbl_perigee_[k];
+    for (int k = 0; k < 15; ++k) gbl_cov_[k] = other.gbl_cov_[k];
+    for (int k = 0; k < 3; ++k) gbl_ref_[k] = other.gbl_ref_[k];
+    gbl_chi2_hit_ = other.gbl_chi2_hit_;
+    gbl_chi2_kink_ = other.gbl_chi2_kink_;
+    cand_sensor_ = other.cand_sensor_;
+    cand_nstrips_ = other.cand_nstrips_;
+    cand_shared_ = other.cand_shared_;
+    cand_dv_ = other.cand_dv_;
+    cand_sigma_ = other.cand_sigma_;
+    cand_time_ = other.cand_time_;
+    cand_rawcharge_ = other.cand_rawcharge_;
 }
 
 //TODO Fix particle->track->tracker hits relation. If Track is object of Particle then tracker_hits in on the stack and delete make it crash?

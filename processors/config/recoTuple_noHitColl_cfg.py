@@ -15,7 +15,8 @@ base.parser.add_argument("-b", "--useBField", type=int, dest="useBField",
                          metavar="useBField", default=0)
 base.parser.add_argument("--hitLevel", type=int, dest="hitLevel",
                          help='Store per-sensor Kalman quantities on the KF tracks (kinks, unbiased residuals'
-                              ' and prediction variances; no hit collections needed): 1=yes',
+                              ' and prediction variances; GBL unbiased residuals, fit state, hit info, hit swaps and'
+                              ' leave-one-out, if in the slcio; no hit collections needed): 1=yes',
                          metavar="hitLevel", default=0)
 
 
@@ -98,6 +99,8 @@ if options.hitLevel:
     track.parameters["kfUnbiasResRelCollLcio"] = 'KFUnbiasResRelations'
     track.parameters["kfUnbiasIntRelCollLcio"] = 'KFUnbiasIntRelations'
     track.parameters["kfGblUnbiasResRelCollLcio"] = 'KFGblUnbiasResRelations'
+    track.parameters["kfHitInfoRelCollLcio"] = 'KFHitInfoRelations'
+    track.parameters["kfSwapRobustRelCollLcio"] = 'KFSwapRobustRelations'
 
 if (not options.isData):
     track.parameters["truthTrackCollLcio"] = 'KalmanFullTracksToMCParticleRelations'

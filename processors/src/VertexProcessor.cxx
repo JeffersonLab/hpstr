@@ -39,6 +39,8 @@ void VertexProcessor::configure(const ParameterSet& parameters) {
         kfUnbiasResRelCollLcio_ = parameters.getString("kfUnbiasResRelCollLcio", kfUnbiasResRelCollLcio_);
         kfUnbiasIntRelCollLcio_ = parameters.getString("kfUnbiasIntRelCollLcio", kfUnbiasIntRelCollLcio_);
         kfGblUnbiasResRelCollLcio_ = parameters.getString("kfGblUnbiasResRelCollLcio", kfGblUnbiasResRelCollLcio_);
+        kfHitInfoRelCollLcio_ = parameters.getString("kfHitInfoRelCollLcio", kfHitInfoRelCollLcio_);
+        kfSwapRobustRelCollLcio_ = parameters.getString("kfSwapRobustRelCollLcio", kfSwapRobustRelCollLcio_);
     } catch (std::runtime_error& error) {
         std::cout << error.what() << std::endl;
     }
@@ -171,6 +173,8 @@ bool VertexProcessor::process(IEvent* ievent) {
     auto resNav = utils::optionalNavigator(event, kfUnbiasResRelCollLcio_);
     auto intNav = utils::optionalNavigator(event, kfUnbiasIntRelCollLcio_);
     auto gblResNav = utils::optionalNavigator(event, kfGblUnbiasResRelCollLcio_);
+    auto hitInfoNav = utils::optionalNavigator(event, kfHitInfoRelCollLcio_);
+    auto swapRobustNav = utils::optionalNavigator(event, kfSwapRobustRelCollLcio_);
 
     if (debug_ > 0) std::cout << "VertexProcessor: Converting Verteces" << std::endl;
     for (int ivtx = 0; ivtx < lc_vtxs->getNumberOfElements(); ++ivtx) {
@@ -298,7 +302,7 @@ bool VertexProcessor::process(IEvent* ievent) {
                 }  // !useTrackerHits
 
                 utils::fillKalmanHitLevel(lc_track, track, xKinkNav.get(), zKinkNav.get(), resNav.get(), intNav.get(),
-                                          gblResNav.get());
+                                          gblResNav.get(), hitInfoNav.get(), swapRobustNav.get());
 
                 part->setTrack(track);
                 /**

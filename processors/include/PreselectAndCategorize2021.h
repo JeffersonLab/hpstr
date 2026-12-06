@@ -81,6 +81,7 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
     bool calcMultiTrackVars_{false}; // if true, calculate event-level variables (min_dTanlambda, etc.)
     bool copyHitLevel_{false};  // if true, legs take hit-level arrays and kinks from trkColl_ (matched by ID)
     long nHitLevelNoMatch_{0};  // legs with no trkColl_ track of the same ID
+    long nNoSwapRobust_{0};     // matched legs without any swap gain or leave-one-out shift (KFSwapRobust)
 
     // Minimum 2D tracker hits for all_preselected_tracks. 
     // Negative (default) means follow the preselection

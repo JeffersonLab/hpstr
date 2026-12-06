@@ -745,6 +745,10 @@ bool PreselectAndCategorize2021::process(IEvent*) {
                     }
                 }
                 if (!found) ++nHitLevelNoMatch_;
+                bool hasSwapRobust = false;
+                for (int l = 0; l < 14; ++l)
+                    if (leg->getSwapGain(l) > -998.f || leg->getLooDz0(l) > -998.f) hasSwapRobust = true;
+                if (found && !hasSwapRobust) ++nNoSwapRobust_;
             }
         }
 
@@ -1434,7 +1438,8 @@ bool PreselectAndCategorize2021::process(IEvent*) {
 void PreselectAndCategorize2021::finalize() {
     if (copyHitLevel_)
         std::cout << "[PreselectAndCategorize2021] copyHitLevel: legs without a " << trkColl_
-                  << " track of the same ID: " << nHitLevelNoMatch_ << std::endl;
+                  << " track of the same ID: " << nHitLevelNoMatch_
+                  << "; matched legs without swap/robust values: " << nNoSwapRobust_ << std::endl;
     outF_->cd();
     output_tree_->Write();
     n_vertices_h_->Write();

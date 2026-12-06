@@ -32,7 +32,9 @@ void TrackingProcessor::configure(const ParameterSet& parameters) {
         kfUnbiasResRelCollLcio_  = parameters.getString("kfUnbiasResRelCollLcio", kfUnbiasResRelCollLcio_);
         kfUnbiasIntRelCollLcio_  = parameters.getString("kfUnbiasIntRelCollLcio", kfUnbiasIntRelCollLcio_);
         kfGblUnbiasResRelCollLcio_ = parameters.getString("kfGblUnbiasResRelCollLcio", kfGblUnbiasResRelCollLcio_);
-        saveHitInfo_             = parameters.getInteger("saveHitInfo", saveHitInfo_);
+        kfHitInfoRelCollLcio_ = parameters.getString("kfHitInfoRelCollLcio", kfHitInfoRelCollLcio_);
+        kfSwapRobustRelCollLcio_ = parameters.getString("kfSwapRobustRelCollLcio", kfSwapRobustRelCollLcio_);
+        saveHitInfo_            = parameters.getInteger("saveHitInfo", saveHitInfo_);
         
         //Residual plotting is done in this processor for the moment.
         doResiduals_             = parameters.getInteger("doResiduals",doResiduals_);
@@ -155,6 +157,8 @@ bool TrackingProcessor::process(IEvent* ievent) {
     auto resNav   = utils::optionalNavigator(event, kfUnbiasResRelCollLcio_);
     auto intNav   = utils::optionalNavigator(event, kfUnbiasIntRelCollLcio_);
     auto gblResNav = utils::optionalNavigator(event, kfGblUnbiasResRelCollLcio_);
+    auto hitInfoNav = utils::optionalNavigator(event, kfHitInfoRelCollLcio_);
+    auto swapRobustNav = utils::optionalNavigator(event, kfSwapRobustRelCollLcio_);
 
     // Loop over all the LCIO Tracks and add them to the HPS event.
     for (int itrack = 0; itrack < tracks->getNumberOfElements(); ++itrack) {
@@ -297,7 +301,7 @@ bool TrackingProcessor::process(IEvent* ievent) {
 
         // Optional per-sensor Kalman quantities (kinks, unbiased residuals and predictions)
         utils::fillKalmanHitLevel(lc_track, track, xKinkNav.get(), zKinkNav.get(), resNav.get(), intNav.get(),
-                                  gblResNav.get());
+                                  gblResNav.get(), hitInfoNav.get(), swapRobustNav.get());
 	    
         //Get the truth tracks relations:
         
