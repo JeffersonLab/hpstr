@@ -1,4 +1,5 @@
 import argparse
+import os
 
 parser = argparse.ArgumentParser(description="The baseConfig options for hpstr. ")
 
@@ -25,16 +26,24 @@ parser.add_argument('--infile', '-i', type=str, dest="inFilename", metavar='infi
 parser.add_argument('--seed', '-s', type=int, dest='seed',metavar='seed',default=42)
 
 
-def parse_args_with_svt_timing_veto():
-    """Enable the SVT timing mask option for 2021 preselection steering."""
-    parser.add_argument(
-        '--svt-timing-veto-file', default='',
-        help='Data only: veto confirmed off-position SVT intervals from this version-1 TI mask'
-    )
+def parse_2021_preselection_args():
+    """Configure the 2021 real-data SVT position annotation and optional filter."""
+    parser.add_argument('--svt-position-mask', metavar='CSV',
+                        help='Override the installed 2021 data SVT position mask')
+    parser.add_argument('--apply-svt-position-veto', action='store_true',
+                        help='Drop events flagged by the padded SVT position veto')
     options = parser.parse_args()
-    if options.svt_timing_veto_file and options.isData not in (0, 1):
-        parser.error('specify -t 1 for data or -t 0 for MC when providing an SVT timing mask')
+    if (options.svt_position_mask or options.apply_svt_position_veto) and options.isData != 1:
+        parser.error('SVT position options require real data (-t 1)')
     return options
+
+
+def configure_2021_svt_position(processor, options):
+    if processor.parameters["isData"]:
+        data_dir = os.environ.get("HPSTR_DATA") or os.path.join(os.environ["HPSTR_BASE"], "processors", "dat")
+        processor.parameters["svtPositionMaskFile"] = options.svt_position_mask or os.path.join(
+            data_dir, "svt_position_2021_v2.csv")
+        processor.parameters["applySvtPositionVeto"] = int(options.apply_svt_position_veto)
 
 
 #options = parser.parse_args()

@@ -15,10 +15,10 @@
 
 #include "Math/Vector4D.h"
 #include "PreselectAndCategorize.h"
-#include "SvtPositionTimingMask.h"
-#include "TH1D.h"
 #include "TMath.h"
 #include "TSData.h"
+#include "SvtPositionTimingMask.h"
+#include "TH2D.h"
 #include "TrackBiasingTool.h"
 #include "TrackCorrector.h"
 #include "TrackSmearingTool.h"
@@ -36,8 +36,10 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
     virtual void finalize() final;
 
   private:
-    std::optional<SvtPositionTimingMask> svtTimingMask_;
-    std::unique_ptr<TH1D> svtTimingStatus_;
+    std::optional<SvtPositionTimingMask> svtPositionMask_;
+    std::unique_ptr<TH2D> svtPositionCounts_;
+    bool applySvtPositionVeto_{false};
+
     std::string trkColl_{"KalmanFullTracks"};
     // std::string hitColl_{"SiClustersOnTrack"};
     // Track corrections: one TrackCorrector JSON; the per-job settings below stay parameters.

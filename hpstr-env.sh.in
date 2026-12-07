@@ -2,6 +2,7 @@
 
 # This var is used for locating python cfg and JSON files in the project directory.
 export HPSTR_BASE=@PROJECT_SOURCE_DIR@
+export HPSTR_DATA=@CMAKE_INSTALL_PREFIX@/share/hpstr
 
 # Set python path.
 export PYTHONPATH=@CMAKE_INSTALL_PREFIX@/lib/python:@CMAKE_INSTALL_PREFIX@/lib/python/plotUtils:$PYTHONPATH

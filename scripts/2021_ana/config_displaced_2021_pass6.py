@@ -20,7 +20,7 @@ base.parser.add_argument(
         help='Which trigger to require in preselection (default: singles2)'
 )
 
-options = base.parse_args_with_svt_timing_veto()
+options = base.parse_2021_preselection_args()
 
 infile = options.inFilename
 outfile = options.outFilename
@@ -49,7 +49,7 @@ if not options.isData and options.sample == 'data':
 
 preselect = HpstrConf.Processor('preselect', 'PreselectAndCategorize2021')
 preselect.parameters["isData"] = 1 if ('data' in options.sample) else 0 
-preselect.parameters["svtTimingVetoFile"] = options.svt_timing_veto_file
+base.configure_2021_svt_position(preselect, options)
 preselect.parameters["isSignal"] = 1 if ('signal' in options.sample) else 0
 preselect.parameters["isSimpSignal"] = 1 if ('simp' in options.sample) else 0
 preselect.parameters["isApSignal"] = 1 if ('ap' in options.sample) else 0
