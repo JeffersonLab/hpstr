@@ -6,6 +6,54 @@
 
 #include "PreselectAndCategorize2021.h"
 
+#include "GenSliceVariables.h"
+
+#include <cmath>
+#include <map>
+#include <string>
+
+namespace {
+
+/**
+ * Truth origin of a reconstructed track: the MCParticle contributing most hits.
+ * pdg/mom_pdg/gen_status/energy of that particle; purity = its share of the track's MC hit links;
+ * rank = 1 for the most energetic generator (GenStatus 1) particle of the same PDG,
+ * 2 for the next, ...; 0 for a non-generator (GEANT secondary) particle; -1 if no link.
+ */
+struct TrackTruth { int pdg{0}; int mom_pdg{0}; int gen_status{-1}; int rank{-1}; double energy{-1.0}; double purity{0.0}; };
+
+TrackTruth trackTruth(Track& trk, const std::vector<MCParticle*>& mcps) {
+    TrackTruth tt;
+    std::map<int, int> counts;
+    for (const auto& lp : trk.getMcpHits()) counts[lp.second]++;
+    int best{-1}, nbest{0};
+    for (const auto& [id, n] : counts) {
+        if (n > nbest) { best = id; nbest = n; }
+    }
+    if (best < 0) return tt;
+    const MCParticle* m{nullptr};
+    for (const MCParticle* p : mcps) {
+        if (p->getID() == best) { m = p; break; }
+    }
+    if (m == nullptr) return tt;
+    tt.pdg = m->getPDG();
+    tt.mom_pdg = m->getMomPDG();
+    tt.gen_status = m->getGenStatus();
+    tt.energy = m->getEnergy();
+    // mcp_hits holds one entry per (strip hit, particle) link, so normalise by its length
+    tt.purity = double(nbest) / double(trk.getMcpHits().size());
+    tt.rank = 0;
+    if (tt.gen_status == 1) {
+        tt.rank = 1;
+        for (const MCParticle* p : mcps) {
+            if (p != m && p->getGenStatus() == 1 && p->getPDG() == tt.pdg && p->getEnergy() > tt.energy) tt.rank++;
+        }
+    }
+    return tt;
+}
+
+}  // namespace
+
 void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
     // Track corrections (z0 offsets / calibration, data scale corrections, MC smearing) are
     // configured by one JSON for TrackCorrector; the per-job settings stay parameters here.
@@ -622,6 +670,19 @@ void PreselectAndCategorize2021::setFile(TFile* out_file) {
         bus_.board_output<bool>(output_tree_.get(), "isRadEle");
         bus_.board_output<double>(output_tree_.get(), "true_vertex_invM");
         bus_.board_output<double>(output_tree_.get(), "true_vertex_psum");
+        // generator-level slicing variables of the mass-sliced LHE samples (see utils::genSliceVariables)
+        bus_.board_output<double>(output_tree_.get(), "gen_s_ee");
+        bus_.board_output<double>(output_tree_.get(), "gen_s_egamma");
+        bus_.board_output<int>(output_tree_.get(), "gen_n_status3");
+        // per-track truth origin (see trackTruth)
+        for (const std::string t : {"ele", "pos"}) {
+            bus_.board_output<int>(output_tree_.get(), t + "_truth_pdg");
+            bus_.board_output<int>(output_tree_.get(), t + "_truth_mom_pdg");
+            bus_.board_output<int>(output_tree_.get(), t + "_truth_gen_status");
+            bus_.board_output<int>(output_tree_.get(), t + "_truth_rank");
+            bus_.board_output<double>(output_tree_.get(), t + "_truth_E");
+            bus_.board_output<double>(output_tree_.get(), t + "_truth_purity");
+        }
     }
 }
 
@@ -1340,6 +1401,21 @@ bool PreselectAndCategorize2021::process(IEvent*) {
          * dropped can be retrieved from the logs.
          */
         const auto& mc_ptr{bus_.get<std::vector<MCParticle*>>(mcColl_)};
+        {
+            const auto sv = utils::genSliceVariables(mc_ptr);
+            bus_.set("gen_s_ee", sv.s_ee);
+            bus_.set("gen_s_egamma", sv.s_egamma);
+            bus_.set("gen_n_status3", sv.n_status3);
+        }
+        for (auto& [t, trk] : {std::pair<std::string, Track*>{"ele", &ele_trk}, std::pair<std::string, Track*>{"pos", &pos_trk}}) {
+            const TrackTruth tt = trackTruth(*trk, mc_ptr);
+            bus_.set(t + "_truth_pdg", tt.pdg);
+            bus_.set(t + "_truth_mom_pdg", tt.mom_pdg);
+            bus_.set(t + "_truth_gen_status", tt.gen_status);
+            bus_.set(t + "_truth_rank", tt.rank);
+            bus_.set(t + "_truth_E", tt.energy);
+            bus_.set(t + "_truth_purity", tt.purity);
+        }
         MCParticle* vd{nullptr};
         MCParticle* ap{nullptr};
         ROOT::Math::PxPyPzEVector trueEleP;
@@ -1370,14 +1446,38 @@ bool PreselectAndCategorize2021::process(IEvent*) {
                 } else if (ptr->getPDG() == -11 && ptr->getMomPDG() == apPDG_) {
                     truePosP = ROOT::Math::PxPyPzEVector(lP.at(0), lP.at(1), lP.at(2), ptr->getEnergy());
                 }
-            } else {
-                if (ptr->getID() == truth_ele_id) {
-                    ele_is_rad_ele = (ptr->getMomPDG() == 623);
+            }
+        }
+        if (not isSimpSignal_ and not isApSignal_) {
+            /**
+             * Background (RAD): the radiative e+e- pair shares its parent with the
+             * generator positron. The parent's PDG depends on the generation:
+             * old RAD (no recoil in the record) has the pair under 623, while the
+             * recoil-fixed and mass-sliced RAD have the pair under 622 and the
+             * recoil electron under 623. Take the parent from the final-state
+             * positron (GenStatus 1) instead of hard-coding it.
+             */
+            int rad_parent{-1};
+            for (MCParticle* ptr : mc_ptr) {
+                if (ptr->getPDG() == -11 && ptr->getGenStatus() == 1 &&
+                    (ptr->getMomPDG() == 622 || ptr->getMomPDG() == 623)) {
+                    rad_parent = ptr->getMomPDG();
+                    break;
                 }
-                if (ptr->getPDG() == 11 && ptr->getMomPDG() == 623) {
-                    trueEleP = ROOT::Math::PxPyPzEVector(lP.at(0), lP.at(1), lP.at(2), ptr->getEnergy());
-                } else if (ptr->getPDG() == -11 && ptr->getMomPDG() == 623) {
-                    truePosP = ROOT::Math::PxPyPzEVector(lP.at(0), lP.at(1), lP.at(2), ptr->getEnergy());
+            }
+            if (rad_parent > 0) {
+                for (MCParticle* ptr : mc_ptr) {
+                    if (ptr->getMomPDG() != rad_parent) continue;
+                    std::vector<double> lP = ptr->getMomentum();
+                    if (ptr->getID() == truth_ele_id) {
+                        ele_is_rad_ele = (ptr->getPDG() == 11);
+                    }
+                    if (ptr->getGenStatus() != 1) continue;
+                    if (ptr->getPDG() == 11) {
+                        trueEleP = ROOT::Math::PxPyPzEVector(lP.at(0), lP.at(1), lP.at(2), ptr->getEnergy());
+                    } else if (ptr->getPDG() == -11) {
+                        truePosP = ROOT::Math::PxPyPzEVector(lP.at(0), lP.at(1), lP.at(2), ptr->getEnergy());
+                    }
                 }
             }
         }
