@@ -105,6 +105,21 @@ JOB_OUTPUT_DIR["tritrig_noHit"]="${BASE_OUTPUT_DIR}/tritrig_noHitKillingSmearing
 JOB_HPSTR_CONFIG["tritrig_noHit"]="config_displaced_2021_pass5.py"
 JOB_EXTRA_ARGS["tritrig_noHit"]=""
 
+# Prompt (TargetConstrainedV0Vertices_KF) data/MC comparison; pair with data_prompt.
+# These pass5 tuples carry no truth links on TC-vertex tracks (cvtx had no mcPartRelLcio),
+# so smearing must not require a truth match or it is silently skipped.
+JOB_FILE_LISTS["tritrig_prompt_smeared"]="${MC_LISTS_DIR}/tritrig.list"
+JOB_SAMPLE["tritrig_prompt_smeared"]="sim_bkgd"
+JOB_OUTPUT_DIR["tritrig_prompt_smeared"]="${BASE_OUTPUT_DIR}/tritrig_tc_smeared"
+JOB_HPSTR_CONFIG["tritrig_prompt_smeared"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["tritrig_prompt_smeared"]="--smearing --smear-without-truth-match"
+
+JOB_FILE_LISTS["wab_prompt_smeared"]="${MC_LISTS_DIR}/wab.list"
+JOB_SAMPLE["wab_prompt_smeared"]="sim_bkgd"
+JOB_OUTPUT_DIR["wab_prompt_smeared"]="${BASE_OUTPUT_DIR}/wab_tc_smeared"
+JOB_HPSTR_CONFIG["wab_prompt_smeared"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["wab_prompt_smeared"]="--smearing --smear-without-truth-match"
+
 JOB_FILE_LISTS["rad"]="${MC_LISTS_DIR}/rad.list"
 JOB_SAMPLE["rad"]="sim_bkgd"
 JOB_OUTPUT_DIR["rad"]="${BASE_OUTPUT_DIR}/rad"
@@ -268,6 +283,51 @@ JOB_HPSTR_CONFIG["ap_signal_tc_smeared"]="config_prompt_2021_pass5.py"
 JOB_EXTRA_ARGS["ap_signal_tc_smeared"]="--smearing"
 
 # ============================================================================
+# MASS-SLICED BACKGROUND MC (3.74 GeV LHE slices, pass5 configuration)
+# Lists: mc_lists/pass5/lhe_slices_3pt74_v1/<process>_<piece>.list (rebuild with make_lists.py).
+# One job per piece and selection: lhe_<process>_<piece>_{displaced,prompt}.
+# Pieces overlap (piece covers s >= lo); combine them with the stitching weights in that
+# directory's README, not with summary.json lumi scaling.
+# ============================================================================
+
+# Written to a fresh pass5 output area (pass5/v1), together with the nominal tritrig/WAB/RAD the analysis
+# used so far, for a like-for-like statistics comparison. Override LHE_OUTPUT_BASE before sourcing.
+: "${LHE_OUTPUT_BASE:=/sdf/data/hps/physics2021/preselection/pass5/v1}"
+LHE_SLICES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/mc_lists/pass5/lhe_slices_3pt74_v1"
+LHE_SLICE_PIECES=(tritrig_incl tritrig_m50 tritrig_m100 tritrig_m200 tritrig_m300
+                  rad_central rad_m100 rad_m200 rad_m300
+                  wab_central wab_m100 wab_m200 wab_m300)
+for _piece in "${LHE_SLICE_PIECES[@]}"; do
+  for _sel in displaced prompt; do
+    _job="lhe_${_piece}_${_sel}"
+    JOB_FILE_LISTS["${_job}"]="${LHE_SLICES_DIR}/${_piece}.list"
+    JOB_SAMPLE["${_job}"]="sim_bkgd"
+    JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/lhe_slices_3pt74_v1/${_sel}/${_piece}"
+    JOB_HPSTR_CONFIG["${_job}"]="config_${_sel}_2021_pass5.py"
+    JOB_EXTRA_ARGS["${_job}"]="--smearing"
+  done
+done
+unset _piece _sel _job
+
+# Nominal pass5_v9 14272 hitSmearKill samples, same selections and output version as the slices
+for _proc in tritrig wab rad rad_recoil_fix; do
+  for _sel in displaced prompt; do
+    _job="nominal_${_proc}_${_sel}"
+    JOB_FILE_LISTS["${_job}"]="${MC_LISTS_DIR}/${_proc}.list"
+    JOB_SAMPLE["${_job}"]="sim_bkgd"
+    JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/nominal/${_sel}/${_proc}"
+    JOB_HPSTR_CONFIG["${_job}"]="config_${_sel}_2021_pass5.py"
+    # the nominal tuples have no truth links on TargetConstrained-vertex tracks
+    if [[ "${_sel}" == "prompt" ]]; then
+      JOB_EXTRA_ARGS["${_job}"]="--smearing --smear-without-truth-match"
+    else
+      JOB_EXTRA_ARGS["${_job}"]="--smearing"
+    fi
+  done
+done
+unset _proc _sel _job
+
+# ============================================================================
 # SIMP SIGNAL MC JOBS
 # ============================================================================
 
@@ -334,6 +394,28 @@ load_job_params() {
 
   return 0
 }
+
+# ===========================================================================
+# TRACK-EFFICIENCY TAG-AND-PROBE (TrackEfficiencyProcessor, anaTrkEff_2021_cfg.py)
+# Cluster pairs from FinalStateParticles_KF; found/missed track per cluster vs cluster E.
+# baseConfig takes no --sample and defaults to year 2019, so no JOB_SAMPLE and explicit
+# -y 2021 (data: -t 1, which overrides the batch script's default -t 0).
+# ===========================================================================
+TRKEFF_CFG="${SCRIPT_DIR}/../../processors/config/anaTrkEff_2021_cfg.py"
+for _proc in data tritrig wab; do
+  _job="trkeff_${_proc}"
+  if [[ "${_proc}" == "data" ]]; then
+    JOB_FILE_LISTS["${_job}"]="${DATA_LISTS_DIR}/data_1pc.txt"
+    JOB_EXTRA_ARGS["${_job}"]="-t 1 -y 2021"
+  else
+    JOB_FILE_LISTS["${_job}"]="${MC_LISTS_DIR}/${_proc}.list"
+    JOB_EXTRA_ARGS["${_job}"]="-y 2021"
+  fi
+  JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/trkeff/${_proc}"
+  JOB_HPSTR_CONFIG["${_job}"]="${TRKEFF_CFG}"
+  JOB_SAMPLE["${_job}"]=""
+done
+unset _proc _job
 
 # Validate that a job exists
 job_exists() {
