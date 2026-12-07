@@ -73,11 +73,17 @@ $(function() {
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">utils Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:GenSliceVars" id="r_GenSliceVars"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structutils_1_1GenSliceVars.html">GenSliceVars</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generator-level slicing variables of the mass-sliced LHE background samples.  <a href="structutils_1_1GenSliceVars.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3fa61a8f1fe762d57473f3193181a256" id="r_a3fa61a8f1fe762d57473f3193181a256"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fa61a8f1fe762d57473f3193181a256">hasCollection</a> (EVENT::LCEvent *lc_event, const std::string &amp;collection)</td></tr>
@@ -113,6 +119,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:aec208e6cfc3e4f5c2211ddec8b78055f"><td class="mdescLeft">&#160;</td><td class="mdescRight">description  <br /></td></tr>
 <tr class="memitem:aa3597741e58041ffa2897c565b2f8438" id="r_aa3597741e58041ffa2897c565b2f8438"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3597741e58041ffa2897c565b2f8438">v0_projection_to_target_significance</a> (<a class="el" href="BaseSelector_8h.html#ab701e3ac61a85b337ec5c1abaad6742d">json</a> v0proj_fits, int run, double &amp;vtx_proj_x, double &amp;vtx_proj_y, double &amp;vtx_proj_x_signif, double &amp;vtx_proj_y_signif, <a class="el" href="classVertex.html">Vertex</a> *vtx, double &amp;vtx_proj_x_err, double &amp;vtx_proj_y_err, double &amp;vtx_proj_x_centered, double &amp;vtx_proj_y_centered, bool debug=false)</td></tr>
 <tr class="memitem:a57550963fc04a7c53ab97b51334f1bad" id="r_a57550963fc04a7c53ab97b51334f1bad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57550963fc04a7c53ab97b51334f1bad">debug_target_projection</a> (double target_pos, <a class="el" href="classVertex.html">Vertex</a> *vtx)</td></tr>
+<tr class="memitem:a0d7b3b52a02b5aa6dd30b4bf14b893b5" id="r_a0d7b3b52a02b5aa6dd30b4bf14b893b5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structutils_1_1GenSliceVars.html">GenSliceVars</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d7b3b52a02b5aa6dd30b4bf14b893b5">genSliceVariables</a> (const std::vector&lt; <a class="el" href="classMCParticle.html">MCParticle</a> * &gt; &amp;mcps)</td></tr>
+<tr class="memdesc:a0d7b3b52a02b5aa6dd30b4bf14b893b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the slicing variables from an event's <a class="el" href="classMCParticle.html">MCParticle</a> collection.  <br /></td></tr>
 <tr class="memitem:adc59f2c9266725bcf0bf8461f641176d" id="r_adc59f2c9266725bcf0bf8461f641176d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc59f2c9266725bcf0bf8461f641176d">getTruthPDG</a> (<a class="el" href="classTrack.html">Track</a> &amp;trk, const std::vector&lt; <a class="el" href="classMCParticle.html">MCParticle</a> * &gt; *mcParticles, bool debug=false)</td></tr>
 <tr class="memdesc:adc59f2c9266725bcf0bf8461f641176d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the PDG code of the truth particle best matching this track.  <br /></td></tr>
 <tr class="memitem:a5452f868c7ab5f46a58b884dd391245f" id="r_a5452f868c7ab5f46a58b884dd391245f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5452f868c7ab5f46a58b884dd391245f">hasTruthMatch</a> (<a class="el" href="classTrack.html">Track</a> &amp;trk, const std::vector&lt; <a class="el" href="classMCParticle.html">MCParticle</a> * &gt; *mcParticles, bool debug=false)</td></tr>
@@ -460,6 +468,34 @@ false </dd></dl>
 
 <p>description </p>
 <dl class="todo"><dt><b><a class="el" href="todo.html#_todo000013">Todo</a></b></dt><dd>extern? </dd></dl>
+
+</div>
+</div>
+<a id="a0d7b3b52a02b5aa6dd30b4bf14b893b5" name="a0d7b3b52a02b5aa6dd30b4bf14b893b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d7b3b52a02b5aa6dd30b4bf14b893b5">&#9670;&#160;</a></span>genSliceVariables()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structutils_1_1GenSliceVars.html">GenSliceVars</a> genSliceVariables </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="classMCParticle.html">MCParticle</a> * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>mcps</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute the slicing variables from an event's <a class="el" href="classMCParticle.html">MCParticle</a> collection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mcps</td><td>The event's MC particles (null entries are skipped) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The slicing variables; see <a class="el" href="structutils_1_1GenSliceVars.html" title="Generator-level slicing variables of the mass-sliced LHE background samples.">GenSliceVars</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="GenSliceVariables_8cxx_source.html#l00031">31</a> of file <a class="el" href="GenSliceVariables_8cxx_source.html">GenSliceVariables.cxx</a>.</p>
 
 </div>
 </div>

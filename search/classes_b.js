@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['optimizationprocessor_0',['OptimizationProcessor',['../classOptimizationProcessor.html',1,'']]],
-  ['options_1',['Options',['../structTrackCorrector_1_1Options.html',1,'TrackCorrector']]]
+  ['newvertexanaprocessor_0',['NewVertexAnaProcessor',['../classNewVertexAnaProcessor.html',1,'']]],
+  ['ntupplizer_1',['NTupplizer',['../classNTupplizer.html',1,'']]]
 ];
