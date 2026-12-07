@@ -1,0 +1,13 @@
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014358/merged_hps_014358_job156.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014394/merged_hps_014394_job173.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014394/merged_hps_014394_job174.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014423/merged_hps_014423_job201.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014423/merged_hps_014423_job202.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014493/merged_hps_014493_job277.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014512/merged_hps_014512_job297.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014512/merged_hps_014512_job296.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014567/merged_hps_014567_job352.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014567/merged_hps_014567_job350.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014567/merged_hps_014567_job351.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014727/merged_hps_014727_job483.root
+/sdf/data/hps/physics2021/data/recon/pass5_v9/merged/merge-batch-1//hps_014727/merged_hps_014727_job484.root
