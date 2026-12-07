@@ -6,68 +6,13 @@
 
 #include "PreselectAndCategorize2021.h"
 
-#include <array>
+#include "GenSliceVariables.h"
+
 #include <cmath>
 #include <map>
 #include <string>
 
 namespace {
-
-/**
- * Slicing variables of the mass-sliced LHE background samples, from the generator-level
- * (GenStatus 3) MCParticle copies. Duplicate copies (RAD carries two identical sets) are removed
- * by momentum; leptons are treated as massless, as in the generator cuts.
- *
- *   s_ee      = max over the generated electrons e-_i of m(e+, e-_i). This is the tritrig slicing
- *               variable (max over the two e+e- pairings) and the RAD one (max(m(e+e-),
- *               m(e+, recoil e-))); a status-3 mu- (the LHE recoil in RAD) counts as an electron.
- *   s_egamma  = max over generated (e-, gamma) pairs of m(e-, gamma): the WAB slicing variable.
- *
- * Both are -1 when the needed particles are absent (e.g. events without status-3 copies).
- */
-struct GenSliceVars {
-    double s_ee{-1.0};
-    double s_egamma{-1.0};
-    int n_status3{0};
-};
-
-GenSliceVars genSliceVariables(const std::vector<MCParticle*>& mcps) {
-    std::vector<std::array<double, 3>> pos, ele, gam;
-    auto add_unique = [](std::vector<std::array<double, 3>>& v, const std::array<double, 3>& p) {
-        for (const auto& q : v)
-            if (std::fabs(q[0] - p[0]) < 1e-6 && std::fabs(q[1] - p[1]) < 1e-6 && std::fabs(q[2] - p[2]) < 1e-6)
-                return false;
-        v.push_back(p);
-        return true;
-    };
-    GenSliceVars out;
-    for (const MCParticle* mcp : mcps) {
-        if (mcp == nullptr || mcp->getGenStatus() != 3) continue;
-        const auto m = mcp->getMomentum();
-        const std::array<double, 3> p{m.at(0), m.at(1), m.at(2)};
-        bool added = false;
-        switch (mcp->getPDG()) {
-            case -11: added = add_unique(pos, p); break;
-            case 11:
-            case 13: added = add_unique(ele, p); break;
-            case 22: added = add_unique(gam, p); break;
-            default: break;
-        }
-        if (added) out.n_status3++;
-    }
-    auto mass = [](const std::array<double, 3>& a, const std::array<double, 3>& b) {
-        const double ea = std::sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
-        const double eb = std::sqrt(b[0] * b[0] + b[1] * b[1] + b[2] * b[2]);
-        const double m2 = 2.0 * (ea * eb - (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
-        return std::sqrt(std::max(m2, 0.0));
-    };
-    for (const auto& e : ele) {
-        for (const auto& p : pos) out.s_ee = std::max(out.s_ee, mass(p, e));
-        for (const auto& g : gam) out.s_egamma = std::max(out.s_egamma, mass(e, g));
-    }
-    return out;
-}
-
 
 /**
  * Truth origin of a reconstructed track: the MCParticle contributing most hits.
@@ -689,7 +634,7 @@ void PreselectAndCategorize2021::setFile(TFile* out_file) {
         bus_.board_output<bool>(output_tree_.get(), "isRadEle");
         bus_.board_output<double>(output_tree_.get(), "true_vertex_invM");
         bus_.board_output<double>(output_tree_.get(), "true_vertex_psum");
-        // generator-level slicing variables of the mass-sliced LHE samples (see genSliceVariables)
+        // generator-level slicing variables of the mass-sliced LHE samples (see utils::genSliceVariables)
         bus_.board_output<double>(output_tree_.get(), "gen_s_ee");
         bus_.board_output<double>(output_tree_.get(), "gen_s_egamma");
         bus_.board_output<int>(output_tree_.get(), "gen_n_status3");
@@ -1398,7 +1343,7 @@ bool PreselectAndCategorize2021::process(IEvent*) {
          */
         const auto& mc_ptr{bus_.get<std::vector<MCParticle*>>(mcColl_)};
         {
-            const auto sv = genSliceVariables(mc_ptr);
+            const auto sv = utils::genSliceVariables(mc_ptr);
             bus_.set("gen_s_ee", sv.s_ee);
             bus_.set("gen_s_egamma", sv.s_egamma);
             bus_.set("gen_n_status3", sv.n_status3);
