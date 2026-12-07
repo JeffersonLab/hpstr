@@ -14,9 +14,10 @@ var searchData=
   ['appdg_5f_11',['apPDG_',['../classClusterEfficiency2021.html#a3482f8d4e9fcfe521f9970311b31fa92',1,'ClusterEfficiency2021::apPDG_'],['../classPreselectAndCategorize2021.html#a3482f8d4e9fcfe521f9970311b31fa92',1,'PreselectAndCategorize2021::apPDG_'],['../classTruthVertexMatch2021.html#a3482f8d4e9fcfe521f9970311b31fa92',1,'TruthVertexMatch2021::apPDG_']]],
   ['applymeancorr_5f_12',['applyMeanCorr_',['../classTrackSmearingTool.html#a81dd381239302dc7ba466cdad2b220ed',1,'TrackSmearingTool']]],
   ['applysmearing_5f_13',['applySmearing_',['../classTrackCorrector.html#a93c19e7d915cc2425a19f40a0ee339ae',1,'TrackCorrector']]],
-  ['apvana_14',['apvana',['../namespaceconfig_1_1anaApv25xTalk__cfg.html#a25c10fd131144994e5bd4f3f1875b1b5',1,'config::anaApv25xTalk_cfg']]],
-  ['apvchannelmap_5f_15',['apvChannelMap_',['../classModuleMapper.html#ae08d444bc1d7668a9079ebf30f3f3e62',1,'ModuleMapper']]],
-  ['args_16',['args',['../namespaceconfig_1_1anaTrkEff__2016__cfg.html#a8187411843a6284ffb964ef3fb9fcab3',1,'config.anaTrkEff_2016_cfg.args'],['../namespaceconfig_1_1vtxhProcess.html#a8187411843a6284ffb964ef3fb9fcab3',1,'config.vtxhProcess.args']]],
-  ['asymptotic_5flimit_5f_17',['asymptotic_limit_',['../classBumpHunter.html#aecfe482d49262352e9a22b2bfadf8df7',1,'BumpHunter::asymptotic_limit_'],['../classBhMassResSystematicsProcessor.html#aecfe482d49262352e9a22b2bfadf8df7',1,'BhMassResSystematicsProcessor::asymptotic_limit_'],['../classBhToysHistoProcessor.html#aecfe482d49262352e9a22b2bfadf8df7',1,'BhToysHistoProcessor::asymptotic_limit_']]],
-  ['axes_18',['Axes',['../classHistoManager.html#a1e601159702368cdcfc37ca35ea08d0b',1,'HistoManager']]]
+  ['applysvtpositionveto_5f_14',['applySvtPositionVeto_',['../classPreselectAndCategorize2021.html#a21301411ecd4a2dcb41bf0a7b15ae375',1,'PreselectAndCategorize2021']]],
+  ['apvana_15',['apvana',['../namespaceconfig_1_1anaApv25xTalk__cfg.html#a25c10fd131144994e5bd4f3f1875b1b5',1,'config::anaApv25xTalk_cfg']]],
+  ['apvchannelmap_5f_16',['apvChannelMap_',['../classModuleMapper.html#ae08d444bc1d7668a9079ebf30f3f3e62',1,'ModuleMapper']]],
+  ['args_17',['args',['../namespaceconfig_1_1anaTrkEff__2016__cfg.html#a8187411843a6284ffb964ef3fb9fcab3',1,'config.anaTrkEff_2016_cfg.args'],['../namespaceconfig_1_1vtxhProcess.html#a8187411843a6284ffb964ef3fb9fcab3',1,'config.vtxhProcess.args']]],
+  ['asymptotic_5flimit_5f_18',['asymptotic_limit_',['../classBumpHunter.html#aecfe482d49262352e9a22b2bfadf8df7',1,'BumpHunter::asymptotic_limit_'],['../classBhMassResSystematicsProcessor.html#aecfe482d49262352e9a22b2bfadf8df7',1,'BhMassResSystematicsProcessor::asymptotic_limit_'],['../classBhToysHistoProcessor.html#aecfe482d49262352e9a22b2bfadf8df7',1,'BhToysHistoProcessor::asymptotic_limit_']]],
+  ['axes_19',['Axes',['../classHistoManager.html#a1e601159702368cdcfc37ca35ea08d0b',1,'HistoManager']]]
 ];

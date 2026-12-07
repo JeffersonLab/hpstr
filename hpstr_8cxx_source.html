@@ -100,7 +100,7 @@ $(function() {
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keywordtype">void</span> <a class="code hl_function" href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">displayUsage</a>(); </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
 <div class="foldopen" id="foldopen00026" data-start="{" data-end="}">
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="hpstr_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627">   26</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="hpstr_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) { </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="hpstr_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627">   26</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="svt-position-timing-mask-parser_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) { </div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (argc &lt; 2) {</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <a class="code hl_function" href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">displayUsage</a>(); </div>
@@ -169,26 +169,27 @@ $(function() {
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    } <span class="keywordflow">catch</span> (exception&amp; e) { </div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Error! [&quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="stringliteral">&quot;] \n&quot;</span>;</div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        std::cerr &lt;&lt; <span class="stringliteral">&quot;Program aborted. &quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    } </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">return</span> EXIT_FAILURE;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    } </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>}</div>
 </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
-<div class="foldopen" id="foldopen00102" data-start="{" data-end="}">
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">  102</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">displayUsage</a>() {</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    printf(<span class="stringliteral">&quot;Usage: hpstr [application arguments] {configuration_script.py}&quot;</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            <span class="stringliteral">&quot; [arguments to configuration script]\n&quot;</span>);</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span> </div>
+<div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">  103</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">displayUsage</a>() {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    printf(<span class="stringliteral">&quot;Usage: hpstr [application arguments] {configuration_script.py}&quot;</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            <span class="stringliteral">&quot; [arguments to configuration script]\n&quot;</span>);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
 </div>
 <div class="ttc" id="aConfigurePython_8h_html"><div class="ttname"><a href="ConfigurePython_8h.html">ConfigurePython.h</a></div><div class="ttdoc">Utility class that reads/executes a python script and creates a Process object based on the input.</div></div>
 <div class="ttc" id="aclassConfigurePython_html"><div class="ttname"><a href="classConfigurePython.html">ConfigurePython</a></div><div class="ttdef"><b>Definition</b> <a href="ConfigurePython_8h_source.html#l00031">ConfigurePython.h:31</a></div></div>
 <div class="ttc" id="aclassConfigurePython_html_ad850bbb6b6062da47d14d115fc42a85e"><div class="ttname"><a href="classConfigurePython.html#ad850bbb6b6062da47d14d115fc42a85e">ConfigurePython::makeProcess</a></div><div class="ttdeci">Process * makeProcess()</div><div class="ttdef"><b>Definition</b> <a href="ConfigurePython_8cxx_source.html#l00300">ConfigurePython.cxx:300</a></div></div>
 <div class="ttc" id="aclassProcess_html"><div class="ttname"><a href="classProcess.html">Process</a></div><div class="ttdef"><b>Definition</b> <a href="Process_8h_source.html#l00029">Process.h:29</a></div></div>
-<div class="ttc" id="ahpstr_8cxx_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="hpstr_8cxx.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdef"><b>Definition</b> <a href="#l00026">hpstr.cxx:26</a></div></div>
-<div class="ttc" id="ahpstr_8cxx_html_ac6d9c0e1365076a3de0ba4c8113c3ccb"><div class="ttname"><a href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">displayUsage</a></div><div class="ttdeci">void displayUsage()</div><div class="ttdef"><b>Definition</b> <a href="#l00102">hpstr.cxx:102</a></div></div>
+<div class="ttc" id="ahpstr_8cxx_html_ac6d9c0e1365076a3de0ba4c8113c3ccb"><div class="ttname"><a href="hpstr_8cxx.html#ac6d9c0e1365076a3de0ba4c8113c3ccb">displayUsage</a></div><div class="ttdeci">void displayUsage()</div><div class="ttdef"><b>Definition</b> <a href="#l00103">hpstr.cxx:103</a></div></div>
+<div class="ttc" id="asvt-position-timing-mask-parser_8cxx_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="svt-position-timing-mask-parser_8cxx.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdef"><b>Definition</b> <a href="svt-position-timing-mask-parser_8cxx_source.html#l00042">svt-position-timing-mask-parser.cxx:42</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
