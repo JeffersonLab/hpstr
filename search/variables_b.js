@@ -32,6 +32,11 @@ var searchData=
   ['libs_5floaded_5f_29',['libs_loaded_',['../classProcessorFactory.html#a8b8c781b3c13493dba62aee40ba6980f',1,'ProcessorFactory']]],
   ['llowcut_30',['lLowCut',['../classApv25RoXtalkAnaProcessor.html#a5fd0fa633f625ae76326077efd04e58d',1,'Apv25RoXtalkAnaProcessor']]],
   ['logeps2_5f_31',['logEps2_',['../classSimpZBiOptimizationProcessor.html#a1185bf9f80b6a16684fad9dec253bb97',1,'SimpZBiOptimizationProcessor']]],
-  ['lower_5fbound_5f_32',['lower_bound_',['../classBumpHunter.html#ac334956f3e0c53dcaf9d71cc8ec5b523',1,'BumpHunter']]],
-  ['lowmass_5f_33',['lowMass_',['../classMutableTTree.html#ad6b8b2cbeed86c3fa2425467a2eef5fa',1,'MutableTTree::lowMass_'],['../classOptimizationProcessor.html#ad6b8b2cbeed86c3fa2425467a2eef5fa',1,'OptimizationProcessor::lowMass_']]]
+  ['loo_5fda_5f_32',['loo_da_',['../classTrack.html#ab9e5680c0a6c5b2c3a914ae9568fda36',1,'Track']]],
+  ['loo_5fdchi2_5fhit_5f_33',['loo_dchi2_hit_',['../classTrack.html#a12cce3b858213b4d8e895028f69fa7d3',1,'Track']]],
+  ['loo_5fdchi2_5fkink_5f_34',['loo_dchi2_kink_',['../classTrack.html#ae74fa73f04a9fed4fce9511dd653b520',1,'Track']]],
+  ['loo_5fk_5f_35',['loo_K_',['../classTrack.html#ae47a40c419f3bf96a9a93b2dd525d82d',1,'Track']]],
+  ['loo_5fstatus_5f_36',['loo_status_',['../classTrack.html#abd6d1077d802e1238788932f309835c2',1,'Track']]],
+  ['lower_5fbound_5f_37',['lower_bound_',['../classBumpHunter.html#ac334956f3e0c53dcaf9d71cc8ec5b523',1,'BumpHunter']]],
+  ['lowmass_5f_38',['lowMass_',['../classMutableTTree.html#ad6b8b2cbeed86c3fa2425467a2eef5fa',1,'MutableTTree::lowMass_'],['../classOptimizationProcessor.html#ad6b8b2cbeed86c3fa2425467a2eef5fa',1,'OptimizationProcessor::lowMass_']]]
 ];

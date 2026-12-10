@@ -1,8 +1,19 @@
 var searchData=
 [
-  ['gbl_5ftracks_0',['GBL_TRACKS',['../namespaceCollections.html#a3fe28416324ba7aea8e8eea751994f09',1,'Collections']]],
-  ['gen_5f_1',['gen_',['../classMCParticle.html#a4bddd88583a5b76910aa2951c7b814b1',1,'MCParticle']]],
-  ['generator_5f_2',['generator_',['../classTrackSmearingTool.html#a6bdd8328398f4b7474c2e3dd0016ebc6',1,'TrackSmearingTool']]],
-  ['goodness_5fpid_5f_3',['goodness_pid_',['../classParticle.html#a4013d98e215f51f574ff228a7bfc1de3',1,'Particle']]],
-  ['graphs_5f_4',['graphs_',['../classZBiHistos.html#aa4b1234c69fa7c3b1983cc34a4720a71',1,'ZBiHistos']]]
+  ['gbl_5fchi2_5f_0',['gbl_chi2_',['../classTrack.html#a66e5c22a91610d70bf473bc11108372f',1,'Track']]],
+  ['gbl_5fchi2_5fhit_5f_1',['gbl_chi2_hit_',['../classTrack.html#ae1c682ac95a9a36fa8d3b1c14c839665',1,'Track']]],
+  ['gbl_5fchi2_5fkink_5f_2',['gbl_chi2_kink_',['../classTrack.html#a9157ddaf711717e9fdaaa1502d9623ca',1,'Track']]],
+  ['gbl_5fcov_5f_3',['gbl_cov_',['../classTrack.html#a5174d0627db57ca57c700d7c675a83e2',1,'Track']]],
+  ['gbl_5fkink_5flambda_5f_4',['gbl_kink_lambda_',['../classTrack.html#a284eb182dfdac7b03572f985a7c217a6',1,'Track']]],
+  ['gbl_5fkink_5fphi_5f_5',['gbl_kink_phi_',['../classTrack.html#ac1d5abe69ddf731cc9b58acc5f9b7269',1,'Track']]],
+  ['gbl_5fndf_5f_6',['gbl_ndf_',['../classTrack.html#a86549b1273872c5c48fc2c4a9767d9de',1,'Track']]],
+  ['gbl_5fperigee_5f_7',['gbl_perigee_',['../classTrack.html#aa5504cab0f7f0ca46fe5fe5ac4835a54',1,'Track']]],
+  ['gbl_5fref_5f_8',['gbl_ref_',['../classTrack.html#a3619a1d319d22373559fb83d7d44407a',1,'Track']]],
+  ['gbl_5fres_5f_9',['gbl_res_',['../classTrack.html#a5b4bd226f1571ede290c40a78d7c80b2',1,'Track']]],
+  ['gbl_5fres_5fvar_5f_10',['gbl_res_var_',['../classTrack.html#a8d83009c2a3ce56738cf6eddc12c4cd4',1,'Track']]],
+  ['gbl_5ftracks_11',['GBL_TRACKS',['../namespaceCollections.html#a3fe28416324ba7aea8e8eea751994f09',1,'Collections']]],
+  ['gen_5f_12',['gen_',['../classMCParticle.html#a4bddd88583a5b76910aa2951c7b814b1',1,'MCParticle']]],
+  ['generator_5f_13',['generator_',['../classTrackSmearingTool.html#a6bdd8328398f4b7474c2e3dd0016ebc6',1,'TrackSmearingTool']]],
+  ['goodness_5fpid_5f_14',['goodness_pid_',['../classParticle.html#a4013d98e215f51f574ff228a7bfc1de3',1,'Particle']]],
+  ['graphs_5f_15',['graphs_',['../classZBiHistos.html#aa4b1234c69fa7c3b1983cc34a4720a71',1,'ZBiHistos']]]
 ];

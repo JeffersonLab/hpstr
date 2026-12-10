@@ -161,6 +161,13 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a0ed5e51f1acef8ad445da8df6afd6156"><td class="mdescLeft">&#160;</td><td class="mdescRight">event-level raw hits, for the closure control  <br /></td></tr>
 <tr class="memitem:a137254086083432875feef6b753eed01" id="r_a137254086083432875feef6b753eed01"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a137254086083432875feef6b753eed01">trackStateLocation_</a> {&quot;&quot;}</td></tr>
 <tr class="memdesc:a137254086083432875feef6b753eed01"><td class="mdescLeft">&#160;</td><td class="mdescRight">select track state for tracks DEFAULT AtIP  <br /></td></tr>
+<tr class="memitem:a2b647aaef6677c25a448493672d25480" id="r_a2b647aaef6677c25a448493672d25480"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b647aaef6677c25a448493672d25480">kfXKinkRelCollLcio_</a> {&quot;&quot;}</td></tr>
+<tr class="memitem:aa218b8569ac244c1dae50d286701a753" id="r_aa218b8569ac244c1dae50d286701a753"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa218b8569ac244c1dae50d286701a753">kfZKinkRelCollLcio_</a> {&quot;&quot;}</td></tr>
+<tr class="memitem:a01d7c04c8d3119ac69c7fd3aaeff7c63" id="r_a01d7c04c8d3119ac69c7fd3aaeff7c63"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01d7c04c8d3119ac69c7fd3aaeff7c63">kfUnbiasResRelCollLcio_</a> {&quot;&quot;}</td></tr>
+<tr class="memitem:aa616d9b5616d850bc71e7153f15eba52" id="r_aa616d9b5616d850bc71e7153f15eba52"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa616d9b5616d850bc71e7153f15eba52">kfUnbiasIntRelCollLcio_</a> {&quot;&quot;}</td></tr>
+<tr class="memitem:aac06c4762f74668d462b5654ca39d034" id="r_aac06c4762f74668d462b5654ca39d034"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac06c4762f74668d462b5654ca39d034">kfGblUnbiasResRelCollLcio_</a> {&quot;&quot;}</td></tr>
+<tr class="memitem:a70a430e55f5253f54a150eee00324d76" id="r_a70a430e55f5253f54a150eee00324d76"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70a430e55f5253f54a150eee00324d76">kfHitInfoRelCollLcio_</a> {&quot;&quot;}</td></tr>
+<tr class="memitem:a0bb7cad1e54386d8b19b5a2be8c453da" id="r_a0bb7cad1e54386d8b19b5a2be8c453da"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0bb7cad1e54386d8b19b5a2be8c453da">kfSwapRobustRelCollLcio_</a> {&quot;&quot;}</td></tr>
 <tr class="memitem:aa4b89d94a51efab46ea8f99648c5d7cf" id="r_aa4b89d94a51efab46ea8f99648c5d7cf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4b89d94a51efab46ea8f99648c5d7cf">truthClosure_</a> {0}</td></tr>
 <tr class="memdesc:aa4b89d94a51efab46ea8f99648c5d7cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the truth-link closure test and print a summary in <a class="el" href="#a32d626626eee0bc4ade146973f6abb1c" title="Callback for the Processor to take any necessary action when the processing of events finishes.">finalize()</a>.  <br /></td></tr>
 <tr class="memitem:a21dfd06817cc880a2dd026644152c09b" id="r_a21dfd06817cc880a2dd026644152c09b"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21dfd06817cc880a2dd026644152c09b">bfield_</a> {-1.}</td></tr>
@@ -283,7 +290,7 @@ Additional Inherited Members</h2></td></tr>
 <p>The classification the downstream code cannot make for itself: <a class="el" href="namespaceutils.html#adc59f2c9266725bcf0bf8461f641176d" title="Get the PDG code of the truth particle best matching this track.">utils::getTruthPDG</a> returns 0 both when the id resolves to nothing and when it resolves to a non-e+-, and hasTruthMatch collapses both into "no truth
 link" &ndash; the same value a track with no relations at all gets.</p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00315">315</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00334">334</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
 
 </div>
 </div>
@@ -351,7 +358,7 @@ link" &ndash; the same value a track with no relations at all gets.</p>
 
 <p>Implements <a class="el" href="classProcessor.html#a5882b5eaf11f8b1561d5bb4ecdc217c3">Processor</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00431">431</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00450">450</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
 
 </div>
 </div>
@@ -388,7 +395,7 @@ link" &ndash; the same value a track with no relations at all gets.</p>
 
 <p>Implements <a class="el" href="classProcessor.html#ac35b4d4ae3c704c4f9764e8cbbb3a790">Processor</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00042">42</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00049">49</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
 
 </div>
 </div>
@@ -430,7 +437,7 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 
 <p>Implements <a class="el" href="classProcessor.html#a1ed21b6d43e34aa191677e80ecf2fd78">Processor</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00051">51</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00058">58</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
 
 </div>
 </div>
@@ -459,7 +466,7 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 
 <p>Print the closure summary. Called from <a class="el" href="#a32d626626eee0bc4ade146973f6abb1c" title="Callback for the Processor to take any necessary action when the processing of events finishes.">finalize()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00372">372</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8cxx_source.html#l00391">391</a> of file <a class="el" href="VertexProcessor_8cxx_source.html">VertexProcessor.cxx</a>.</p>
 
 </div>
 </div>
@@ -486,7 +493,7 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 
 <p>magnetic field </p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00166">166</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00175">175</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
 
 </div>
 </div>
@@ -536,7 +543,7 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 
 <p>Debug Level. </p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00170">170</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00179">179</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
 
 </div>
 </div>
@@ -586,6 +593,175 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 <p>Containers to hold all <a class="el" href="classTrackerHit.html">TrackerHit</a> objects. </p>
 
 <p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00147">147</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="aac06c4762f74668d462b5654ca39d034" name="aac06c4762f74668d462b5654ca39d034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac06c4762f74668d462b5654ca39d034">&#9670;&#160;</a></span>kfGblUnbiasResRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfGblUnbiasResRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00169">169</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="a70a430e55f5253f54a150eee00324d76" name="a70a430e55f5253f54a150eee00324d76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70a430e55f5253f54a150eee00324d76">&#9670;&#160;</a></span>kfHitInfoRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfHitInfoRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00170">170</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="a0bb7cad1e54386d8b19b5a2be8c453da" name="a0bb7cad1e54386d8b19b5a2be8c453da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bb7cad1e54386d8b19b5a2be8c453da">&#9670;&#160;</a></span>kfSwapRobustRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfSwapRobustRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00171">171</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="aa616d9b5616d850bc71e7153f15eba52" name="aa616d9b5616d850bc71e7153f15eba52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa616d9b5616d850bc71e7153f15eba52">&#9670;&#160;</a></span>kfUnbiasIntRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfUnbiasIntRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00168">168</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="a01d7c04c8d3119ac69c7fd3aaeff7c63" name="a01d7c04c8d3119ac69c7fd3aaeff7c63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01d7c04c8d3119ac69c7fd3aaeff7c63">&#9670;&#160;</a></span>kfUnbiasResRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfUnbiasResRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00167">167</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="a2b647aaef6677c25a448493672d25480" name="a2b647aaef6677c25a448493672d25480"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b647aaef6677c25a448493672d25480">&#9670;&#160;</a></span>kfXKinkRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfXKinkRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Per-sensor Kalman quantities on the vertex tracks (as in <a class="el" href="classTrackingProcessor.html" title="Insert description here. more details.">TrackingProcessor</a>) </p>
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00165">165</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+
+</div>
+</div>
+<a id="aa218b8569ac244c1dae50d286701a753" name="aa218b8569ac244c1dae50d286701a753"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa218b8569ac244c1dae50d286701a753">&#9670;&#160;</a></span>kfZKinkRelCollLcio_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string kfZKinkRelCollLcio_ {&quot;&quot;}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00166">166</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
 
 </div>
 </div>
@@ -889,7 +1065,7 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 
 <p>Run the truth-link closure test and print a summary in <a class="el" href="#a32d626626eee0bc4ade146973f6abb1c" title="Callback for the Processor to take any necessary action when the processing of events finishes.">finalize()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00164">164</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00173">173</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
 
 </div>
 </div>
@@ -915,7 +1091,7 @@ mean anything downstream": <a class="el" href="classMCParticleProcessor.html" ti
 
 <p>Load hit collections, otherwise get from getSubdetectorHitNumbers. </p>
 
-<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00168">168</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VertexProcessor_8h_source.html#l00177">177</a> of file <a class="el" href="VertexProcessor_8h_source.html">VertexProcessor.h</a>.</p>
 
 </div>
 </div>

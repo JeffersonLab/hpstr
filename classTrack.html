@@ -160,6 +160,65 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9ede4cbeb06ba95561c43e65c2d1e5d5" id="r_a9ede4cbeb06ba95561c43e65c2d1e5d5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ede4cbeb06ba95561c43e65c2d1e5d5">getLambdaKink</a> (const int layer) const</td></tr>
 <tr class="memitem:aad224675e3ec84880748f4e5ec31d2e2" id="r_aad224675e3ec84880748f4e5ec31d2e2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad224675e3ec84880748f4e5ec31d2e2">setPhiKink</a> (const int layer, const double phi_kink)</td></tr>
 <tr class="memitem:a119ddd9baf4914ac961c8d863862eca5" id="r_a119ddd9baf4914ac961c8d863862eca5"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a119ddd9baf4914ac961c8d863862eca5">getPhiKink</a> (const int layer) const</td></tr>
+<tr class="memitem:a8ec580e3724930333448f3286c736508" id="r_a8ec580e3724930333448f3286c736508"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ec580e3724930333448f3286c736508">setUnbiasedResidual</a> (const int layer, const float res, const float var)</td></tr>
+<tr class="memitem:a8e473a964587118a1a95b551b174e7cf" id="r_a8e473a964587118a1a95b551b174e7cf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e473a964587118a1a95b551b174e7cf">getUnbiasedResidual</a> (const int layer) const</td></tr>
+<tr class="memitem:aa8b5c09e5b6928922cfcd615f7c15cde" id="r_aa8b5c09e5b6928922cfcd615f7c15cde"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8b5c09e5b6928922cfcd615f7c15cde">getUnbiasedResidualVar</a> (const int layer) const</td></tr>
+<tr class="memitem:af49a21d47f7c219bd586637092632bec" id="r_af49a21d47f7c219bd586637092632bec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af49a21d47f7c219bd586637092632bec">setUnbiasedPredVar</a> (const int layer, const float var)</td></tr>
+<tr class="memitem:a60f79005afce6c484d2bc5cf92fcd072" id="r_a60f79005afce6c484d2bc5cf92fcd072"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60f79005afce6c484d2bc5cf92fcd072">getUnbiasedPredVar</a> (const int layer) const</td></tr>
+<tr class="memitem:a92268033b0541c2f97336babcf2e323f" id="r_a92268033b0541c2f97336babcf2e323f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92268033b0541c2f97336babcf2e323f">setGblResidual</a> (const int layer, const float res, const float var)</td></tr>
+<tr class="memitem:a92e87b0441bbde99a5311c70805c82a7" id="r_a92e87b0441bbde99a5311c70805c82a7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92e87b0441bbde99a5311c70805c82a7">getGblResidual</a> (const int layer) const</td></tr>
+<tr class="memitem:a7325b79eac7534fc8f9297f6763e35e7" id="r_a7325b79eac7534fc8f9297f6763e35e7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7325b79eac7534fc8f9297f6763e35e7">getGblResidualVar</a> (const int layer) const</td></tr>
+<tr class="memitem:a145ce23bd28e396d7001204280321e11" id="r_a145ce23bd28e396d7001204280321e11"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a145ce23bd28e396d7001204280321e11">setHitInfo</a> (const int layer, const float time, const float rawcharge, const int nstrips)</td></tr>
+<tr class="memitem:a3f427d90741e59538ab3e1069d5c54d5" id="r_a3f427d90741e59538ab3e1069d5c54d5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f427d90741e59538ab3e1069d5c54d5">getHitTime</a> (const int layer) const</td></tr>
+<tr class="memitem:ade2ac21d36ac2c6b42a72e101f76216f" id="r_ade2ac21d36ac2c6b42a72e101f76216f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade2ac21d36ac2c6b42a72e101f76216f">getHitRawCharge</a> (const int layer) const</td></tr>
+<tr class="memitem:a89956de96b701c6cb2b617cc676b77a0" id="r_a89956de96b701c6cb2b617cc676b77a0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89956de96b701c6cb2b617cc676b77a0">getHitNStrips</a> (const int layer) const</td></tr>
+<tr class="memitem:aec510f9646dd762ce40dbf506624dc30" id="r_aec510f9646dd762ce40dbf506624dc30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec510f9646dd762ce40dbf506624dc30">setSharedHitMask</a> (const int mask)</td></tr>
+<tr class="memitem:a18c7373aca73040e13296126910d0434" id="r_a18c7373aca73040e13296126910d0434"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18c7373aca73040e13296126910d0434">getSharedHitMask</a> () const</td></tr>
+<tr class="memitem:a8564e26374813ed2561ce9eef396f44d" id="r_a8564e26374813ed2561ce9eef396f44d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8564e26374813ed2561ce9eef396f44d">setGblChi2Ndf</a> (const float chi2, const int ndf)</td></tr>
+<tr class="memitem:a359da392b6e597c4f837704fdb7783e7" id="r_a359da392b6e597c4f837704fdb7783e7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a359da392b6e597c4f837704fdb7783e7">getGblChi2</a> () const</td></tr>
+<tr class="memitem:a7b2e4b906fb727663556c3c9e249166d" id="r_a7b2e4b906fb727663556c3c9e249166d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b2e4b906fb727663556c3c9e249166d">getGblNdf</a> () const</td></tr>
+<tr class="memitem:a86ef31763e70646618ef65b575a9c834" id="r_a86ef31763e70646618ef65b575a9c834"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86ef31763e70646618ef65b575a9c834">setSwap</a> (const int layer, const float gain, const float altChi2)</td></tr>
+<tr class="memitem:a7b23254906b6dd6c5c3ec4107ecfc5ec" id="r_a7b23254906b6dd6c5c3ec4107ecfc5ec"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b23254906b6dd6c5c3ec4107ecfc5ec">getSwapGain</a> (const int layer) const</td></tr>
+<tr class="memitem:a13a91b8262dabf0cf97a249fd9e1b5ea" id="r_a13a91b8262dabf0cf97a249fd9e1b5ea"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13a91b8262dabf0cf97a249fd9e1b5ea">getSwapAltChi2</a> (const int layer) const</td></tr>
+<tr class="memitem:a437bcc28a67783da58075dbaba77768b" id="r_a437bcc28a67783da58075dbaba77768b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a437bcc28a67783da58075dbaba77768b">setLoo</a> (const int layer, const int status, const float *K, const float *da, const float dchi2Hit, const float dchi2Kink, const int nOther)</td></tr>
+<tr class="memitem:ab7d38eac69695966e21f496c21816a1d" id="r_ab7d38eac69695966e21f496c21816a1d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7d38eac69695966e21f496c21816a1d">getLooStatus</a> (const int layer) const</td></tr>
+<tr class="memitem:adf22e91b1d312bfc88a659b73789ecfc" id="r_adf22e91b1d312bfc88a659b73789ecfc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf22e91b1d312bfc88a659b73789ecfc">getLooK</a> (const int layer, const int k) const</td></tr>
+<tr class="memitem:ae79e8c9a0b52ce1415b86b9aede9380b" id="r_ae79e8c9a0b52ce1415b86b9aede9380b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae79e8c9a0b52ce1415b86b9aede9380b">getLooDa</a> (const int layer, const int k) const</td></tr>
+<tr class="memitem:a74641e5ed6503d13e59a3535c4a0bb8f" id="r_a74641e5ed6503d13e59a3535c4a0bb8f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74641e5ed6503d13e59a3535c4a0bb8f">getLooDz0</a> (const int layer) const</td></tr>
+<tr class="memitem:a2e933dce88b3cb91d415e88ae0123f1f" id="r_a2e933dce88b3cb91d415e88ae0123f1f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e933dce88b3cb91d415e88ae0123f1f">getLooDtanl</a> (const int layer) const</td></tr>
+<tr class="memitem:a2c756f5cb32cb43b75515d4af1f185fd" id="r_a2c756f5cb32cb43b75515d4af1f185fd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c756f5cb32cb43b75515d4af1f185fd">getLooDchi2Hit</a> (const int layer) const</td></tr>
+<tr class="memitem:aff60b346f56ebdd113ccb1a86d90a53c" id="r_aff60b346f56ebdd113ccb1a86d90a53c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff60b346f56ebdd113ccb1a86d90a53c">getLooDchi2Kink</a> (const int layer) const</td></tr>
+<tr class="memitem:a6bb2652e6be76f6d2225feb23ac8e61e" id="r_a6bb2652e6be76f6d2225feb23ac8e61e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6bb2652e6be76f6d2225feb23ac8e61e">getNOther</a> (const int layer) const</td></tr>
+<tr class="memitem:aada241aadf20f7b218abcaedffed9a85" id="r_aada241aadf20f7b218abcaedffed9a85"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aada241aadf20f7b218abcaedffed9a85">setSite</a> (const int layer, const float kinkLambda, const float kinkPhi, const float theta0)</td></tr>
+<tr class="memitem:a08a514550f0cb5d3612663f32f485ba5" id="r_a08a514550f0cb5d3612663f32f485ba5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08a514550f0cb5d3612663f32f485ba5">getGblKinkLambda</a> (const int layer) const</td></tr>
+<tr class="memitem:ab37684bfac676a5c653346f958538cc8" id="r_ab37684bfac676a5c653346f958538cc8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab37684bfac676a5c653346f958538cc8">getGblKinkPhi</a> (const int layer) const</td></tr>
+<tr class="memitem:ad03bdd8f01b51e9283a77af91438e8e4" id="r_ad03bdd8f01b51e9283a77af91438e8e4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad03bdd8f01b51e9283a77af91438e8e4">getMsTheta0</a> (const int layer) const</td></tr>
+<tr class="memitem:a4e0f122a98b38b791939bb39584f97a5" id="r_a4e0f122a98b38b791939bb39584f97a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e0f122a98b38b791939bb39584f97a5">setBestSwap</a> (const int sensor, const float *da, const float dchi2, const float sigma)</td></tr>
+<tr class="memitem:a7a6bb083e5891e64a5da1be0ca3f4e86" id="r_a7a6bb083e5891e64a5da1be0ca3f4e86"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a6bb083e5891e64a5da1be0ca3f4e86">getBestSwapSensor</a> () const</td></tr>
+<tr class="memitem:af522a32f979e0e66aa2ef48926f12ea2" id="r_af522a32f979e0e66aa2ef48926f12ea2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af522a32f979e0e66aa2ef48926f12ea2">getBestSwapDa</a> (const int k) const</td></tr>
+<tr class="memitem:ac427e95ca5ba8388bec805a995eb0c8b" id="r_ac427e95ca5ba8388bec805a995eb0c8b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac427e95ca5ba8388bec805a995eb0c8b">getBestSwapDz0</a> () const</td></tr>
+<tr class="memitem:af644e87f51fe373a6248cb4ab02bed8a" id="r_af644e87f51fe373a6248cb4ab02bed8a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af644e87f51fe373a6248cb4ab02bed8a">getBestSwapDtanl</a> () const</td></tr>
+<tr class="memitem:a06b7c98728fa7de9f332a7039ac1052a" id="r_a06b7c98728fa7de9f332a7039ac1052a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06b7c98728fa7de9f332a7039ac1052a">getBestSwapDchi2</a> () const</td></tr>
+<tr class="memitem:a2a5bc7c2ea72e1c833ffa4e83e17f147" id="r_a2a5bc7c2ea72e1c833ffa4e83e17f147"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a5bc7c2ea72e1c833ffa4e83e17f147">getBestSwapSigma</a> () const</td></tr>
+<tr class="memitem:a2528c47e70f62a589463637d1dff4f34" id="r_a2528c47e70f62a589463637d1dff4f34"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2528c47e70f62a589463637d1dff4f34">setGblNominal</a> (const float *a, const float *cov, const float *ref, const float chi2Hit, const float chi2Kink)</td></tr>
+<tr class="memitem:ad4e7813746dcc9f94bab97d9012d0e68" id="r_ad4e7813746dcc9f94bab97d9012d0e68"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4e7813746dcc9f94bab97d9012d0e68">getGblPerigee</a> (const int k) const</td></tr>
+<tr class="memitem:a0c9be89e3cedd489bac20f0117561fe2" id="r_a0c9be89e3cedd489bac20f0117561fe2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c9be89e3cedd489bac20f0117561fe2">getGblCov</a> (const int k) const</td></tr>
+<tr class="memitem:a00e6036986a44a6d2ed61c55feab2380" id="r_a00e6036986a44a6d2ed61c55feab2380"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00e6036986a44a6d2ed61c55feab2380">getGblRef</a> (const int k) const</td></tr>
+<tr class="memitem:ad46f6db96dbaf200fc32cb926bec5a2f" id="r_ad46f6db96dbaf200fc32cb926bec5a2f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad46f6db96dbaf200fc32cb926bec5a2f">getGblChi2Hit</a> () const</td></tr>
+<tr class="memitem:a62d6dcd74dec4588a7e4c6bf0a6eaa29" id="r_a62d6dcd74dec4588a7e4c6bf0a6eaa29"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62d6dcd74dec4588a7e4c6bf0a6eaa29">getGblChi2Kink</a> () const</td></tr>
+<tr class="memitem:aebc98fb65da302ff0e8f49a75e6303df" id="r_aebc98fb65da302ff0e8f49a75e6303df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebc98fb65da302ff0e8f49a75e6303df">setMeasErr</a> (const int layer, const float sigma)</td></tr>
+<tr class="memitem:ad9a6c791d9dd78a5d744ade9fa8837ab" id="r_ad9a6c791d9dd78a5d744ade9fa8837ab"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9a6c791d9dd78a5d744ade9fa8837ab">getMeasErr</a> (const int layer) const</td></tr>
+<tr class="memitem:a50b82125c61cd76213d69757e3d863b6" id="r_a50b82125c61cd76213d69757e3d863b6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50b82125c61cd76213d69757e3d863b6">addSwapCandidate</a> (const int sensor, const int nStrips, const int shared, const float dv, const float sigma, const float time, const float rawCharge)</td></tr>
+<tr class="memitem:a8b9664fa388767a91a2cd21f6698c0ed" id="r_a8b9664fa388767a91a2cd21f6698c0ed"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b9664fa388767a91a2cd21f6698c0ed">getNSwapCandidates</a> () const</td></tr>
+<tr class="memitem:ab5d5790d27ba05a186666bea46082362" id="r_ab5d5790d27ba05a186666bea46082362"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5d5790d27ba05a186666bea46082362">getCandSensor</a> (const int i) const</td></tr>
+<tr class="memitem:a1f0a0892b4b6950fa6703cffce43a4b7" id="r_a1f0a0892b4b6950fa6703cffce43a4b7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f0a0892b4b6950fa6703cffce43a4b7">getCandNStrips</a> (const int i) const</td></tr>
+<tr class="memitem:abc65c65dc6af68860a5c1cd195f14efe" id="r_abc65c65dc6af68860a5c1cd195f14efe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc65c65dc6af68860a5c1cd195f14efe">getCandShared</a> (const int i) const</td></tr>
+<tr class="memitem:a2fa1d586088d97da4f99dcdea17c8fbb" id="r_a2fa1d586088d97da4f99dcdea17c8fbb"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fa1d586088d97da4f99dcdea17c8fbb">getCandDv</a> (const int i) const</td></tr>
+<tr class="memitem:a151fddeb9d391fa9bbd5e696c8fa8153" id="r_a151fddeb9d391fa9bbd5e696c8fa8153"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a151fddeb9d391fa9bbd5e696c8fa8153">getCandSigma</a> (const int i) const</td></tr>
+<tr class="memitem:a779708788b368b4b081cf7de66dd91c6" id="r_a779708788b368b4b081cf7de66dd91c6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a779708788b368b4b081cf7de66dd91c6">getCandTime</a> (const int i) const</td></tr>
+<tr class="memitem:a7b8623aa04cf48937cd141ebcb1308a1" id="r_a7b8623aa04cf48937cd141ebcb1308a1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b8623aa04cf48937cd141ebcb1308a1">getCandRawCharge</a> (const int i) const</td></tr>
+<tr class="memitem:ab0ddfb54366b440c5e1cfacdf9b21b32" id="r_ab0ddfb54366b440c5e1cfacdf9b21b32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0ddfb54366b440c5e1cfacdf9b21b32">resetHitLevel</a> ()</td></tr>
+<tr class="memitem:a5f6342926c74614ff2909773a9be1ebf" id="r_a5f6342926c74614ff2909773a9be1ebf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f6342926c74614ff2909773a9be1ebf">copyHitLevel</a> (const <a class="el" href="classTrack.html">Track</a> &amp;other)</td></tr>
 <tr class="memitem:a1b85afd754a3524090061303d684b0f2" id="r_a1b85afd754a3524090061303d684b0f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b85afd754a3524090061303d684b0f2">isTopTrack</a> () const</td></tr>
 <tr class="memitem:a10e7e916bc06a5c039d15c83a7fde231" id="r_a10e7e916bc06a5c039d15c83a7fde231"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10e7e916bc06a5c039d15c83a7fde231">isBottomTrack</a> () const</td></tr>
 <tr class="memitem:a80542412f6235b9c8cbb7217e6d0a955" id="r_a80542412f6235b9c8cbb7217e6d0a955"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80542412f6235b9c8cbb7217e6d0a955">setTrackerHitCount</a> (int nHits)</td></tr>
@@ -174,7 +233,7 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:aeefae6f087ed0c7e6595e17820ed80ab" id="r_aeefae6f087ed0c7e6595e17820ed80ab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeefae6f087ed0c7e6595e17820ed80ab">ClassDef</a> (<a class="el" href="classTrack.html">Track</a>, 1)</td></tr>
+<tr class="memitem:a4808bff77b65b74d16fbd68387e84739" id="r_a4808bff77b65b74d16fbd68387e84739"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4808bff77b65b74d16fbd68387e84739">ClassDef</a> (<a class="el" href="classTrack.html">Track</a>, 2)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -203,6 +262,45 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:aba37cf6f1a87be3ea41680c1786a71a1" id="r_aba37cf6f1a87be3ea41680c1786a71a1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba37cf6f1a87be3ea41680c1786a71a1">z_</a> {-999.}</td></tr>
 <tr class="memitem:ab62609c80165876d8b4ee8a358f70d6e" id="r_ab62609c80165876d8b4ee8a358f70d6e"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab62609c80165876d8b4ee8a358f70d6e">lambda_kinks_</a> [14]</td></tr>
 <tr class="memitem:ae29e7482c52fe2440b05c335d4338891" id="r_ae29e7482c52fe2440b05c335d4338891"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae29e7482c52fe2440b05c335d4338891">phi_kinks_</a> [14]</td></tr>
+<tr class="memitem:ad354abd0acf149b15d346caf0ed9db8e" id="r_ad354abd0acf149b15d346caf0ed9db8e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad354abd0acf149b15d346caf0ed9db8e">ub_res_</a> [14]</td></tr>
+<tr class="memitem:ad7ac92cce0b51fe0f3be0cacb57c3f44" id="r_ad7ac92cce0b51fe0f3be0cacb57c3f44"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7ac92cce0b51fe0f3be0cacb57c3f44">ub_res_var_</a> [14]</td></tr>
+<tr class="memitem:a9297111d6eb9e3844cf671a44e244c58" id="r_a9297111d6eb9e3844cf671a44e244c58"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9297111d6eb9e3844cf671a44e244c58">ub_pred_var_</a> [14]</td></tr>
+<tr class="memitem:a5b4bd226f1571ede290c40a78d7c80b2" id="r_a5b4bd226f1571ede290c40a78d7c80b2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b4bd226f1571ede290c40a78d7c80b2">gbl_res_</a> [14]</td></tr>
+<tr class="memitem:a8d83009c2a3ce56738cf6eddc12c4cd4" id="r_a8d83009c2a3ce56738cf6eddc12c4cd4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d83009c2a3ce56738cf6eddc12c4cd4">gbl_res_var_</a> [14]</td></tr>
+<tr class="memitem:a07ba3e720d78a4494340ef37c1a996f7" id="r_a07ba3e720d78a4494340ef37c1a996f7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07ba3e720d78a4494340ef37c1a996f7">hit_time_</a> [14]</td></tr>
+<tr class="memitem:a25b8de712bb70ea9a43bb60056943c0f" id="r_a25b8de712bb70ea9a43bb60056943c0f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25b8de712bb70ea9a43bb60056943c0f">hit_rawcharge_</a> [14]</td></tr>
+<tr class="memitem:a6b22353b71385112f6dbafb775c1716b" id="r_a6b22353b71385112f6dbafb775c1716b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b22353b71385112f6dbafb775c1716b">hit_nstrips_</a> [14]</td></tr>
+<tr class="memitem:ab948d457153cf165e71bd26cc2c21e2c" id="r_ab948d457153cf165e71bd26cc2c21e2c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab948d457153cf165e71bd26cc2c21e2c">shared_hit_mask_</a> {0}</td></tr>
+<tr class="memitem:a66e5c22a91610d70bf473bc11108372f" id="r_a66e5c22a91610d70bf473bc11108372f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66e5c22a91610d70bf473bc11108372f">gbl_chi2_</a> {-999}</td></tr>
+<tr class="memitem:a86549b1273872c5c48fc2c4a9767d9de" id="r_a86549b1273872c5c48fc2c4a9767d9de"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86549b1273872c5c48fc2c4a9767d9de">gbl_ndf_</a> {-999}</td></tr>
+<tr class="memitem:a82f435430bbc2c26b463a27d573e836d" id="r_a82f435430bbc2c26b463a27d573e836d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82f435430bbc2c26b463a27d573e836d">swap_gain_</a> [14]</td></tr>
+<tr class="memitem:ac20a315f35d0ad0e0a8f2573282492bd" id="r_ac20a315f35d0ad0e0a8f2573282492bd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac20a315f35d0ad0e0a8f2573282492bd">swap_alt_chi2_</a> [14]</td></tr>
+<tr class="memitem:a3c18aa6e82ef757529a3dbf295b050bd" id="r_a3c18aa6e82ef757529a3dbf295b050bd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c18aa6e82ef757529a3dbf295b050bd">swap_sensor_</a> {-1}</td></tr>
+<tr class="memitem:a5c631c255fb1c1d1efde166c0824af0c" id="r_a5c631c255fb1c1d1efde166c0824af0c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c631c255fb1c1d1efde166c0824af0c">swap_da_</a> [5]</td></tr>
+<tr class="memitem:a488a7b2560190a8be620e56de73d700b" id="r_a488a7b2560190a8be620e56de73d700b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a488a7b2560190a8be620e56de73d700b">swap_dchi2_</a> {-999}</td></tr>
+<tr class="memitem:acea08165e5fd203383d5b48ddf830797" id="r_acea08165e5fd203383d5b48ddf830797"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acea08165e5fd203383d5b48ddf830797">swap_sigma_</a> {-999}</td></tr>
+<tr class="memitem:a366a18be3267e924dbb1a0e4adfb58e3" id="r_a366a18be3267e924dbb1a0e4adfb58e3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a366a18be3267e924dbb1a0e4adfb58e3">meas_err_</a> [14]</td></tr>
+<tr class="memitem:abd6d1077d802e1238788932f309835c2" id="r_abd6d1077d802e1238788932f309835c2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd6d1077d802e1238788932f309835c2">loo_status_</a> [14]</td></tr>
+<tr class="memitem:ae47a40c419f3bf96a9a93b2dd525d82d" id="r_ae47a40c419f3bf96a9a93b2dd525d82d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae47a40c419f3bf96a9a93b2dd525d82d">loo_K_</a> [14][5]</td></tr>
+<tr class="memitem:ab9e5680c0a6c5b2c3a914ae9568fda36" id="r_ab9e5680c0a6c5b2c3a914ae9568fda36"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9e5680c0a6c5b2c3a914ae9568fda36">loo_da_</a> [14][5]</td></tr>
+<tr class="memitem:a12cce3b858213b4d8e895028f69fa7d3" id="r_a12cce3b858213b4d8e895028f69fa7d3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12cce3b858213b4d8e895028f69fa7d3">loo_dchi2_hit_</a> [14]</td></tr>
+<tr class="memitem:ae74fa73f04a9fed4fce9511dd653b520" id="r_ae74fa73f04a9fed4fce9511dd653b520"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae74fa73f04a9fed4fce9511dd653b520">loo_dchi2_kink_</a> [14]</td></tr>
+<tr class="memitem:a9d6c3ccf33dd633349be711d6b60c452" id="r_a9d6c3ccf33dd633349be711d6b60c452"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d6c3ccf33dd633349be711d6b60c452">n_other_</a> [14]</td></tr>
+<tr class="memitem:a284eb182dfdac7b03572f985a7c217a6" id="r_a284eb182dfdac7b03572f985a7c217a6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a284eb182dfdac7b03572f985a7c217a6">gbl_kink_lambda_</a> [14]</td></tr>
+<tr class="memitem:ac1d5abe69ddf731cc9b58acc5f9b7269" id="r_ac1d5abe69ddf731cc9b58acc5f9b7269"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1d5abe69ddf731cc9b58acc5f9b7269">gbl_kink_phi_</a> [14]</td></tr>
+<tr class="memitem:ad26488078c631211d2d1f55e1d69ed11" id="r_ad26488078c631211d2d1f55e1d69ed11"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad26488078c631211d2d1f55e1d69ed11">ms_theta0_</a> [14]</td></tr>
+<tr class="memitem:aa5504cab0f7f0ca46fe5fe5ac4835a54" id="r_aa5504cab0f7f0ca46fe5fe5ac4835a54"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5504cab0f7f0ca46fe5fe5ac4835a54">gbl_perigee_</a> [5]</td></tr>
+<tr class="memitem:a5174d0627db57ca57c700d7c675a83e2" id="r_a5174d0627db57ca57c700d7c675a83e2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5174d0627db57ca57c700d7c675a83e2">gbl_cov_</a> [15]</td></tr>
+<tr class="memitem:a3619a1d319d22373559fb83d7d44407a" id="r_a3619a1d319d22373559fb83d7d44407a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3619a1d319d22373559fb83d7d44407a">gbl_ref_</a> [3]</td></tr>
+<tr class="memitem:ae1c682ac95a9a36fa8d3b1c14c839665" id="r_ae1c682ac95a9a36fa8d3b1c14c839665"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1c682ac95a9a36fa8d3b1c14c839665">gbl_chi2_hit_</a> {-999}</td></tr>
+<tr class="memitem:a9157ddaf711717e9fdaaa1502d9623ca" id="r_a9157ddaf711717e9fdaaa1502d9623ca"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9157ddaf711717e9fdaaa1502d9623ca">gbl_chi2_kink_</a> {-999}</td></tr>
+<tr class="memitem:a147c4a06de13478c9f5edced56858f36" id="r_a147c4a06de13478c9f5edced56858f36"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a147c4a06de13478c9f5edced56858f36">cand_sensor_</a></td></tr>
+<tr class="memitem:a1d1dd77331176a31171bdb26fc200ab8" id="r_a1d1dd77331176a31171bdb26fc200ab8"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d1dd77331176a31171bdb26fc200ab8">cand_nstrips_</a></td></tr>
+<tr class="memitem:a93a35baae9df5e1e29bf8244622af9e7" id="r_a93a35baae9df5e1e29bf8244622af9e7"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93a35baae9df5e1e29bf8244622af9e7">cand_shared_</a></td></tr>
+<tr class="memitem:abacf52c2bb4a56ac84b2861ece58d23f" id="r_abacf52c2bb4a56ac84b2861ece58d23f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abacf52c2bb4a56ac84b2861ece58d23f">cand_dv_</a></td></tr>
+<tr class="memitem:ad202b688070c147706ab4e1ef2d97435" id="r_ad202b688070c147706ab4e1ef2d97435"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad202b688070c147706ab4e1ef2d97435">cand_sigma_</a></td></tr>
+<tr class="memitem:ade885cf6b956800ae3880713985b4986" id="r_ade885cf6b956800ae3880713985b4986"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade885cf6b956800ae3880713985b4986">cand_time_</a></td></tr>
+<tr class="memitem:ab63c182d8683456cd7026dc1ccdf3f10" id="r_ab63c182d8683456cd7026dc1ccdf3f10"><td class="memItemLeft" align="right" valign="top">std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab63c182d8683456cd7026dc1ccdf3f10">cand_rawcharge_</a></td></tr>
 <tr class="memitem:a200fe990b3d8ddbfbf7674f61d394b98" id="r_a200fe990b3d8ddbfbf7674f61d394b98"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a200fe990b3d8ddbfbf7674f61d394b98">px_</a> {-9999.}</td></tr>
 <tr class="memitem:a6a3b6147ec17ef13c841e5bb16453a45" id="r_a6a3b6147ec17ef13c841e5bb16453a45"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a3b6147ec17ef13c841e5bb16453a45">py_</a> {-9999.}</td></tr>
 <tr class="memitem:ab7e454c2532abe8a968c1ea01dd9ad86" id="r_ab7e454c2532abe8a968c1ea01dd9ad86"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7e454c2532abe8a968c1ea01dd9ad86">pz_</a> {-9999.}</td></tr>
@@ -252,7 +350,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Destructor </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00016">16</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00101">101</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -279,7 +377,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00086">86</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00172">172</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -341,6 +439,63 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a50b82125c61cd76213d69757e3d863b6" name="a50b82125c61cd76213d69757e3d863b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50b82125c61cd76213d69757e3d863b6">&#9670;&#160;</a></span>addSwapCandidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void addSwapCandidate </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>sensor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nStrips</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>shared</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>dv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>rawCharge</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Swap candidate (KFSwapRobust, V0 legs, optional): another hit within the road on a hit sensor. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00462">462</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="af280c8b9c4b898587bd23877390c49e0" name="af280c8b9c4b898587bd23877390c49e0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af280c8b9c4b898587bd23877390c49e0">&#9670;&#160;</a></span>applyCorrection()</h2>
 
@@ -361,12 +516,12 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>The track decoded type: GSSSSM. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00091">91</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00177">177</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
-<a id="aeefae6f087ed0c7e6595e17820ed80ab" name="aeefae6f087ed0c7e6595e17820ed80ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeefae6f087ed0c7e6595e17820ed80ab">&#9670;&#160;</a></span>ClassDef()</h2>
+<a id="a4808bff77b65b74d16fbd68387e84739" name="a4808bff77b65b74d16fbd68387e84739"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4808bff77b65b74d16fbd68387e84739">&#9670;&#160;</a></span>ClassDef()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,7 +537,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">1</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">2</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -410,7 +565,378 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Reset the <a class="el" href="classTrack.html">Track</a> object </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00023">23</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00108">108</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+
+</div>
+</div>
+<a id="a5f6342926c74614ff2909773a9be1ebf" name="a5f6342926c74614ff2909773a9be1ebf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f6342926c74614ff2909773a9be1ebf">&#9670;&#160;</a></span>copyHitLevel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void copyHitLevel </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classTrack.html">Track</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Copy the per-sensor hit-level quantities and the kinks from another track. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00051">51</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+
+</div>
+</div>
+<a id="af522a32f979e0e66aa2ef48926f12ea2" name="af522a32f979e0e66aa2ef48926f12ea2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af522a32f979e0e66aa2ef48926f12ea2">&#9670;&#160;</a></span>getBestSwapDa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getBestSwapDa </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00433">433</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a06b7c98728fa7de9f332a7039ac1052a" name="a06b7c98728fa7de9f332a7039ac1052a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06b7c98728fa7de9f332a7039ac1052a">&#9670;&#160;</a></span>getBestSwapDchi2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getBestSwapDchi2 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00436">436</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="af644e87f51fe373a6248cb4ab02bed8a" name="af644e87f51fe373a6248cb4ab02bed8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af644e87f51fe373a6248cb4ab02bed8a">&#9670;&#160;</a></span>getBestSwapDtanl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getBestSwapDtanl </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00435">435</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ac427e95ca5ba8388bec805a995eb0c8b" name="ac427e95ca5ba8388bec805a995eb0c8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac427e95ca5ba8388bec805a995eb0c8b">&#9670;&#160;</a></span>getBestSwapDz0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getBestSwapDz0 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00434">434</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a7a6bb083e5891e64a5da1be0ca3f4e86" name="a7a6bb083e5891e64a5da1be0ca3f4e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a6bb083e5891e64a5da1be0ca3f4e86">&#9670;&#160;</a></span>getBestSwapSensor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getBestSwapSensor </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00432">432</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a2a5bc7c2ea72e1c833ffa4e83e17f147" name="a2a5bc7c2ea72e1c833ffa4e83e17f147"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a5bc7c2ea72e1c833ffa4e83e17f147">&#9670;&#160;</a></span>getBestSwapSigma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getBestSwapSigma </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00437">437</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a2fa1d586088d97da4f99dcdea17c8fbb" name="a2fa1d586088d97da4f99dcdea17c8fbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fa1d586088d97da4f99dcdea17c8fbb">&#9670;&#160;</a></span>getCandDv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getCandDv </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00476">476</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a1f0a0892b4b6950fa6703cffce43a4b7" name="a1f0a0892b4b6950fa6703cffce43a4b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f0a0892b4b6950fa6703cffce43a4b7">&#9670;&#160;</a></span>getCandNStrips()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getCandNStrips </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00474">474</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a7b8623aa04cf48937cd141ebcb1308a1" name="a7b8623aa04cf48937cd141ebcb1308a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b8623aa04cf48937cd141ebcb1308a1">&#9670;&#160;</a></span>getCandRawCharge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getCandRawCharge </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00479">479</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ab5d5790d27ba05a186666bea46082362" name="ab5d5790d27ba05a186666bea46082362"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5d5790d27ba05a186666bea46082362">&#9670;&#160;</a></span>getCandSensor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getCandSensor </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00473">473</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="abc65c65dc6af68860a5c1cd195f14efe" name="abc65c65dc6af68860a5c1cd195f14efe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc65c65dc6af68860a5c1cd195f14efe">&#9670;&#160;</a></span>getCandShared()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getCandShared </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00475">475</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a151fddeb9d391fa9bbd5e696c8fa8153" name="a151fddeb9d391fa9bbd5e696c8fa8153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a151fddeb9d391fa9bbd5e696c8fa8153">&#9670;&#160;</a></span>getCandSigma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getCandSigma </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00477">477</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a779708788b368b4b081cf7de66dd91c6" name="a779708788b368b4b081cf7de66dd91c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a779708788b368b4b081cf7de66dd91c6">&#9670;&#160;</a></span>getCandTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getCandTime </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00478">478</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -580,6 +1106,303 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a359da392b6e597c4f837704fdb7783e7" name="a359da392b6e597c4f837704fdb7783e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a359da392b6e597c4f837704fdb7783e7">&#9670;&#160;</a></span>getGblChi2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblChi2 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00375">375</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad46f6db96dbaf200fc32cb926bec5a2f" name="ad46f6db96dbaf200fc32cb926bec5a2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad46f6db96dbaf200fc32cb926bec5a2f">&#9670;&#160;</a></span>getGblChi2Hit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblChi2Hit </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00454">454</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a62d6dcd74dec4588a7e4c6bf0a6eaa29" name="a62d6dcd74dec4588a7e4c6bf0a6eaa29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62d6dcd74dec4588a7e4c6bf0a6eaa29">&#9670;&#160;</a></span>getGblChi2Kink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblChi2Kink </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00455">455</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a0c9be89e3cedd489bac20f0117561fe2" name="a0c9be89e3cedd489bac20f0117561fe2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c9be89e3cedd489bac20f0117561fe2">&#9670;&#160;</a></span>getGblCov()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblCov </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00452">452</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a08a514550f0cb5d3612663f32f485ba5" name="a08a514550f0cb5d3612663f32f485ba5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08a514550f0cb5d3612663f32f485ba5">&#9670;&#160;</a></span>getGblKinkLambda()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblKinkLambda </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00418">418</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ab37684bfac676a5c653346f958538cc8" name="ab37684bfac676a5c653346f958538cc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab37684bfac676a5c653346f958538cc8">&#9670;&#160;</a></span>getGblKinkPhi()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblKinkPhi </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00419">419</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a7b2e4b906fb727663556c3c9e249166d" name="a7b2e4b906fb727663556c3c9e249166d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b2e4b906fb727663556c3c9e249166d">&#9670;&#160;</a></span>getGblNdf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getGblNdf </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00376">376</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad4e7813746dcc9f94bab97d9012d0e68" name="ad4e7813746dcc9f94bab97d9012d0e68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4e7813746dcc9f94bab97d9012d0e68">&#9670;&#160;</a></span>getGblPerigee()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblPerigee </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00451">451</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a00e6036986a44a6d2ed61c55feab2380" name="a00e6036986a44a6d2ed61c55feab2380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00e6036986a44a6d2ed61c55feab2380">&#9670;&#160;</a></span>getGblRef()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblRef </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00453">453</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a92e87b0441bbde99a5311c70805c82a7" name="a92e87b0441bbde99a5311c70805c82a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92e87b0441bbde99a5311c70805c82a7">&#9670;&#160;</a></span>getGblResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblResidual </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00353">353</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a7325b79eac7534fc8f9297f6763e35e7" name="a7325b79eac7534fc8f9297f6763e35e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7325b79eac7534fc8f9297f6763e35e7">&#9670;&#160;</a></span>getGblResidualVar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getGblResidualVar </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00354">354</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="a39af95d014a02a0919fe92a85cf0700e" name="a39af95d014a02a0919fe92a85cf0700e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a39af95d014a02a0919fe92a85cf0700e">&#9670;&#160;</a></span>getHitLayers()</h2>
 
@@ -604,6 +1427,87 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00101">101</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a89956de96b701c6cb2b617cc676b77a0" name="a89956de96b701c6cb2b617cc676b77a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89956de96b701c6cb2b617cc676b77a0">&#9670;&#160;</a></span>getHitNStrips()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getHitNStrips </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00364">364</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ade2ac21d36ac2c6b42a72e101f76216f" name="ade2ac21d36ac2c6b42a72e101f76216f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade2ac21d36ac2c6b42a72e101f76216f">&#9670;&#160;</a></span>getHitRawCharge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getHitRawCharge </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00363">363</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a3f427d90741e59538ab3e1069d5c54d5" name="a3f427d90741e59538ab3e1069d5c54d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f427d90741e59538ab3e1069d5c54d5">&#9670;&#160;</a></span>getHitTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getHitTime </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00362">362</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -705,6 +1609,203 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae79e8c9a0b52ce1415b86b9aede9380b" name="ae79e8c9a0b52ce1415b86b9aede9380b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae79e8c9a0b52ce1415b86b9aede9380b">&#9670;&#160;</a></span>getLooDa()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getLooDa </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00405">405</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a2c756f5cb32cb43b75515d4af1f185fd" name="a2c756f5cb32cb43b75515d4af1f185fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c756f5cb32cb43b75515d4af1f185fd">&#9670;&#160;</a></span>getLooDchi2Hit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getLooDchi2Hit </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00408">408</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="aff60b346f56ebdd113ccb1a86d90a53c" name="aff60b346f56ebdd113ccb1a86d90a53c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff60b346f56ebdd113ccb1a86d90a53c">&#9670;&#160;</a></span>getLooDchi2Kink()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getLooDchi2Kink </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00409">409</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a2e933dce88b3cb91d415e88ae0123f1f" name="a2e933dce88b3cb91d415e88ae0123f1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e933dce88b3cb91d415e88ae0123f1f">&#9670;&#160;</a></span>getLooDtanl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getLooDtanl </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00407">407</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a74641e5ed6503d13e59a3535c4a0bb8f" name="a74641e5ed6503d13e59a3535c4a0bb8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74641e5ed6503d13e59a3535c4a0bb8f">&#9670;&#160;</a></span>getLooDz0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getLooDz0 </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00406">406</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="adf22e91b1d312bfc88a659b73789ecfc" name="adf22e91b1d312bfc88a659b73789ecfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf22e91b1d312bfc88a659b73789ecfc">&#9670;&#160;</a></span>getLooK()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getLooK </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>k</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00404">404</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ab7d38eac69695966e21f496c21816a1d" name="ab7d38eac69695966e21f496c21816a1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7d38eac69695966e21f496c21816a1d">&#9670;&#160;</a></span>getLooStatus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getLooStatus </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00403">403</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="ac2c2416bd82ed72acd53a1e5eee37d7a" name="ac2c2416bd82ed72acd53a1e5eee37d7a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac2c2416bd82ed72acd53a1e5eee37d7a">&#9670;&#160;</a></span>getMcpHits()</h2>
 
@@ -729,6 +1830,33 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00105">105</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad9a6c791d9dd78a5d744ade9fa8837ab" name="ad9a6c791d9dd78a5d744ade9fa8837ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9a6c791d9dd78a5d744ade9fa8837ab">&#9670;&#160;</a></span>getMeasErr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getMeasErr </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00459">459</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -760,6 +1888,33 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ad03bdd8f01b51e9283a77af91438e8e4" name="ad03bdd8f01b51e9283a77af91438e8e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad03bdd8f01b51e9283a77af91438e8e4">&#9670;&#160;</a></span>getMsTheta0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getMsTheta0 </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00420">420</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="adf2de0af04dc9740fbe06f2c457408e0" name="adf2de0af04dc9740fbe06f2c457408e0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adf2de0af04dc9740fbe06f2c457408e0">&#9670;&#160;</a></span>getNdf()</h2>
 
@@ -787,6 +1942,33 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a6bb2652e6be76f6d2225feb23ac8e61e" name="a6bb2652e6be76f6d2225feb23ac8e61e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bb2652e6be76f6d2225feb23ac8e61e">&#9670;&#160;</a></span>getNOther()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getNOther </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00410">410</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="a9cefad9b7134fe2e90babe7fe137d882" name="a9cefad9b7134fe2e90babe7fe137d882"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9cefad9b7134fe2e90babe7fe137d882">&#9670;&#160;</a></span>getNShared()</h2>
 
@@ -810,7 +1992,34 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00352">352</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00510">510</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a8b9664fa388767a91a2cd21f6698c0ed" name="a8b9664fa388767a91a2cd21f6698c0ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b9664fa388767a91a2cd21f6698c0ed">&#9670;&#160;</a></span>getNSwapCandidates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getNSwapCandidates </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00472">472</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1029,7 +2238,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Extrapolated track position. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00061">61</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00147">147</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -1049,7 +2258,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Extrapolated track position at Ecal face. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00053">53</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00139">139</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -1080,6 +2289,33 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a18c7373aca73040e13296126910d0434" name="a18c7373aca73040e13296126910d0434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18c7373aca73040e13296126910d0434">&#9670;&#160;</a></span>getSharedHitMask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getSharedHitMask </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00368">368</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="a9850d6a4047ff7da9d996bbecb6c76be" name="a9850d6a4047ff7da9d996bbecb6c76be"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9850d6a4047ff7da9d996bbecb6c76be">&#9670;&#160;</a></span>getSharedLy0()</h2>
 
@@ -1103,7 +2339,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00357">357</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00515">515</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1130,7 +2366,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00358">358</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00516">516</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1159,6 +2395,60 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>A reference to the hits associated with this track. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00064">64</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a13a91b8262dabf0cf97a249fd9e1b5ea" name="a13a91b8262dabf0cf97a249fd9e1b5ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a13a91b8262dabf0cf97a249fd9e1b5ea">&#9670;&#160;</a></span>getSwapAltChi2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getSwapAltChi2 </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00384">384</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a7b23254906b6dd6c5c3ec4107ecfc5ec" name="a7b23254906b6dd6c5c3ec4107ecfc5ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b23254906b6dd6c5c3ec4107ecfc5ec">&#9670;&#160;</a></span>getSwapGain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getSwapGain </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00383">383</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1240,7 +2530,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>Number of tracker hits associated with this track. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00347">347</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00505">505</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1260,7 +2550,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>The track parameters. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00045">45</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00131">131</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -1345,6 +2635,87 @@ Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>The track type. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00213">213</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a60f79005afce6c484d2bc5cf92fcd072" name="a60f79005afce6c484d2bc5cf92fcd072"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60f79005afce6c484d2bc5cf92fcd072">&#9670;&#160;</a></span>getUnbiasedPredVar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getUnbiasedPredVar </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00345">345</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a8e473a964587118a1a95b551b174e7cf" name="a8e473a964587118a1a95b551b174e7cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e473a964587118a1a95b551b174e7cf">&#9670;&#160;</a></span>getUnbiasedResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getUnbiasedResidual </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00339">339</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="aa8b5c09e5b6928922cfcd615f7c15cde" name="aa8b5c09e5b6928922cfcd615f7c15cde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8b5c09e5b6928922cfcd615f7c15cde">&#9670;&#160;</a></span>getUnbiasedResidualVar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float getUnbiasedResidualVar </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00340">340</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1534,7 +2905,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>True if the track is in the bottom SVT volume, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00337">337</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00495">495</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1670,7 +3041,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <dl class="section return"><dt>Returns</dt><dd>True if the track is in the top SVT volume, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00332">332</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00490">490</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1689,7 +3060,69 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00100">100</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00186">186</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+
+</div>
+</div>
+<a id="ab0ddfb54366b440c5e1cfacdf9b21b32" name="ab0ddfb54366b440c5e1cfacdf9b21b32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0ddfb54366b440c5e1cfacdf9b21b32">&#9670;&#160;</a></span>resetHitLevel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void resetHitLevel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Set every per-sensor hit-level quantity back to its default (-999, mask 0). </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00018">18</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+
+</div>
+</div>
+<a id="a4e0f122a98b38b791939bb39584f97a5" name="a4e0f122a98b38b791939bb39584f97a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e0f122a98b38b791939bb39584f97a5">&#9670;&#160;</a></span>setBestSwap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setBestSwap </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>sensor</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>da</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>dchi2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Best hit swap of the track: its sensor (-1 = none), the perigee change da (k = 0..4: d0, phi0, omega, z0, tanl), the chi2 change, and the swapped-in hit's sigma. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00426">426</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1786,6 +3219,164 @@ Private Attributes</h2></td></tr>
 <p>Set the covariance matrix </p>
 
 <p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00097">97</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a8564e26374813ed2561ce9eef396f44d" name="a8564e26374813ed2561ce9eef396f44d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8564e26374813ed2561ce9eef396f44d">&#9670;&#160;</a></span>setGblChi2Ndf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setGblChi2Ndf </td>
+          <td>(</td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>chi2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>ndf</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>GBL fit chi2 and ndf (KFHitInfo); -1 = GBL fit failed. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00371">371</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a2528c47e70f62a589463637d1dff4f34" name="a2528c47e70f62a589463637d1dff4f34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2528c47e70f62a589463637d1dff4f34">&#9670;&#160;</a></span>setGblNominal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setGblNominal </td>
+          <td>(</td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>cov</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>ref</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>chi2Hit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>chi2Kink</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>GBL fit state (KFHitInfo, all tracks): perigee a (d0, phi0, omega, z0, tanl) relative to the reference point ref (the Kalman AtTarget state's point on the target plane), its covariance (15, lower triangle), and the measurement and kink parts of the chi2. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00444">444</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a92268033b0541c2f97336babcf2e323f" name="a92268033b0541c2f97336babcf2e323f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92268033b0541c2f97336babcf2e323f">&#9670;&#160;</a></span>setGblResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setGblResidual </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>res</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>var</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>GBL (with the Kalman kinks) unbiased residual of the hit on this sensor and its variance; var -1 = GBL fit failed or degenerate hit. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00349">349</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a145ce23bd28e396d7001204280321e11" name="a145ce23bd28e396d7001204280321e11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a145ce23bd28e396d7001204280321e11">&#9670;&#160;</a></span>setHitInfo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setHitInfo </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>time</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>rawcharge</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nstrips</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Time, raw charge and strip multiplicity of the hit on this sensor. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00357">357</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -1895,6 +3486,95 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a437bcc28a67783da58075dbaba77768b" name="a437bcc28a67783da58075dbaba77768b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a437bcc28a67783da58075dbaba77768b">&#9670;&#160;</a></span>setLoo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setLoo </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>status</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>K</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float *</td>          <td class="paramname"><span class="paramname"><em>da</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>dchi2Hit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>dchi2Kink</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>nOther</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Leave-one-out of the hit on this sensor (KFSwapRobust, V0 legs): status (GblHitVariables: 0 ok, 1 no strip data, 2 fit failed, 3 degenerate, 4 straight, 5 perigee failed), K = d(perigee)/d(meas) and da = perigee change when the hit is removed (k = 0..4: d0, phi0, omega, z0, tanl), the measurement and kink parts of the removal dchi2, and the number of other hits on the sensor. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00392">392</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="aebc98fb65da302ff0e8f49a75e6303df" name="aebc98fb65da302ff0e8f49a75e6303df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebc98fb65da302ff0e8f49a75e6303df">&#9670;&#160;</a></span>setMeasErr()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setMeasErr </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>sigma</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Measurement error of the hit on this sensor as used in the fit (KFHitInfo). </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00458">458</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="ae84964e7997e74a3a5b21facf6c1478c" name="ae84964e7997e74a3a5b21facf6c1478c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae84964e7997e74a3a5b21facf6c1478c">&#9670;&#160;</a></span>setMomentum() <span class="overload">[1/3]</span></h2>
 
@@ -1917,7 +3597,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00063">63</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00149">149</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -1945,7 +3625,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00080">80</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00166">166</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -1971,7 +3651,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00074">74</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00160">160</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -2026,7 +3706,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Set number of shared 3D hits </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00350">350</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00508">508</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2174,7 +3854,7 @@ Private Attributes</h2></td></tr>
 <p>Set the track state position. The extrapolation is assumed to use the full 3D field map.</p>
 <p>@parm position The extrapolated track position at track state </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00055">55</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00141">141</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -2195,7 +3875,35 @@ Private Attributes</h2></td></tr>
 <p>Set the extrapolated track position at the Ecal face. The extrapolation is assumed to use the full 3D field map.</p>
 <p>@parm position The extrapolated track position at the Ecal </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00047">47</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00133">133</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+
+</div>
+</div>
+<a id="aec510f9646dd762ce40dbf506624dc30" name="aec510f9646dd762ce40dbf506624dc30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec510f9646dd762ce40dbf506624dc30">&#9670;&#160;</a></span>setSharedHitMask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setSharedHitMask </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>mask</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Bit s set: the hit on sensor s is also used by another track in the collection. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00367">367</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2222,7 +3930,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00354">354</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00512">512</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2249,7 +3957,86 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00355">355</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00513">513</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="aada241aadf20f7b218abcaedffed9a85" name="aada241aadf20f7b218abcaedffed9a85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aada241aadf20f7b218abcaedffed9a85">&#9670;&#160;</a></span>setSite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setSite </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>kinkLambda</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>kinkPhi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>theta0</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>GBL fitted kinks and scattering prior width at this sensor's site, holes too (V0 legs; last site: no kink). </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00413">413</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a86ef31763e70646618ef65b575a9c834" name="a86ef31763e70646618ef65b575a9c834"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86ef31763e70646618ef65b575a9c834">&#9670;&#160;</a></span>setSwap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setSwap </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>gain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>altChi2</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Hit swap on this sensor (KFSwapRobust, V0 legs): chi2 gain of the best other hit, and its chi2. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00379">379</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2277,7 +4064,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Set the number of tracker hits associated with this track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00342">342</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00500">500</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2326,7 +4113,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00031">31</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8cxx_source.html#l00117">117</a> of file <a class="el" href="Track_8cxx_source.html">Track.cxx</a>.</p>
 
 </div>
 </div>
@@ -2465,6 +4252,75 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af49a21d47f7c219bd586637092632bec" name="af49a21d47f7c219bd586637092632bec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af49a21d47f7c219bd586637092632bec">&#9670;&#160;</a></span>setUnbiasedPredVar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setUnbiasedPredVar </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>var</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Variance of the unbiased prediction on this sensor, sigma_pred^2 ; sigma_hit^2 = getUnbiasedResidualVar - getUnbiasedPredVar. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00344">344</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a8ec580e3724930333448f3286c736508" name="a8ec580e3724930333448f3286c736508"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ec580e3724930333448f3286c736508">&#9670;&#160;</a></span>setUnbiasedResidual()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void setUnbiasedResidual </td>
+          <td>(</td>
+          <td class="paramtype">const int</td>          <td class="paramname"><span class="paramname"><em>layer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>res</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const float</td>          <td class="paramname"><span class="paramname"><em>var</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Kalman unbiased residual of the hit on this sensor and its variance (sigma_hit^2 + sigma_pred^2) </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00335">335</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="ad278d377e85985d891aa764298da0847" name="ad278d377e85985d891aa764298da0847"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad278d377e85985d891aa764298da0847">&#9670;&#160;</a></span>setZ0()</h2>
 
@@ -2493,6 +4349,174 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="abacf52c2bb4a56ac84b2861ece58d23f" name="abacf52c2bb4a56ac84b2861ece58d23f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abacf52c2bb4a56ac84b2861ece58d23f">&#9670;&#160;</a></span>cand_dv_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; cand_dv_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00652">652</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a1d1dd77331176a31171bdb26fc200ab8" name="a1d1dd77331176a31171bdb26fc200ab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d1dd77331176a31171bdb26fc200ab8">&#9670;&#160;</a></span>cand_nstrips_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; cand_nstrips_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00650">650</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ab63c182d8683456cd7026dc1ccdf3f10" name="ab63c182d8683456cd7026dc1ccdf3f10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab63c182d8683456cd7026dc1ccdf3f10">&#9670;&#160;</a></span>cand_rawcharge_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; cand_rawcharge_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00655">655</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a147c4a06de13478c9f5edced56858f36" name="a147c4a06de13478c9f5edced56858f36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a147c4a06de13478c9f5edced56858f36">&#9670;&#160;</a></span>cand_sensor_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; cand_sensor_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00649">649</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a93a35baae9df5e1e29bf8244622af9e7" name="a93a35baae9df5e1e29bf8244622af9e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a35baae9df5e1e29bf8244622af9e7">&#9670;&#160;</a></span>cand_shared_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;int&gt; cand_shared_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00651">651</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad202b688070c147706ab4e1ef2d97435" name="ad202b688070c147706ab4e1ef2d97435"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad202b688070c147706ab4e1ef2d97435">&#9670;&#160;</a></span>cand_sigma_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; cand_sigma_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00653">653</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ade885cf6b956800ae3880713985b4986" name="ade885cf6b956800ae3880713985b4986"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade885cf6b956800ae3880713985b4986">&#9670;&#160;</a></span>cand_time_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;float&gt; cand_time_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00654">654</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
 <a id="ab74c9415a885a26680fbe1e2c304ca51" name="ab74c9415a885a26680fbe1e2c304ca51"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab74c9415a885a26680fbe1e2c304ca51">&#9670;&#160;</a></span>charge_</h2>
 
@@ -2514,7 +4538,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="classTrack.html">Track</a> charge. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00466">466</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00666">666</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2539,7 +4563,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The chi^2 of the track fit. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00422">422</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00580">580</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2564,7 +4588,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Cov matrix </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00386">386</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00544">544</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2589,7 +4613,271 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The distance of closest approach to the reference point. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00395">395</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00553">553</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a66e5c22a91610d70bf473bc11108372f" name="a66e5c22a91610d70bf473bc11108372f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66e5c22a91610d70bf473bc11108372f">&#9670;&#160;</a></span>gbl_chi2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_chi2_ {-999}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00626">626</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ae1c682ac95a9a36fa8d3b1c14c839665" name="ae1c682ac95a9a36fa8d3b1c14c839665"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1c682ac95a9a36fa8d3b1c14c839665">&#9670;&#160;</a></span>gbl_chi2_hit_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_chi2_hit_ {-999}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00647">647</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a9157ddaf711717e9fdaaa1502d9623ca" name="a9157ddaf711717e9fdaaa1502d9623ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9157ddaf711717e9fdaaa1502d9623ca">&#9670;&#160;</a></span>gbl_chi2_kink_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_chi2_kink_ {-999}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00648">648</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a5174d0627db57ca57c700d7c675a83e2" name="a5174d0627db57ca57c700d7c675a83e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5174d0627db57ca57c700d7c675a83e2">&#9670;&#160;</a></span>gbl_cov_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_cov_[15]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00645">645</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a284eb182dfdac7b03572f985a7c217a6" name="a284eb182dfdac7b03572f985a7c217a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a284eb182dfdac7b03572f985a7c217a6">&#9670;&#160;</a></span>gbl_kink_lambda_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_kink_lambda_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00641">641</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ac1d5abe69ddf731cc9b58acc5f9b7269" name="ac1d5abe69ddf731cc9b58acc5f9b7269"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1d5abe69ddf731cc9b58acc5f9b7269">&#9670;&#160;</a></span>gbl_kink_phi_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_kink_phi_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00642">642</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a86549b1273872c5c48fc2c4a9767d9de" name="a86549b1273872c5c48fc2c4a9767d9de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86549b1273872c5c48fc2c4a9767d9de">&#9670;&#160;</a></span>gbl_ndf_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int gbl_ndf_ {-999}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00627">627</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="aa5504cab0f7f0ca46fe5fe5ac4835a54" name="aa5504cab0f7f0ca46fe5fe5ac4835a54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5504cab0f7f0ca46fe5fe5ac4835a54">&#9670;&#160;</a></span>gbl_perigee_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_perigee_[5]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00644">644</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a3619a1d319d22373559fb83d7d44407a" name="a3619a1d319d22373559fb83d7d44407a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3619a1d319d22373559fb83d7d44407a">&#9670;&#160;</a></span>gbl_ref_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_ref_[3]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00646">646</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a5b4bd226f1571ede290c40a78d7c80b2" name="a5b4bd226f1571ede290c40a78d7c80b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b4bd226f1571ede290c40a78d7c80b2">&#9670;&#160;</a></span>gbl_res_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_res_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00620">620</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a8d83009c2a3ce56738cf6eddc12c4cd4" name="a8d83009c2a3ce56738cf6eddc12c4cd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d83009c2a3ce56738cf6eddc12c4cd4">&#9670;&#160;</a></span>gbl_res_var_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gbl_res_var_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00621">621</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2614,7 +4902,79 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>hit layers </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00389">389</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00547">547</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a6b22353b71385112f6dbafb775c1716b" name="a6b22353b71385112f6dbafb775c1716b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b22353b71385112f6dbafb775c1716b">&#9670;&#160;</a></span>hit_nstrips_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int hit_nstrips_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00624">624</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a25b8de712bb70ea9a43bb60056943c0f" name="a25b8de712bb70ea9a43bb60056943c0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25b8de712bb70ea9a43bb60056943c0f">&#9670;&#160;</a></span>hit_rawcharge_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hit_rawcharge_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00623">623</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a07ba3e720d78a4494340ef37c1a996f7" name="a07ba3e720d78a4494340ef37c1a996f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07ba3e720d78a4494340ef37c1a996f7">&#9670;&#160;</a></span>hit_time_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float hit_time_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00622">622</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2639,7 +4999,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="classTrack.html">Track</a> id. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00463">463</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00663">663</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2664,7 +5024,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Array used to store the isolation variables for each of the sensor layers. Updated to 2019 geometry. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00374">374</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00532">532</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2689,7 +5049,127 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Array used to store the lambda kinks for each of the sensor layers. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00452">452</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00610">610</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ab9e5680c0a6c5b2c3a914ae9568fda36" name="ab9e5680c0a6c5b2c3a914ae9568fda36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9e5680c0a6c5b2c3a914ae9568fda36">&#9670;&#160;</a></span>loo_da_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float loo_da_[14][5]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00637">637</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a12cce3b858213b4d8e895028f69fa7d3" name="a12cce3b858213b4d8e895028f69fa7d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12cce3b858213b4d8e895028f69fa7d3">&#9670;&#160;</a></span>loo_dchi2_hit_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float loo_dchi2_hit_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00638">638</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ae74fa73f04a9fed4fce9511dd653b520" name="ae74fa73f04a9fed4fce9511dd653b520"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae74fa73f04a9fed4fce9511dd653b520">&#9670;&#160;</a></span>loo_dchi2_kink_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float loo_dchi2_kink_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00639">639</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ae47a40c419f3bf96a9a93b2dd525d82d" name="ae47a40c419f3bf96a9a93b2dd525d82d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae47a40c419f3bf96a9a93b2dd525d82d">&#9670;&#160;</a></span>loo_K_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float loo_K_[14][5]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00636">636</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="abd6d1077d802e1238788932f309835c2" name="abd6d1077d802e1238788932f309835c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd6d1077d802e1238788932f309835c2">&#9670;&#160;</a></span>loo_status_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int loo_status_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00635">635</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2714,7 +5194,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>truth mcp hits </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00392">392</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00550">550</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2739,7 +5219,55 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Reference to MC <a class="el" href="classParticle.html">Particle</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00481">481</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00681">681</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a366a18be3267e924dbb1a0e4adfb58e3" name="a366a18be3267e924dbb1a0e4adfb58e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a366a18be3267e924dbb1a0e4adfb58e3">&#9670;&#160;</a></span>meas_err_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float meas_err_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00634">634</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad26488078c631211d2d1f55e1d69ed11" name="ad26488078c631211d2d1f55e1d69ed11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad26488078c631211d2d1f55e1d69ed11">&#9670;&#160;</a></span>ms_theta0_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ms_theta0_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00643">643</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2764,7 +5292,31 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The number of 3D hits associated with this track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00377">377</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00535">535</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a9d6c3ccf33dd633349be711d6b60c452" name="a9d6c3ccf33dd633349be711d6b60c452"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d6c3ccf33dd633349be711d6b60c452">&#9670;&#160;</a></span>n_other_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int n_other_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00640">640</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2789,7 +5341,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The ndfs of the track fit. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00425">425</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00583">583</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2814,7 +5366,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>N Shared hits. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00469">469</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00669">669</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2839,7 +5391,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The track curvature. The curvature is positive (negative) if the particle has a positive (negative) charge. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00407">407</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00565">565</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2864,7 +5416,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Reference to the reconstructed particle associated with this track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00371">371</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00529">529</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2889,7 +5441,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The azimuthal angle of the momentum at the position of closest approach to the reference point. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00401">401</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00559">559</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2914,7 +5466,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Array used to store the phi kinks for each of the sensor layers. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00455">455</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00613">613</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2939,7 +5491,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="classTrack.html">Track</a> momentum. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00458">458</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00658">658</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2963,7 +5515,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00459">459</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00659">659</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -2987,7 +5539,31 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00460">460</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00660">660</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ab948d457153cf165e71bd26cc2c21e2c" name="ab948d457153cf165e71bd26cc2c21e2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab948d457153cf165e71bd26cc2c21e2c">&#9670;&#160;</a></span>shared_hit_mask_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int shared_hit_mask_ {0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00625">625</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3012,7 +5588,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Has Ly0 Shared hits. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00472">472</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00672">672</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3037,7 +5613,151 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Has Ly1 Shared hits. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00475">475</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00675">675</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ac20a315f35d0ad0e0a8f2573282492bd" name="ac20a315f35d0ad0e0a8f2573282492bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac20a315f35d0ad0e0a8f2573282492bd">&#9670;&#160;</a></span>swap_alt_chi2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float swap_alt_chi2_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00629">629</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a5c631c255fb1c1d1efde166c0824af0c" name="a5c631c255fb1c1d1efde166c0824af0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c631c255fb1c1d1efde166c0824af0c">&#9670;&#160;</a></span>swap_da_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float swap_da_[5]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00631">631</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a488a7b2560190a8be620e56de73d700b" name="a488a7b2560190a8be620e56de73d700b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a488a7b2560190a8be620e56de73d700b">&#9670;&#160;</a></span>swap_dchi2_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float swap_dchi2_ {-999}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00632">632</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a82f435430bbc2c26b463a27d573e836d" name="a82f435430bbc2c26b463a27d573e836d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82f435430bbc2c26b463a27d573e836d">&#9670;&#160;</a></span>swap_gain_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float swap_gain_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00628">628</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a3c18aa6e82ef757529a3dbf295b050bd" name="a3c18aa6e82ef757529a3dbf295b050bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c18aa6e82ef757529a3dbf295b050bd">&#9670;&#160;</a></span>swap_sensor_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int swap_sensor_ {-1}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00630">630</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="acea08165e5fd203383d5b48ddf830797" name="acea08165e5fd203383d5b48ddf830797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acea08165e5fd203383d5b48ddf830797">&#9670;&#160;</a></span>swap_sigma_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float swap_sigma_ {-999}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00633">633</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3062,7 +5782,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The slope of the track in the SY plane where S is the arc length of the helix in the xz plane. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00413">413</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00571">571</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3087,7 +5807,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The time of the track. This is currently the average time of all hits composing the track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00431">431</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00589">589</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3112,7 +5832,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The volume to which this track belongs to. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00380">380</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00538">538</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3137,7 +5857,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Reference to the 3D hits associated with this track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00368">368</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00526">526</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3162,7 +5882,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Reference to a truth track </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00478">478</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00678">678</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3187,7 +5907,80 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The track type. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00383">383</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00541">541</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="a9297111d6eb9e3844cf671a44e244c58" name="a9297111d6eb9e3844cf671a44e244c58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9297111d6eb9e3844cf671a44e244c58">&#9670;&#160;</a></span>ub_pred_var_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ub_pred_var_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00619">619</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad354abd0acf149b15d346caf0ed9db8e" name="ad354abd0acf149b15d346caf0ed9db8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad354abd0acf149b15d346caf0ed9db8e">&#9670;&#160;</a></span>ub_res_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ub_res_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Per-sensor hit-level quantities. -999 = not set. </p>
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00617">617</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+
+</div>
+</div>
+<a id="ad7ac92cce0b51fe0f3be0cacb57c3f44" name="ad7ac92cce0b51fe0f3be0cacb57c3f44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7ac92cce0b51fe0f3be0cacb57c3f44">&#9670;&#160;</a></span>ub_res_var_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float ub_res_var_[14]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00618">618</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3212,7 +6005,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The x position track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00443">443</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00601">601</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3237,7 +6030,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The x position of the extrapolated track at the Ecal face. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00434">434</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00592">592</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3262,7 +6055,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The y position track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00446">446</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00604">604</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3287,7 +6080,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The y position of the extrapolated track at the Ecal face. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00437">437</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00595">595</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3312,7 +6105,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The y position of the track at the distance of closest approach in the xz plane. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00419">419</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00577">577</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3337,7 +6130,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The z position track. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00449">449</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00607">607</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
@@ -3362,7 +6155,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The z position of the extrapolated track at the Ecal face. </p>
 
-<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00440">440</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="Track_8h_source.html#l00598">598</a> of file <a class="el" href="Track_8h_source.html">Track.h</a>.</p>
 
 </div>
 </div>
