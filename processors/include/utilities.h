@@ -20,6 +20,7 @@
 #include <vector>
 #include <iostream>
 #include <fstream>
+#include <memory>
 #include <json.hpp>
 using json = nlohmann::json;
 
@@ -210,6 +211,27 @@ namespace utils {
     // (computed from vtx position + momentum) vs the LCIO-stored values from the
     // Vertex object (getTgtProjX/Y/SigmaX/SigmaY). Useful for validating consistency.
     void debug_target_projection(double target_pos, Vertex* vtx);
+
+    /*
+     * Per-sensor Kalman quantities on hpstr Tracks, shared by
+     * TrackingProcessor and VertexProcessor 
+     */
+
+    /** 2021 SVT millepede sensor ID -> Kalman layer index 0-13 (the hit_layers_ index); -1 if unknown. */
+    int kfMillepedeToLayer(int millepedeID);
+
+    /** Navigator for an optional relation collection: nullptr if name is empty or not in the event. */
+    std::unique_ptr<UTIL::LCRelationNavigator> optionalNavigator(Event* event, const std::string& name);
+
+    /**
+     * Fill the per-sensor Kalman quantities of one track from hps-java's per-track GenericObjects,
+     * each related to the LCIO track by an LCRelation */
+    void fillKalmanHitLevel(EVENT::Track* lc_track, Track* track,
+                            UTIL::LCRelationNavigator* xKinkNav, UTIL::LCRelationNavigator* zKinkNav,
+                            UTIL::LCRelationNavigator* resNav, UTIL::LCRelationNavigator* intNav,
+                            UTIL::LCRelationNavigator* gblResNav = nullptr,
+                            UTIL::LCRelationNavigator* hitInfoNav = nullptr,
+                            UTIL::LCRelationNavigator* swapRobustNav = nullptr);
 }
 
 #endif //UTILITIES

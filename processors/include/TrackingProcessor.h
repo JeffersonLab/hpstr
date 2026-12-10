@@ -124,7 +124,27 @@ class TrackingProcessor : public Processor {
 
         double bfield_{-1.}; //!< magnetic field
 
-        int useTrackerHits_{1}; //!< Load hit collections, otherwise get from getSubdetectorHitNumbers 
+        int useTrackerHits_{1}; //!< Load hit collections, otherwise get from getSubdetectorHitNumbers
+
+        /*
+         * Per-sensor hit-level quantities of Kalman tracks.
+         */
+        /** Kalman per-hit kinks (hps-java KalmanPatRecDriver, addKinks) */
+        std::string kfXKinkRelCollLcio_{""}; 
+        std::string kfZKinkRelCollLcio_{""}; 
+        /** Unbiased residuals (hps-java addResiduals) */
+        std::string kfUnbiasResRelCollLcio_{""}; 
+        /** Unbiased intersections */
+        std::string kfUnbiasIntRelCollLcio_{""};
+        /** GBL unbiased residuals (hps-java addGblResiduals / GblUnbiasedResidualsDriver) */
+        std::string kfGblUnbiasResRelCollLcio_{""};
+        /** Hit info and GBL fit state (GblHitVariablesDriver KFHitInfo) */
+        std::string kfHitInfoRelCollLcio_{""};
+        /** Hit swaps and leave-one-out (GblHitVariablesDriver KFSwapRobust, V0 legs) */
+        std::string kfSwapRobustRelCollLcio_{""};
+        /** If set (and useTrackerHits), store per-sensor hit time, raw charge, strip multiplicity and
+         *  the shared-hit mask on each track. */
+        int saveHitInfo_{0};
 
 }; // Tracking Processor
 

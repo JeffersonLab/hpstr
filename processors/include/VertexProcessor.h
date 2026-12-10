@@ -161,6 +161,15 @@ class VertexProcessor : public Processor {
         std::string rawHitCollLcio_{"SVTRawTrackerHits"}; //!< event-level raw hits, for the closure control
         std::string trackStateLocation_{""}; //!< select track state for tracks DEFAULT AtIP
 
+        /** Per-sensor Kalman quantities on the vertex tracks (as in TrackingProcessor) */
+        std::string kfXKinkRelCollLcio_{""};
+        std::string kfZKinkRelCollLcio_{""};
+        std::string kfUnbiasResRelCollLcio_{""};
+        std::string kfUnbiasIntRelCollLcio_{""};
+        std::string kfGblUnbiasResRelCollLcio_{""};
+        std::string kfHitInfoRelCollLcio_{""};
+        std::string kfSwapRobustRelCollLcio_{""};
+
         int truthClosure_{0}; //!< Run the truth-link closure test and print a summary in finalize()
 
         double bfield_{-1.}; //!< magnetic field

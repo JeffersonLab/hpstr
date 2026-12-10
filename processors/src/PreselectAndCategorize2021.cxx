@@ -107,6 +107,8 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
     saveAllTracks_ = parameters.getInteger("saveAllTracks", 0) != 0;
     // Calculate variables that depend on multiple tracks
     calcMultiTrackVars_ = parameters.getInteger("calcMultiTrackVars", 0) != 0;
+    // Copy the per-sensor hit-level arrays and kinks onto the legs from trkColl_
+    copyHitLevel_ = parameters.getInteger("copyHitLevel", 0) != 0;
     // Hit requirement for the extra tracks; < 0 = eleMinHits/posMinHits
     extraTrackMinHits_ = parameters.getInteger("extraTrackMinHits", extraTrackMinHits_);
 
@@ -832,6 +834,24 @@ bool PreselectAndCategorize2021::process(IEvent*) {
         Track ele_trk = ele.getTrack();
         Track pos_trk = pos.getTrack();
 
+        if (copyHitLevel_ && bus_.has(trkColl_)) {
+            for (Track* leg : {&ele_trk, &pos_trk}) {
+                bool found = false;
+                for (Track* trk : bus_.get<std::vector<Track*>>(trkColl_)) {
+                    if (trk->getID() == leg->getID()) {
+                        leg->copyHitLevel(*trk);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) ++nHitLevelNoMatch_;
+                bool hasSwapRobust = false;
+                for (int l = 0; l < 14; ++l)
+                    if (leg->getSwapGain(l) > -998.f || leg->getLooDz0(l) > -998.f) hasSwapRobust = true;
+                if (found && !hasSwapRobust) ++nNoSwapRobust_;
+            }
+        }
+
         // cache z0 before any corrections (used to recompute isolation significance)
         double ele_z0_raw = ele_trk.getZ0();
         double pos_z0_raw = pos_trk.getZ0();
@@ -1555,6 +1575,10 @@ bool PreselectAndCategorize2021::process(IEvent*) {
 }
 
 void PreselectAndCategorize2021::finalize() {
+    if (copyHitLevel_)
+        std::cout << "[PreselectAndCategorize2021] copyHitLevel: legs without a " << trkColl_
+                  << " track of the same ID: " << nHitLevelNoMatch_
+                  << "; matched legs without swap/robust values: " << nNoSwapRobust_ << std::endl;
     outF_->cd();
     output_tree_->Write();
     if (svtPositionCounts_) svtPositionCounts_->Write();

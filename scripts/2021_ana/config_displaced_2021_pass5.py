@@ -24,6 +24,10 @@ base.parser.add_argument(
         help='Smear all tracks, not only truth-matched ones (requireTruthMatch = 0); '
              'needed for samples whose tracks carry no truth link, e.g. v16 prompt'
 )
+base.parser.add_argument(
+        '--hitLevel', dest='hitLevel', type=int, default=0,
+        help='Copy the per-sensor hit-level arrays and kinks onto the legs from KalmanFullTracks'
+)
 
 options = base.parse_2021_preselection_args()
 
@@ -94,6 +98,7 @@ preselect.parameters["psumCut"] = 0.0
 preselect.parameters["doSmearing"] = 1 if (options.smearing and not options.noSmearing and options.sample != 'data') else 0
 preselect.parameters["smearingSeed"] = options.seed
 preselect.parameters["requireTruthMatch"] = 0 if options.smearNoTruthMatch else 1
+preselect.parameters["copyHitLevel"] = options.hitLevel
 
 p.sequence = [preselect]
 

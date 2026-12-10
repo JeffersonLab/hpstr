@@ -34,6 +34,13 @@ void VertexProcessor::configure(const ParameterSet& parameters) {
         truthClosure_ = parameters.getInteger("truthClosure", truthClosure_);
         useTrackerHits_ = parameters.getInteger("useTrackerHits", useTrackerHits_);
         bfield_ = parameters.getDouble("bfield", bfield_);
+        kfXKinkRelCollLcio_ = parameters.getString("kfXKinkRelCollLcio", kfXKinkRelCollLcio_);
+        kfZKinkRelCollLcio_ = parameters.getString("kfZKinkRelCollLcio", kfZKinkRelCollLcio_);
+        kfUnbiasResRelCollLcio_ = parameters.getString("kfUnbiasResRelCollLcio", kfUnbiasResRelCollLcio_);
+        kfUnbiasIntRelCollLcio_ = parameters.getString("kfUnbiasIntRelCollLcio", kfUnbiasIntRelCollLcio_);
+        kfGblUnbiasResRelCollLcio_ = parameters.getString("kfGblUnbiasResRelCollLcio", kfGblUnbiasResRelCollLcio_);
+        kfHitInfoRelCollLcio_ = parameters.getString("kfHitInfoRelCollLcio", kfHitInfoRelCollLcio_);
+        kfSwapRobustRelCollLcio_ = parameters.getString("kfSwapRobustRelCollLcio", kfSwapRobustRelCollLcio_);
     } catch (std::runtime_error& error) {
         std::cout << error.what() << std::endl;
     }
@@ -160,6 +167,15 @@ bool VertexProcessor::process(IEvent* ievent) {
         }
     }
 
+    // Optional per-sensor Kalman quantities.
+    auto xKinkNav = utils::optionalNavigator(event, kfXKinkRelCollLcio_);
+    auto zKinkNav = utils::optionalNavigator(event, kfZKinkRelCollLcio_);
+    auto resNav = utils::optionalNavigator(event, kfUnbiasResRelCollLcio_);
+    auto intNav = utils::optionalNavigator(event, kfUnbiasIntRelCollLcio_);
+    auto gblResNav = utils::optionalNavigator(event, kfGblUnbiasResRelCollLcio_);
+    auto hitInfoNav = utils::optionalNavigator(event, kfHitInfoRelCollLcio_);
+    auto swapRobustNav = utils::optionalNavigator(event, kfSwapRobustRelCollLcio_);
+
     if (debug_ > 0) std::cout << "VertexProcessor: Converting Verteces" << std::endl;
     for (int ivtx = 0; ivtx < lc_vtxs->getNumberOfElements(); ++ivtx) {
         if (debug_ > 0) std::cout << "VertexProcessor: Converting Vertex " << ivtx << std::endl;
@@ -284,6 +300,9 @@ bool VertexProcessor::process(IEvent* ievent) {
                     track->setTrackerHitCount(nHits);
 
                 }  // !useTrackerHits
+
+                utils::fillKalmanHitLevel(lc_track, track, xKinkNav.get(), zKinkNav.get(), resNav.get(), intNav.get(),
+                                          gblResNav.get(), hitInfoNav.get(), swapRobustNav.get());
 
                 part->setTrack(track);
                 /**
