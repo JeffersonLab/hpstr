@@ -1,0 +1,45 @@
+{
+    "_doc": "PreselectAndCategorize2021, pass5 displaced and prompt, 1.92 GeV (run 14629 and 1.92 GeV MC). Same as preselection_2021_pass5.json (3.74 GeV default) except the data momentum-scale model: FitV12 (plotting/plots/mscale_fit/fit_v11_2d_pscale_v2all) raw fit values, without the 3.74 GeV field-map factor (the fit applies it at 3.74 GeV only); beamE 1.92, so b' = b * 3.742/1.92 and the tanLambda term uses p/1.92. MC smearing: the common curvature smearing (fee_fitv11_smearing_2021_3p74.json, sigma_omega 1.373e-6 top / 0.961e-6 bottom per mm), the same at both beam energies since the field is scaled with the beam energy. Per-run z0 offset and z0 calibration as at 3.74 GeV.",
+    "z0Offset": {
+        "data": "analysis/data/v0_projection_2021_v9_config.json",
+        "mc": "analysis/data/v0_projection_2021_v9_mc_14272_config.json"
+    },
+    "z0Calib": {
+        "data": "analysis/data/smearing/z0_calib_2021.json",
+        "mc": "analysis/data/smearing/z0_calib_2021_mc.json"
+    },
+    "smearing": {
+        "cfg": "analysis/data/smearing/fee_fitv11_smearing_2021_3p74.json",
+        "smearingFactor": 1.0,
+        "smearOmega": true,
+        "variable": "tanLambda",
+        "requireTruthMatch": true,
+        "smearZ0": true
+    },
+    "momentumScale": {
+        "model": {
+            "a": {
+                "top_ele": -0.021819464068546957,
+                "top_pos": -0.011743105422998168,
+                "bot_ele": -0.0014063355071041173,
+                "bot_pos": -0.02020059612091618
+            },
+            "b": {
+                "top_ele": -0.0034609673672387764,
+                "top_pos": 0.033123183637950526,
+                "bot_ele": -0.00737428262458506,
+                "bot_pos": 0.018290327797132022
+            },
+            "d": {
+                "top_ele": -0.31566693015874225,
+                "top_pos": 0.0,
+                "bot_ele": -1.9876407357964645,
+                "bot_pos": 0.0
+            },
+            "tanLambdaRef": 0.03,
+            "bRefBeamE": 3.742,
+            "beamE": 1.92,
+            "tanLambdaForm": "pscale"
+        }
+    }
+}

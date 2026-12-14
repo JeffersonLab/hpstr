@@ -68,6 +68,7 @@ class TrackCorrector {
         int seed{42};
         bool doSmearing{false};     //!< MC Gaussian smearing on/off for this job
         int requireTruthMatch{-1};  //!< -1: use the JSON value; 0/1: override it
+        int smearZ0{-1};            //!< MC z0 smearing: -1: use the JSON smearing.smearZ0; 0/1: override it
         bool debug{false};
     };
 

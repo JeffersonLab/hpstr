@@ -127,7 +127,7 @@ TrackCorrector::TrackCorrector(const std::string& cfgFile, const Options& opts)
             // Data scale corrections come only from momentumScale, never from the smearing tool.
             smearing_->setApplyMeanCorr(false);
             smearOmega_ = sm.value("smearOmega", false);
-            smearZ0_ = sm.value("smearZ0", true);
+            smearZ0_ = opts_.smearZ0 >= 0 ? opts_.smearZ0 != 0 : sm.value("smearZ0", true);
         }
     }
     applySmearing_ = smearing_ && !opts_.isData && opts_.doSmearing;

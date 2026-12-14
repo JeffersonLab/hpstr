@@ -102,6 +102,7 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
 
     // Require truth match for smearing: -1 (default) uses the trackCorrectionsCfg value
     requireTruthMatch_ = parameters.getInteger("requireTruthMatch", -1);
+    smearZ0_ = parameters.getInteger("smearZ0", -1);
 
     // Save all tracks in the event
     saveAllTracks_ = parameters.getInteger("saveAllTracks", 0) != 0;
@@ -151,6 +152,7 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
         opts.seed = smearingSeed_;
         opts.doSmearing = doSmearing_;
         opts.requireTruthMatch = requireTruthMatch_;
+        opts.smearZ0 = smearZ0_;
         opts.debug = debug_;
         corrector_ = std::make_shared<TrackCorrector>(trackCorrectionsCfg_, opts);
         corrector_->printConfig();

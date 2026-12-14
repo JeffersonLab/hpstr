@@ -27,9 +27,9 @@ base.parser.add_argument(
 
 base.parser.add_argument(
         '--track-corrections', dest='trackCorrections', default=None,
-        help='TrackCorrector JSON, relative to HPSTR_BASE. Default: preselection_2021_pass5.json (FitV12 data momentum scale + matched MC '
-             'smearing) at 3.74 GeV; preselection_2021_pass5_noMscale.json at any other --beam-energy, since the momentum scale is '
-             'calibrated at 3.74 GeV only'
+        help='TrackCorrector JSON, relative to HPSTR_BASE. Default by --beam-energy: preselection_2021_pass5.json at 3.74 GeV, '
+             'preselection_2021_pass5_1p92.json at 1.92 GeV (FitV12 data momentum scale + common MC curvature smearing), '
+             'preselection_2021_pass5_noMscale.json otherwise'
 )
 
 base.parser.add_argument(
@@ -55,10 +55,19 @@ base.parser.add_argument(
         help='Keep the standalone track-fit momenta (useVertexMomentum = 0) instead of the vertex-fitted ones'
 )
 
+base.parser.add_argument(
+        '--no-smear-z0', dest='noSmearZ0', action='store_true',
+        help='MC: no z0 smearing (smearZ0 = 0), e.g. for samples simulated with the correct beamspot; default: the JSON smearing.smearZ0'
+)
+
 options = base.parser.parse_args()
 if options.trackCorrections is None:
-    options.trackCorrections = ('analysis/data/corrections/preselection_2021_pass5.json' if abs(options.beamE - 3.74) < 0.05 else
-                                'analysis/data/corrections/preselection_2021_pass5_noMscale.json')
+    if abs(options.beamE - 3.74) < 0.05:
+        options.trackCorrections = 'analysis/data/corrections/preselection_2021_pass5.json'
+    elif abs(options.beamE - 1.92) < 0.05:
+        options.trackCorrections = 'analysis/data/corrections/preselection_2021_pass5_1p92.json'
+    else:
+        options.trackCorrections = 'analysis/data/corrections/preselection_2021_pass5_noMscale.json'
     print(f'[config_prompt_2021_pass5] beam energy {options.beamE} GeV: track corrections {options.trackCorrections}')
 
 infile = options.inFilename
@@ -135,6 +144,7 @@ preselect.parameters["disableVertexChi2Cut"] = 1  # disable the vertex chi2 cut
 preselect.parameters["doSmearing"] = 1 if (options.smearing and not options.noSmearing and options.sample != 'data') else 0
 preselect.parameters["smearingSeed"] = options.seed
 preselect.parameters["requireTruthMatch"] = 0 if options.smearNoTruthMatch else 1
+preselect.parameters["smearZ0"] = 0 if options.noSmearZ0 else -1
 
 p.sequence = [preselect]
 

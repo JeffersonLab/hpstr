@@ -42,6 +42,7 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
     int smearingSeed_{42};  // configurable seed (default 42 for backward compat)
     bool doSmearing_{true};      // MC smearing on/off for this job
     int requireTruthMatch_{-1};  // require truth match for smearing; -1 = use the JSON value
+    int smearZ0_{-1};            // MC z0 smearing; -1 = use the JSON value, 0 = off, 1 = on
     bool isSimpSignal_{false};
     bool isApSignal_{false};
     int apPDG_{622};  // PDG code for A': 622 for displaced, 623 for prompt

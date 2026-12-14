@@ -358,6 +358,45 @@ for _src in tritrig_incl tritrig_m50 tritrig_m100 data_1pc data_1p92 tritrig_1p9
 done
 unset _src _job
 
+# Momentum-scale validation with the FitV12 corrections applied in hpstr (fully resolved tridents and V0 psum, data vs
+# tritrig + WAB). Prompt selection, no psum cut, recoil-electron candidates saved. Track corrections are the --beam-energy
+# defaults (preselection_2021_pass5.json at 3.74 GeV, preselection_2021_pass5_1p92.json at 1.92 GeV; data scale + common
+# MC curvature smearing). Data also run uncorrected (_raw, preselection_2021_pass5_noMscale.json) for before/after.
+# MC: merged v2rad lists (mc_lists/pass5/lhe_slices_3pt74_v2rad, lhe_1pt92_v2rad; stitching in their READMEs); simulated with
+# the correct beamspot, so no z0 smearing (--no-smear-z0).
+MSCALE_V12_OUT="${LHE_OUTPUT_BASE}/mscale_v12"
+MSCALE_V12_ARGS="--psum-cut -1 --save-recoil"
+for _e in 3p74 1p92; do
+  if [[ ${_e} == 3p74 ]]; then _list="${DATA_LISTS_DIR}/data_1pc.txt"; _eargs=""
+  else _list="${DATA_LISTS_DIR}/data_14629_1p92.txt"; _eargs=" --beam-energy 1.92"; fi
+  for _v in "" _raw; do
+    _job="mscale_v12_data_${_e}${_v}"
+    JOB_FILE_LISTS["${_job}"]="${_list}"
+    JOB_SAMPLE["${_job}"]="data"
+    JOB_OUTPUT_DIR["${_job}"]="${MSCALE_V12_OUT}/data_${_e}${_v}"
+    JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+    JOB_EXTRA_ARGS["${_job}"]="${MSCALE_V12_ARGS}${_eargs}"
+    [[ -n ${_v} ]] && JOB_EXTRA_ARGS["${_job}"]+=" --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+  done
+done
+for _piece in tritrig_incl tritrig_m50 tritrig_m100 tritrig_m200 tritrig_m300 wab_central wab_m50 wab_m100 wab_m200 wab_m300; do
+  _job="mscale_v12_${_piece}_3p74"
+  JOB_FILE_LISTS["${_job}"]="${MC_LISTS_DIR}/lhe_slices_3pt74_v2rad/${_piece}.list"
+  JOB_SAMPLE["${_job}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_job}"]="${MSCALE_V12_OUT}/${_piece}_3p74"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_job}"]="--smearing --no-smear-z0 ${MSCALE_V12_ARGS}"
+done
+for _proc in tritrig wab; do
+  _job="mscale_v12_${_proc}_1p92"
+  JOB_FILE_LISTS["${_job}"]="${MC_LISTS_DIR}/lhe_1pt92_v2rad/${_proc}.list"
+  JOB_SAMPLE["${_job}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_job}"]="${MSCALE_V12_OUT}/${_proc}_1p92"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_job}"]="--smearing --no-smear-z0 ${MSCALE_V12_ARGS} --beam-energy 1.92"
+done
+unset _e _v _list _eargs _piece _proc _job
+
 # Nominal pass5_v9 14272 hitSmearKill samples, same selections and output version as the slices
 for _proc in tritrig wab rad rad_recoil_fix; do
   for _sel in displaced prompt; do
