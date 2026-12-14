@@ -1,19 +1,45 @@
 {
-  "_doc": "PreselectAndCategorize2021, pass5 displaced and prompt (config_displaced_2021_pass5.py, config_prompt_2021_pass5.py): per-run v0-projection z0 offset, z0 calibration, MC omega smearing in tanLambda bins with z0 smearing. No run-by-run momentum scale: the k values come from pass6 FEEs and shift pass5 data ~3.5% low (the uncorrected pass5 psum endpoint already matches MC); add a momentumScale block to turn it back on.",
-  "z0Offset": {
-    "data": "analysis/data/v0_projection_2021_v9_config.json",
-    "mc": "analysis/data/v0_projection_2021_v9_mc_14272_config.json"
-  },
-  "z0Calib": {
-    "data": "analysis/data/smearing/z0_calib_2021.json",
-    "mc": "analysis/data/smearing/z0_calib_2021_mc.json"
-  },
-  "smearing": {
-    "cfg": "analysis/data/smearing/tool_smearing.json",
-    "smearingFactor": 1.0,
-    "smearOmega": true,
-    "variable": "tanLambda",
-    "requireTruthMatch": true,
-    "smearZ0": true
-  }
+    "_doc": "PreselectAndCategorize2021, pass5 displaced and prompt (config_displaced_2021_pass5.py, config_prompt_2021_pass5.py), 3.74 GeV: per-run v0-projection z0 offset, z0 calibration, z0 smearing; DATA momentum scale FitV12 and MC curvature smearing. Momentum scale (data only): p_true = (1 + a + d (p/beamE)(|tanL| - 0.03)) p / (1 - b p) per {top, bot} x {e-, e+}, from plotting/plots/mscale_fit/fit_v11_2d_pscale_v2all (FitV11 model and inputs, all trident expected shifts from v2 MC with WAB: 3.74 GeV v2 sliced tritrig + v2 sliced WAB, each stitched by its own slice luminosities; 1.92 GeV v2rad tritrig + WAB (lhe_1pt92, low-xsec WAB chunk dropped), default MC smearing; inputs: FEE 3.74 in |tanL| bins with per-volume offset (1% prior), FEE 1.92, 1.92 Mollers, 3.74 tridents in positron p x 5 electron-|tanL| slices, 1.92 tridents, 3.74 psum edge). 3.74 field map +1% folded in: a = (1+a_fit)/1.01 - 1, b = b_fit/1.01, d = d_fit/1.01. MC smearing (MC only): flat sigma_omega 1.373e-6 / 9.61e-7 per mm (smearing/fee_fitv11_smearing_2021_3p74.json), unchanged from FitV11. Calibrated at 3.74 GeV only: other beam energies use preselection_2021_pass5_noMscale.json (configs switch automatically). Previous default: FitV11.",
+    "z0Offset": {
+        "data": "analysis/data/v0_projection_2021_v9_config.json",
+        "mc": "analysis/data/v0_projection_2021_v9_mc_14272_config.json"
+    },
+    "z0Calib": {
+        "data": "analysis/data/smearing/z0_calib_2021.json",
+        "mc": "analysis/data/smearing/z0_calib_2021_mc.json"
+    },
+    "smearing": {
+        "cfg": "analysis/data/smearing/fee_fitv11_smearing_2021_3p74.json",
+        "smearingFactor": 1.0,
+        "smearOmega": true,
+        "variable": "tanLambda",
+        "requireTruthMatch": true,
+        "smearZ0": true
+    },
+    "momentumScale": {
+        "model": {
+            "a": {
+                "top_ele": -0.03150441986984853,
+                "top_pos": -0.02152782715148338,
+                "bot_ele": -0.011293401492182276,
+                "bot_pos": -0.02990158031773882
+            },
+            "b": {
+                "top_ele": -0.003426700363602749,
+                "top_pos": 0.032795231324703494,
+                "bot_ele": -0.007301269925331743,
+                "bot_pos": 0.01810923544270497
+            },
+            "d": {
+                "top_ele": -0.3125415150086557,
+                "top_pos": 0.0,
+                "bot_ele": -1.967961124550955,
+                "bot_pos": 0.0
+            },
+            "tanLambdaRef": 0.03,
+            "bRefBeamE": 3.742,
+            "beamE": 3.742,
+            "tanLambdaForm": "pscale"
+        }
+    }
 }
