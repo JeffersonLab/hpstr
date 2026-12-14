@@ -38,6 +38,7 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
     // Track corrections: one TrackCorrector JSON; the per-job settings below stay parameters.
     std::string trackCorrectionsCfg_{""};  // TrackCorrector JSON ("" = no track corrections)
     std::shared_ptr<TrackCorrector> corrector_;
+    std::shared_ptr<TrackCorrector> recoilCorrector_;  //!< same JSON, no truth-match requirement (recoil tracks lack truth links)
     int smearingSeed_{42};  // configurable seed (default 42 for backward compat)
     bool doSmearing_{true};      // MC smearing on/off for this job
     int requireTruthMatch_{-1};  // require truth match for smearing; -1 = use the JSON value
@@ -79,6 +80,18 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
 
     bool saveAllTracks_{false}; // if true, save all tracks in the event
     bool calcMultiTrackVars_{false}; // if true, calculate event-level variables (min_dTanlambda, etc.)
+
+    // Reconstructed recoil-electron candidates (momentum-scale calibration with
+    // fully resolved tridents). Off by default; physics output is unchanged.
+    // Candidates: e- tracks in trkColl_ that are not the vertex electron, with
+    // |t_trk - t_pair| < recoilTimeWindow_ (wide, so a Delta-t sideband is kept),
+    // n_hits >= recoilMinHits_, chi2/ndf <= recoilMaxChi2Ndf_ and p >= recoilMinP_.
+    bool saveRecoilCandidates_{false};
+    double recoilTimeWindow_{20.0};  // ns, relative to the mean e-/e+ track time
+    int recoilMinHits_{8};
+    double recoilMaxChi2Ndf_{20.0};
+    double recoilMinP_{0.0};  // GeV
+    void fillRecoilCandidates(Track& ele_trk, Track& pos_trk);
 
     Track createInferredTrack(Vertex* vtx, Track* ele_track, Track* pos_track);
 

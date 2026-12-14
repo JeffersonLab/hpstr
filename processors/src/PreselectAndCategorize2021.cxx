@@ -107,6 +107,12 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
     saveAllTracks_ = parameters.getInteger("saveAllTracks", 0) != 0;
     // Calculate variables that depend on multiple tracks
     calcMultiTrackVars_ = parameters.getInteger("calcMultiTrackVars", 0) != 0;
+    // Reconstructed recoil-electron candidates (momentum-scale calibration)
+    saveRecoilCandidates_ = parameters.getInteger("saveRecoilCandidates", 0) != 0;
+    recoilTimeWindow_ = parameters.getDouble("recoilTimeWindow", recoilTimeWindow_);
+    recoilMinHits_ = parameters.getInteger("recoilMinHits", recoilMinHits_);
+    recoilMaxChi2Ndf_ = parameters.getDouble("recoilMaxChi2Ndf", recoilMaxChi2Ndf_);
+    recoilMinP_ = parameters.getDouble("recoilMinP", recoilMinP_);
 
 
 
@@ -148,6 +154,15 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
         opts.debug = debug_;
         corrector_ = std::make_shared<TrackCorrector>(trackCorrectionsCfg_, opts);
         corrector_->printConfig();
+        if (saveRecoilCandidates_) {
+            // Recoil candidates come from the full track collection, which carries no truth links in the
+            // sliced MC; smear them without the truth-match requirement (independent seed).
+            TrackCorrector::Options ropts = opts;
+            ropts.requireTruthMatch = 0;
+            ropts.seed = smearingSeed_ + 7919;
+            ropts.debug = false;
+            recoilCorrector_ = std::make_shared<TrackCorrector>(trackCorrectionsCfg_, ropts);
+        }
     }
 }
 
@@ -297,6 +312,69 @@ bool PreselectAndCategorize2021::isQualityTrack(Track* trk, const Particle& pos)
     }
     
     return true;
+}
+
+void PreselectAndCategorize2021::fillRecoilCandidates(Track& ele_trk, Track& pos_trk) {
+    std::vector<Track> cands;
+    std::vector<double> cands_dt;
+    std::vector<double> cands_truth_px, cands_truth_py, cands_truth_pz;
+
+    const std::vector<MCParticle*>* mcps =
+        bus_.has(mcColl_) ? &bus_.get<std::vector<MCParticle*>>(mcColl_) : nullptr;
+    // Momentum of the MCParticle contributing the most hits to the track (0 if none)
+    auto match_truth_p = [mcps](Track& trk) -> TVector3 {
+        if (!mcps) return TVector3(0., 0., 0.);
+        std::map<int, int> nhits;
+        for (const auto& [layer, id] : trk.getMcpHits()) nhits[id]++;
+        int best_id{-1}, best_n{0};
+        for (const auto& [id, n] : nhits) {
+            if (n > best_n) { best_id = id; best_n = n; }
+        }
+        if (best_id < 0) return TVector3(0., 0., 0.);
+        for (const MCParticle* mcp : *mcps) {
+            if (mcp->getID() != best_id) continue;
+            std::vector<double> p = mcp->getMomentum();
+            return TVector3(p.at(0), p.at(1), p.at(2));
+        }
+        return TVector3(0., 0., 0.);
+    };
+
+    if (bus_.has(trkColl_)) {
+        const auto& all_tracks = bus_.get<std::vector<Track*>>(trkColl_);
+        const double t_pair = 0.5 * (ele_trk.getTrackTime() + pos_trk.getTrackTime());
+        for (Track* trk : all_tracks) {
+            if (trk->getCharge() >= 0) continue;
+            // skip the vertex electron: same ID, or (fallback) same helix direction
+            if (ele_trk.getID() >= 0 && trk->getID() == ele_trk.getID()) continue;
+            if (std::fabs(trk->getTanLambda() - ele_trk.getTanLambda()) < 1e-4 &&
+                std::fabs(trk->getPhi() - ele_trk.getPhi()) < 1e-4) continue;
+            int nhits = trk->getTrackerHitCount();
+            if (!trk->isKalmanTrack()) nhits *= 2;
+            if (nhits < recoilMinHits_) continue;
+            if (trk->getChi2Ndf() > recoilMaxChi2Ndf_) continue;
+            if (trk->getP() < recoilMinP_) continue;
+            double dt = trk->getTrackTime() - t_pair;
+            if (std::fabs(dt) > recoilTimeWindow_) continue;
+            // Same TrackCorrector steps as the vertex tracks (z0, data momentumScale, MC smearing), so the
+            // three-track sum is built from consistently corrected/smeared momenta.
+            Track rc = *trk;
+            if (recoilCorrector_) recoilCorrector_->correct({&rc}, {-1});
+            cands.push_back(rc);
+            cands_dt.push_back(dt);
+            TVector3 tp = match_truth_p(*trk);
+            cands_truth_px.push_back(tp.X());
+            cands_truth_py.push_back(tp.Y());
+            cands_truth_pz.push_back(tp.Z());
+        }
+    }
+
+    bus_.set("recoil_cands", cands);
+    bus_.set("recoil_cands_dt", cands_dt);
+    bus_.set("recoil_cands_match_truth_px", cands_truth_px);
+    bus_.set("recoil_cands_match_truth_py", cands_truth_py);
+    bus_.set("recoil_cands_match_truth_pz", cands_truth_pz);
+    bus_.set("ele_match_truth_p", match_truth_p(ele_trk));
+    bus_.set("pos_match_truth_p", match_truth_p(pos_trk));
 }
 
 void PreselectAndCategorize2021::calculatePairwiseQuantities(
@@ -621,6 +699,16 @@ void PreselectAndCategorize2021::setFile(TFile* out_file) {
         bus_.board_output<std::vector<Track>>(output_tree_.get(), "all_preselected_tracks");
     }
 
+    if (saveRecoilCandidates_) {
+        bus_.board_output<std::vector<Track>>(output_tree_.get(), "recoil_cands");
+        bus_.board_output<std::vector<double>>(output_tree_.get(), "recoil_cands_dt");
+        // MC: momentum of the MCParticle with the most hits on each track (0 if none)
+        for (const auto& c : {"px", "py", "pz"})
+            bus_.board_output<std::vector<double>>(output_tree_.get(), std::string("recoil_cands_match_truth_") + c);
+        bus_.board_output<TVector3>(output_tree_.get(), "ele_match_truth_p");
+        bus_.board_output<TVector3>(output_tree_.get(), "pos_match_truth_p");
+    }
+
     if (bus_.has(mcColl_)) {
         if (isSimpSignal_) {
             bus_.board_output<MCParticle>(output_tree_.get(), "true_vd");
@@ -665,6 +753,7 @@ bool PreselectAndCategorize2021::process(IEvent*) {
         const std::vector<MCParticle*>* mcParticles =
             bus_.has(mcColl_) ? &bus_.get<std::vector<MCParticle*>>(mcColl_) : nullptr;
         corrector_->beginEvent(run_number, mcParticles);
+        if (recoilCorrector_) recoilCorrector_->beginEvent(run_number, mcParticles);
     }
     // Set immediately after clear_outputs so the identity is recorded no matter which
     // of the many early returns below ends up rejecting the event.
@@ -1280,6 +1369,8 @@ bool PreselectAndCategorize2021::process(IEvent*) {
     bus_.set("ele", ele);
     bus_.set("pos", pos);
     bus_.set("third_track", thirdTrack);
+
+    if (saveRecoilCandidates_) fillRecoilCandidates(ele_trk, pos_trk);
 
     //set multi-track quantities
     if (calcMultiTrackVars_ && bus_.has(trkColl_)) {
