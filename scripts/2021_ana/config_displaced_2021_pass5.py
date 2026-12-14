@@ -25,7 +25,37 @@ base.parser.add_argument(
              'needed for samples whose tracks carry no truth link, e.g. v16 prompt'
 )
 
+base.parser.add_argument(
+        '--track-corrections', dest='trackCorrections', default=None,
+        help='TrackCorrector JSON, relative to HPSTR_BASE. Default: preselection_2021_pass5.json (FitV12 data momentum scale + matched MC '
+             'smearing) at 3.74 GeV; preselection_2021_pass5_noMscale.json at any other --beam-energy (scale calibrated at 3.74 GeV only)'
+)
+base.parser.add_argument(
+        '--psum-cut', dest='psumCut', type=float, default=0.0,
+        help='Minimum |p(e-) + p(e+)| [GeV] (default 0: no cut; -1 also disables)'
+)
+base.parser.add_argument(
+        '--save-recoil', dest='saveRecoil', action='store_true',
+        help='Save recoil-electron candidates (third track) for the momentum-scale trident study'
+)
+base.parser.add_argument(
+        '--recoil-window', dest='recoilWindow', type=float, default=20.0,
+        help='Recoil-candidate |t_trk - t_pair| window [ns] (default 20, keeps a sideband)'
+)
+base.parser.add_argument(
+        '--beam-energy', dest='beamE', type=float, default=3.74,
+        help='Beam energy [GeV] for the inferred-recoil variables (1.92 for run 14629 / 1.92 GeV MC)'
+)
+base.parser.add_argument(
+        '--track-momentum', dest='trackMomentum', action='store_true',
+        help='Keep the standalone track-fit momenta (useVertexMomentum = 0) instead of the vertex-fitted ones'
+)
+
 options = base.parser.parse_args()
+if options.trackCorrections is None:
+    options.trackCorrections = ('analysis/data/corrections/preselection_2021_pass5.json' if abs(options.beamE - 3.74) < 0.05 else
+                                'analysis/data/corrections/preselection_2021_pass5_noMscale.json')
+    print(f'[config_displaced_2021_pass5] beam energy {options.beamE} GeV: track corrections {options.trackCorrections}')
 
 infile = options.inFilename
 outfile = options.outFilename
@@ -60,7 +90,7 @@ preselect.parameters["isApSignal"] = 1 if ('ap' in options.sample) else 0
 preselect.parameters["beamPosCfg"] = "" # has already been done for these samples
 # Track corrections (z0 offsets / calibration, data scale corrections, MC smearing):
 # one TrackCorrector JSON. doSmearing, the seed and requireTruthMatch stay per-job parameters.
-preselect.parameters["trackCorrectionsCfg"] = file_in_hpstr('analysis/data/corrections/preselection_2021_pass5.json')
+preselect.parameters["trackCorrectionsCfg"] = file_in_hpstr(options.trackCorrections)
 #preselect.parameters["debug"] = 1
 #preselect.parameters["apPDG"] = 623
 #preselect.parameters["disablePreselection"] = 1
@@ -86,10 +116,17 @@ preselect.parameters['calTimeOffset'] = 37.3
 preselect.parameters["doV0ProjZ0"] = 0
 preselect.parameters["eleMinHits"] = 10
 preselect.parameters["posMinHits"] = 10
-preselect.parameters["useVertexMomentum"] = 1  # 0 = use standalone track momenta; 1 = vertex-fitted
+preselect.parameters["useVertexMomentum"] = 0 if options.trackMomentum else 1  # 0 = use standalone track momenta; 1 = vertex-fitted
 preselect.parameters["requireSingleVertex"] = 1  # 0 = keep events w/ >=2 preselected vertices, select best chi2; 1 = veto them
 preselect.parameters["triggerSelection"] = options.trigger
-preselect.parameters["psumCut"] = 0.0
+preselect.parameters["psumCut"] = options.psumCut
+preselect.parameters["beamE"] = options.beamE
+if options.saveRecoil:
+    preselect.parameters["saveRecoilCandidates"] = 1
+    preselect.parameters["recoilTimeWindow"] = options.recoilWindow
+    preselect.parameters["recoilMinHits"] = 8
+    preselect.parameters["recoilMaxChi2Ndf"] = 20.0
+    preselect.parameters["recoilMinP"] = 0.0
 preselect.parameters["doSmearing"] = 1 if (options.smearing and not options.noSmearing and options.sample != 'data') else 0
 preselect.parameters["smearingSeed"] = options.seed
 preselect.parameters["requireTruthMatch"] = 0 if options.smearNoTruthMatch else 1
