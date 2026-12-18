@@ -7,6 +7,7 @@
 #ifndef __PRESELECT_AND_CATEGORIZE_2021_H__
 #define __PRESELECT_AND_CATEGORIZE_2021_H__
 
+#include <optional>
 #include <sstream>
 #include <string>
 #include <set>
@@ -16,6 +17,8 @@
 #include "PreselectAndCategorize.h"
 #include "TMath.h"
 #include "TSData.h"
+#include "SvtPositionTimingMask.h"
+#include "TH2D.h"
 #include "TrackBiasingTool.h"
 #include "TrackCorrector.h"
 #include "TrackSmearingTool.h"
@@ -33,6 +36,10 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
     virtual void finalize() final;
 
   private:
+    std::optional<SvtPositionTimingMask> svtPositionMask_;
+    std::unique_ptr<TH2D> svtPositionCounts_;
+    bool applySvtPositionVeto_{false};
+
     std::string trkColl_{"KalmanFullTracks"};
     // std::string hitColl_{"SiClustersOnTrack"};
     // Track corrections: one TrackCorrector JSON; the per-job settings below stay parameters.
@@ -63,7 +70,7 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
                                                 // singles2||singles3) or "pairs" (OR of all pair triggers)
     double psumCut_{-1.0};  // minimum psum (|p_{e-} + p_{e+}|) [GeV]; filtering disabled when < 0
     double beamE_{3.74};          // beam energy [GeV] used for recoil inference
-    double thetaBeamMrad_{0.0};   // beam angle [mrad] used for recoil inference
+    double thetaBeamMrad_{30.5};  // beam angle [mrad] used for recoil inference
     std::vector<double> determine_time_cuts(bool isData, int runNumber);
     std::vector<double> time_cuts_{6.9, 5.2, 9.0};
 
@@ -81,6 +88,15 @@ class PreselectAndCategorize2021 : public PreselectAndCategorize {
 
     bool saveAllTracks_{false}; // if true, save all tracks in the event
     bool calcMultiTrackVars_{false}; // if true, calculate event-level variables (min_dTanlambda, etc.)
+    bool copyHitLevel_{false};  // if true, legs take hit-level arrays and kinks from trkColl_ (matched by ID)
+    long nHitLevelNoMatch_{0};  // legs with no trkColl_ track of the same ID
+    long nNoSwapRobust_{0};     // matched legs without any swap gain or leave-one-out shift (KFSwapRobust)
+
+    // Minimum 2D tracker hits for all_preselected_tracks. 
+    // Negative (default) means follow the preselection
+    int extraTrackMinHits_{-1};
+
+    int input_entry_{-1};
 
     // Reconstructed recoil-electron candidates (momentum-scale calibration with
     // fully resolved tridents). Off by default; physics output is unchanged.

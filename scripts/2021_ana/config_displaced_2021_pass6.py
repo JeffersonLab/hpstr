@@ -19,8 +19,12 @@ base.parser.add_argument(
         '--trigger', dest='trigger', choices=['singles2', 'pairs'], default='singles2',
         help='Which trigger to require in preselection (default: singles2)'
 )
+base.parser.add_argument(
+        '--hitLevel', dest='hitLevel', type=int, default=0,
+        help='Copy the per-sensor hit-level arrays and kinks onto the legs from KalmanFullTracks'
+)
 
-options = base.parser.parse_args()
+options = base.parse_2021_preselection_args()
 
 infile = options.inFilename
 outfile = options.outFilename
@@ -49,6 +53,7 @@ if not options.isData and options.sample == 'data':
 
 preselect = HpstrConf.Processor('preselect', 'PreselectAndCategorize2021')
 preselect.parameters["isData"] = 1 if ('data' in options.sample) else 0 
+base.configure_2021_svt_position(preselect, options)
 preselect.parameters["isSignal"] = 1 if ('signal' in options.sample) else 0
 preselect.parameters["isSimpSignal"] = 1 if ('simp' in options.sample) else 0
 preselect.parameters["isApSignal"] = 1 if ('ap' in options.sample) else 0
@@ -88,6 +93,7 @@ preselect.parameters["psumCut"] = 0.0
 preselect.parameters["doSmearing"] = 1 if (options.smearing and not options.noSmearing and options.sample != 'data') else 0
 preselect.parameters["smearingSeed"] = options.seed
 preselect.parameters["requireTruthMatch"] = 1
+preselect.parameters["copyHitLevel"] = options.hitLevel
 
 p.sequence = [preselect]
 

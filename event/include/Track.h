@@ -326,6 +326,164 @@ class Track : public TObject {
          */
         double getPhiKink(const int layer) const { return phi_kinks_[layer]; }
 
+        /*
+         * Per-sensor hit-level quantities, indexed like hit_layers_ (sensor 0-13); -999 where the
+         * track has no hit on that sensor.
+         */
+
+        /** Kalman unbiased residual of the hit on this sensor and its variance (sigma_hit^2 + sigma_pred^2) */
+        void setUnbiasedResidual(const int layer, const float res, const float var) {
+            ub_res_[layer] = res;
+            ub_res_var_[layer] = var;
+        }
+        float getUnbiasedResidual(const int layer) const { return ub_res_[layer]; }
+        float getUnbiasedResidualVar(const int layer) const { return ub_res_var_[layer]; }
+
+        /** Variance of the unbiased prediction on this sensor, sigma_pred^2 ;
+         *  sigma_hit^2 = getUnbiasedResidualVar - getUnbiasedPredVar. */
+        void setUnbiasedPredVar(const int layer, const float var) { ub_pred_var_[layer] = var; }
+        float getUnbiasedPredVar(const int layer) const { return ub_pred_var_[layer]; }
+
+        /** GBL (with the Kalman kinks) unbiased residual of the hit on this sensor and its variance;
+         *  var -1 = GBL fit failed or degenerate hit. */
+        void setGblResidual(const int layer, const float res, const float var) {
+            gbl_res_[layer] = res;
+            gbl_res_var_[layer] = var;
+        }
+        float getGblResidual(const int layer) const { return gbl_res_[layer]; }
+        float getGblResidualVar(const int layer) const { return gbl_res_var_[layer]; }
+
+        /** Time, raw charge and strip multiplicity of the hit on this sensor. */
+        void setHitInfo(const int layer, const float time, const float rawcharge, const int nstrips) {
+            hit_time_[layer] = time;
+            hit_rawcharge_[layer] = rawcharge;
+            hit_nstrips_[layer] = nstrips;
+        }
+        float getHitTime(const int layer) const { return hit_time_[layer]; }
+        float getHitRawCharge(const int layer) const { return hit_rawcharge_[layer]; }
+        int getHitNStrips(const int layer) const { return hit_nstrips_[layer]; }
+
+        /** Bit s set: the hit on sensor s is also used by another track in the collection. */
+        void setSharedHitMask(const int mask) { shared_hit_mask_ = mask; }
+        int getSharedHitMask() const { return shared_hit_mask_; }
+
+        /** GBL fit chi2 and ndf (KFHitInfo); -1 = GBL fit failed. */
+        void setGblChi2Ndf(const float chi2, const int ndf) {
+            gbl_chi2_ = chi2;
+            gbl_ndf_ = ndf;
+        }
+        float getGblChi2() const { return gbl_chi2_; }
+        int getGblNdf() const { return gbl_ndf_; }
+
+        /** Hit swap on this sensor (KFSwapRobust, V0 legs): chi2 gain of the best other hit, and its chi2. */
+        void setSwap(const int layer, const float gain, const float altChi2) {
+            swap_gain_[layer] = gain;
+            swap_alt_chi2_[layer] = altChi2;
+        }
+        float getSwapGain(const int layer) const { return swap_gain_[layer]; }
+        float getSwapAltChi2(const int layer) const { return swap_alt_chi2_[layer]; }
+
+        /**
+         * Leave-one-out of the hit on this sensor (KFSwapRobust, V0 legs): status (GblHitVariables: 0 ok, 1 no strip
+         * data, 2 fit failed, 3 degenerate, 4 straight, 5 perigee failed), K = d(perigee)/d(meas) and da = perigee
+         * change when the hit is removed (k = 0..4: d0, phi0, omega, z0, tanl), the measurement and kink parts of the
+         * removal dchi2, and the number of other hits on the sensor.
+         */
+        void setLoo(const int layer, const int status, const float* K, const float* da, const float dchi2Hit,
+                    const float dchi2Kink, const int nOther) {
+            loo_status_[layer] = status;
+            for (int k = 0; k < 5; ++k) {
+                loo_K_[layer][k] = K[k];
+                loo_da_[layer][k] = da[k];
+            }
+            loo_dchi2_hit_[layer] = dchi2Hit;
+            loo_dchi2_kink_[layer] = dchi2Kink;
+            n_other_[layer] = nOther;
+        }
+        int getLooStatus(const int layer) const { return loo_status_[layer]; }
+        float getLooK(const int layer, const int k) const { return loo_K_[layer][k]; }
+        float getLooDa(const int layer, const int k) const { return loo_da_[layer][k]; }
+        float getLooDz0(const int layer) const { return loo_da_[layer][3]; }
+        float getLooDtanl(const int layer) const { return loo_da_[layer][4]; }
+        float getLooDchi2Hit(const int layer) const { return loo_dchi2_hit_[layer]; }
+        float getLooDchi2Kink(const int layer) const { return loo_dchi2_kink_[layer]; }
+        int getNOther(const int layer) const { return n_other_[layer]; }
+
+        /** GBL fitted kinks and scattering prior width at this sensor's site, holes too (V0 legs; last site: no kink). */
+        void setSite(const int layer, const float kinkLambda, const float kinkPhi, const float theta0) {
+            gbl_kink_lambda_[layer] = kinkLambda;
+            gbl_kink_phi_[layer] = kinkPhi;
+            ms_theta0_[layer] = theta0;
+        }
+        float getGblKinkLambda(const int layer) const { return gbl_kink_lambda_[layer]; }
+        float getGblKinkPhi(const int layer) const { return gbl_kink_phi_[layer]; }
+        float getMsTheta0(const int layer) const { return ms_theta0_[layer]; }
+
+        /**
+         * Best hit swap of the track: its sensor (-1 = none), the perigee change da (k = 0..4: d0, phi0, omega, z0,
+         * tanl), the chi2 change, and the swapped-in hit's sigma.
+         */
+        void setBestSwap(const int sensor, const float* da, const float dchi2, const float sigma) {
+            swap_sensor_ = sensor;
+            for (int k = 0; k < 5; ++k) swap_da_[k] = da[k];
+            swap_dchi2_ = dchi2;
+            swap_sigma_ = sigma;
+        }
+        int getBestSwapSensor() const { return swap_sensor_; }
+        float getBestSwapDa(const int k) const { return swap_da_[k]; }
+        float getBestSwapDz0() const { return swap_da_[3]; }
+        float getBestSwapDtanl() const { return swap_da_[4]; }
+        float getBestSwapDchi2() const { return swap_dchi2_; }
+        float getBestSwapSigma() const { return swap_sigma_; }
+
+        /**
+         * GBL fit state (KFHitInfo, all tracks): perigee a (d0, phi0, omega, z0, tanl) relative to the reference point ref
+         * (the Kalman AtTarget state's point on the target plane), its covariance (15, lower triangle), and the
+         * measurement and kink parts of the chi2.
+         */
+        void setGblNominal(const float* a, const float* cov, const float* ref, const float chi2Hit, const float chi2Kink) {
+            for (int k = 0; k < 5; ++k) gbl_perigee_[k] = a[k];
+            for (int k = 0; k < 15; ++k) gbl_cov_[k] = cov[k];
+            for (int k = 0; k < 3; ++k) gbl_ref_[k] = ref[k];
+            gbl_chi2_hit_ = chi2Hit;
+            gbl_chi2_kink_ = chi2Kink;
+        }
+        float getGblPerigee(const int k) const { return gbl_perigee_[k]; }
+        float getGblCov(const int k) const { return gbl_cov_[k]; }
+        float getGblRef(const int k) const { return gbl_ref_[k]; }
+        float getGblChi2Hit() const { return gbl_chi2_hit_; }
+        float getGblChi2Kink() const { return gbl_chi2_kink_; }
+
+        /** Measurement error of the hit on this sensor as used in the fit (KFHitInfo). */
+        void setMeasErr(const int layer, const float sigma) { meas_err_[layer] = sigma; }
+        float getMeasErr(const int layer) const { return meas_err_[layer]; }
+
+        /** Swap candidate (KFSwapRobust, V0 legs, optional): another hit within the road on a hit sensor. */
+        void addSwapCandidate(const int sensor, const int nStrips, const int shared, const float dv, const float sigma,
+                              const float time, const float rawCharge) {
+            cand_sensor_.push_back(sensor);
+            cand_nstrips_.push_back(nStrips);
+            cand_shared_.push_back(shared);
+            cand_dv_.push_back(dv);
+            cand_sigma_.push_back(sigma);
+            cand_time_.push_back(time);
+            cand_rawcharge_.push_back(rawCharge);
+        }
+        int getNSwapCandidates() const { return cand_sensor_.size(); }
+        int getCandSensor(const int i) const { return cand_sensor_[i]; }
+        int getCandNStrips(const int i) const { return cand_nstrips_[i]; }
+        int getCandShared(const int i) const { return cand_shared_[i]; }
+        float getCandDv(const int i) const { return cand_dv_[i]; }
+        float getCandSigma(const int i) const { return cand_sigma_[i]; }
+        float getCandTime(const int i) const { return cand_time_[i]; }
+        float getCandRawCharge(const int i) const { return cand_rawcharge_[i]; }
+
+        /** Set every per-sensor hit-level quantity back to its default (-999, mask 0). */
+        void resetHitLevel();
+
+        /** Copy the per-sensor hit-level quantities and the kinks from another track. */
+        void copyHitLevel(const Track& other);
+
         /**
          * @returns True if the track is in the top SVT volume, false otherwise.
          */
@@ -452,7 +610,49 @@ class Track : public TObject {
         double lambda_kinks_[14];  
 
         /** Array used to store the phi kinks for each of the sensor layers. */
-        double phi_kinks_[14];  
+        double phi_kinks_[14];
+
+        /** Per-sensor hit-level quantities.
+         *  -999 = not set. */
+        float ub_res_[14];
+        float ub_res_var_[14];
+        float ub_pred_var_[14];
+        float gbl_res_[14];
+        float gbl_res_var_[14];
+        float hit_time_[14];
+        float hit_rawcharge_[14];
+        int hit_nstrips_[14];
+        int shared_hit_mask_{0};
+        float gbl_chi2_{-999};
+        int gbl_ndf_{-999};
+        float swap_gain_[14];
+        float swap_alt_chi2_[14];
+        int swap_sensor_{-1};
+        float swap_da_[5];
+        float swap_dchi2_{-999};
+        float swap_sigma_{-999};
+        float meas_err_[14];
+        int loo_status_[14];
+        float loo_K_[14][5];
+        float loo_da_[14][5];
+        float loo_dchi2_hit_[14];
+        float loo_dchi2_kink_[14];
+        int n_other_[14];
+        float gbl_kink_lambda_[14];
+        float gbl_kink_phi_[14];
+        float ms_theta0_[14];
+        float gbl_perigee_[5];
+        float gbl_cov_[15];
+        float gbl_ref_[3];
+        float gbl_chi2_hit_{-999};
+        float gbl_chi2_kink_{-999};
+        std::vector<int> cand_sensor_;
+        std::vector<int> cand_nstrips_;
+        std::vector<int> cand_shared_;
+        std::vector<float> cand_dv_;
+        std::vector<float> cand_sigma_;
+        std::vector<float> cand_time_;
+        std::vector<float> cand_rawcharge_;
 
         /** Track momentum. */
         double px_{-9999.}; 
@@ -480,7 +680,7 @@ class Track : public TObject {
         /** Reference to MC Particle. */
         TRef mcp_link_;
         
-        ClassDef(Track, 1);
+        ClassDef(Track, 2);
 }; // Track
 
 #endif // __TRACK_H__

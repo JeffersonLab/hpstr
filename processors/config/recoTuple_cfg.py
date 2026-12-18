@@ -13,6 +13,11 @@ base.parser.add_argument("-r", "--rawHits", type=int, dest="rawHits",
 base.parser.add_argument("-b", "--useBField", type=int, dest="useBField",
                          help='Use the bField at center of SVT for momentum calculation? 1=yes',
                          metavar="useBField", default=0)
+base.parser.add_argument("--hitLevel", type=int, dest="hitLevel",
+                         help='Store per-sensor hit-level quantities on the KF tracks (Kalman kinks and unbiased residuals; GBL'
+                              ' unbiased residuals, fit state, hit swaps and leave-one-out, if in the slcio; hit time/charge/strips,'
+                              ' shared-hit mask): 1=yes',
+                         metavar="hitLevel", default=0)
 base.parser.add_argument("--truthClosure", type=int, dest="truthClosure",
                          help='Audit the truth-link chain (relations -> Track::getMcpHits -> MCParticle'
                               ' lookup) and print a summary at end of job: 1=yes',
@@ -93,6 +98,16 @@ track.parameters["trkhitCollRoot"] = 'SiClustersOnTrack'
 track.parameters["hitFitsCollLcio"] = 'SVTFittedRawTrackerHits'
 track.parameters["rawhitCollRoot"] = 'SVTRawHitsOnTrack_KF'
 track.parameters["trackStateLocation"]='AtTarget'
+if options.hitLevel:
+    # Per-sensor Kalman quantities on the KF tracks
+    track.parameters["kfXKinkRelCollLcio"] = 'KFXKinkRelations'
+    track.parameters["kfZKinkRelCollLcio"] = 'KFZKinkRelations'
+    track.parameters["kfUnbiasResRelCollLcio"] = 'KFUnbiasResRelations'
+    track.parameters["kfUnbiasIntRelCollLcio"] = 'KFUnbiasIntRelations'
+    track.parameters["kfGblUnbiasResRelCollLcio"] = 'KFGblUnbiasResRelations'
+    track.parameters["kfHitInfoRelCollLcio"] = 'KFHitInfoRelations'
+    track.parameters["kfSwapRobustRelCollLcio"] = 'KFSwapRobustRelations'
+    track.parameters["saveHitInfo"] = 1
 
 if (not options.isData):
     track.parameters["truthTrackCollLcio"] = 'KalmanFullTracksToMCParticleRelations'

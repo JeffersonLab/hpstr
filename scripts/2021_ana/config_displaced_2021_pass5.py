@@ -24,6 +24,10 @@ base.parser.add_argument(
         help='Smear all tracks, not only truth-matched ones (requireTruthMatch = 0); '
              'needed for samples whose tracks carry no truth link, e.g. v16 prompt'
 )
+base.parser.add_argument(
+        '--hitLevel', dest='hitLevel', type=int, default=0,
+        help='Copy the per-sensor hit-level arrays and kinks onto the legs from KalmanFullTracks'
+)
 
 base.parser.add_argument(
         '--track-corrections', dest='trackCorrections', default=None,
@@ -57,7 +61,7 @@ base.parser.add_argument(
         help='MC: no z0 smearing (smearZ0 = 0), e.g. for samples simulated with the correct beamspot; default: the JSON smearing.smearZ0'
 )
 
-options = base.parser.parse_args()
+options = base.parse_2021_preselection_args()
 if options.trackCorrections is None:
     if abs(options.beamE - 3.74) < 0.05:
         options.trackCorrections = 'analysis/data/corrections/preselection_2021_pass5.json'
@@ -94,6 +98,7 @@ if not options.isData and options.sample == 'data':
 
 preselect = HpstrConf.Processor('preselect', 'PreselectAndCategorize2021')
 preselect.parameters["isData"] = 1 if ('data' in options.sample) else 0 
+base.configure_2021_svt_position(preselect, options)
 preselect.parameters["isSignal"] = 1 if ('signal' in options.sample) else 0
 preselect.parameters["isSimpSignal"] = 1 if ('simp' in options.sample) else 0
 preselect.parameters["isApSignal"] = 1 if ('ap' in options.sample) else 0
@@ -141,6 +146,7 @@ preselect.parameters["doSmearing"] = 1 if (options.smearing and not options.noSm
 preselect.parameters["smearingSeed"] = options.seed
 preselect.parameters["requireTruthMatch"] = 0 if options.smearNoTruthMatch else 1
 preselect.parameters["smearZ0"] = 0 if options.noSmearZ0 else -1
+preselect.parameters["copyHitLevel"] = options.hitLevel
 
 p.sequence = [preselect]
 

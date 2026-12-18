@@ -114,6 +114,10 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
     recoilMinHits_ = parameters.getInteger("recoilMinHits", recoilMinHits_);
     recoilMaxChi2Ndf_ = parameters.getDouble("recoilMaxChi2Ndf", recoilMaxChi2Ndf_);
     recoilMinP_ = parameters.getDouble("recoilMinP", recoilMinP_);
+    // Copy the per-sensor hit-level arrays and kinks onto the legs from trkColl_
+    copyHitLevel_ = parameters.getInteger("copyHitLevel", 0) != 0;
+    // Hit requirement for the extra tracks; < 0 = eleMinHits/posMinHits
+    extraTrackMinHits_ = parameters.getInteger("extraTrackMinHits", extraTrackMinHits_);
 
 
 
@@ -141,6 +145,15 @@ void PreselectAndCategorize2021::configure(const ParameterSet& parameters) {
 
     calTimeOffset_ = parameters.getDouble("calTimeOffset");
     isData_ = parameters.getInteger("isData") != 0;
+    const auto maskPath = parameters.getString("svtPositionMaskFile", "");
+    applySvtPositionVeto_ = parameters.getInteger("applySvtPositionVeto", 0) != 0;
+    if (!maskPath.empty()) {
+        if (!isData_) throw std::runtime_error("SVT position annotations require real data");
+        svtPositionMask_.emplace(maskPath);
+    }
+    if (applySvtPositionVeto_ && !svtPositionMask_)
+        throw std::runtime_error("applySvtPositionVeto requires svtPositionMaskFile");
+
     isSimpSignal_ = parameters.getInteger("isSimpSignal") != 0;
     isApSignal_ = parameters.getInteger("isApSignal") != 0;
     if (isSimpSignal_ || isApSignal_) isSignal_ = true;
@@ -286,10 +299,13 @@ bool PreselectAndCategorize2021::isQualityTrack(Track* trk, const Particle& pos)
     // chi2/ndf <= 20
     if (trk->getChi2Ndf() > 20.0) return false;
     
-    // n_hits
+    // n_hits: the per-charge preselection cuts by default, or an explicit override
+    int required = (extraTrackMinHits_ >= 0)
+        ? extraTrackMinHits_
+        : (trk->getCharge() < 0 ? eleMinHits_ : posMinHits_);
     int nhits = trk->getTrackerHitCount();
     if (!trk->isKalmanTrack()) nhits *= 2;
-    if (nhits < minHits_) return false;
+    if (nhits < required) return false;
     
     // p >= 0.4
     double p = trk->getP();
@@ -561,6 +577,16 @@ void PreselectAndCategorize2021::initialize(TTree* tree) {
     vertex_cf_.set_label_names(labels_vertex_cf);
 
     /* event selection after vertex selection */
+    if (applySvtPositionVeto_) event_cf_.add("svt_position", 2, -0.5, 1.5);
+    if (svtPositionMask_) {
+        svtPositionCounts_ = std::make_unique<TH2D>("svt_position_timing_h",
+            "SVT position before preselection;Mechanical position;Padded veto decision", 6, -0.5, 5.5, 2, -0.5, 1.5);
+        svtPositionCounts_->SetDirectory(nullptr);
+        const char* states[] = {"nominal", "off", "guard", "unlisted", "uncalibrated", "outside support"};
+        for (int i = 0; i < 6; ++i) svtPositionCounts_->GetXaxis()->SetBinLabel(i + 1, states[i]);
+        svtPositionCounts_->GetYaxis()->SetBinLabel(1, "keep");
+        svtPositionCounts_->GetYaxis()->SetBinLabel(2, "veto");
+    }
     event_cf_.add("single_trigger", 2, -0.5, 1.5);
     event_cf_.add("at_least_one_v0", 10, 0.0, 10.0);
     event_cf_.add("at_least_one_vertex", 10, 0.0, 10.0);
@@ -577,6 +603,7 @@ void PreselectAndCategorize2021::initialize(TTree* tree) {
     std::string trig_label = (triggerSelection_ == "pairs") ? "pairs trigger" : "single2 or 3 trigger";
     std::string no_extra_vtx_label = requireSingleVertex_ ? "N_{vtx}^{presel} < 2" : "best #chi^{2} selected";
     std::vector<std::string> labels_event_cf = {"readout", trig_label, "N_{v0}^{raw} >= 1", "N_{vtx}^{presel} >= 1", no_extra_vtx_label};
+    if (applySvtPositionVeto_) labels_event_cf.insert(labels_event_cf.begin() + 1, "SVT position veto");
     event_cf_.set_label_names(labels_event_cf);
 
     n_vertices_h_ = std::make_unique<TH2F>(
@@ -605,6 +632,17 @@ void PreselectAndCategorize2021::setFile(TFile* out_file) {
      */
     bus_.board_output<int>(output_tree_.get(), "run_number");
     bus_.board_output<int>(output_tree_.get(), "event_number");
+    if (svtPositionMask_) {
+        bus_.board_output<long>(output_tree_.get(), "event_ti_ns");
+        bus_.board_output<int>(output_tree_.get(), "svt_position_state");
+        bus_.board_output<bool>(output_tree_.get(), "svt_position_veto");
+    }
+    // Position of the event in the input tuple: unique where MC event numbers are not.
+    bus_.board_output<int>(output_tree_.get(), "input_entry");
+    // Per raw v0 candidate (from vertex collection): the signed track-momentum scale the
+    // corrections applied, omega_before / omega_after
+    bus_.board_output<std::vector<double>>(output_tree_.get(), "vtx_ele_smear_scale");
+    bus_.board_output<std::vector<double>>(output_tree_.get(), "vtx_pos_smear_scale");
     bus_.board_output<Vertex>(output_tree_.get(), "vertex");
     bus_.board_output<Particle>(output_tree_.get(), "ele");
     bus_.board_output<Particle>(output_tree_.get(), "pos");
@@ -761,8 +799,23 @@ bool PreselectAndCategorize2021::process(IEvent*) {
     // of the many early returns below ends up rejecting the event.
     bus_.set("run_number", run_number);
     bus_.set("event_number", eh.getEventNumber());
+    bus_.set("input_entry", ++input_entry_);
 
     event_cf_.begin_event();
+    if (svtPositionMask_) {
+        const auto time = eh.getEventTime();
+        const auto decision = svtPositionMask_->classify(run_number, time);
+        const auto state = static_cast<int>(decision.state);
+        bus_.set("event_ti_ns", time);
+        bus_.set("svt_position_state", state);
+        bus_.set("svt_position_veto", decision.veto);
+        svtPositionCounts_->Fill(state, decision.veto);
+        if (applySvtPositionVeto_) {
+            event_cf_.apply("svt_position", !decision.veto);
+            event_cf_.fill_nm1("svt_position", !decision.veto);
+            if (decision.veto) return true;
+        }
+    }
 
     // re-apply trigger desicion to data sample since it contains
     // other triggers within it
@@ -829,6 +882,7 @@ bool PreselectAndCategorize2021::process(IEvent*) {
         double pos_p_smear_ratio;
     };
     std::vector<PreselectedVertex> preselected_vtx;
+    std::vector<double> vtx_ele_smear_scale, vtx_pos_smear_scale;  // one entry per raw v0
     int ivtx = 0;
 
     // Orphan-positron-cluster diagnostic, aggregated over the whole event. It only takes a
@@ -871,6 +925,24 @@ bool PreselectAndCategorize2021::process(IEvent*) {
         Track ele_trk = ele.getTrack();
         Track pos_trk = pos.getTrack();
 
+        if (copyHitLevel_ && bus_.has(trkColl_)) {
+            for (Track* leg : {&ele_trk, &pos_trk}) {
+                bool found = false;
+                for (Track* trk : bus_.get<std::vector<Track*>>(trkColl_)) {
+                    if (trk->getID() == leg->getID()) {
+                        leg->copyHitLevel(*trk);
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) ++nHitLevelNoMatch_;
+                bool hasSwapRobust = false;
+                for (int l = 0; l < 14; ++l)
+                    if (leg->getSwapGain(l) > -998.f || leg->getLooDz0(l) > -998.f) hasSwapRobust = true;
+                if (found && !hasSwapRobust) ++nNoSwapRobust_;
+            }
+        }
+
         // cache z0 before any corrections (used to recompute isolation significance)
         double ele_z0_raw = ele_trk.getZ0();
         double pos_z0_raw = pos_trk.getZ0();
@@ -898,6 +970,8 @@ bool PreselectAndCategorize2021::process(IEvent*) {
         // scale corrections, MC smearing. The vertex-fitted momenta follow the track momenta.
         double ele_p_smear_ratio = 1.0;
         double pos_p_smear_ratio = 1.0;
+        const double ele_omega_before = ele_trk.getOmega();
+        const double pos_omega_before = pos_trk.getOmega();
         if (corrector_) {
             auto corr = corrector_->correct({&ele_trk, &pos_trk}, {-1, +1});
             ele_p_smear_ratio = corr[0].pRatio();
@@ -907,6 +981,9 @@ bool PreselectAndCategorize2021::process(IEvent*) {
                 std::cout << "[TrackCorrector] ele ratio " << ele_p_smear_ratio << "  pos ratio " << pos_p_smear_ratio
                           << "  ele |p| " << ele_trk.getP() << "  pos |p| " << pos_trk.getP() << std::endl;
         }
+        // Recorded for every raw candidate, before the seeding requirement below can skip it.
+        vtx_ele_smear_scale.push_back(ele_trk.getOmega() != 0. ? ele_omega_before / ele_trk.getOmega() : 1.);
+        vtx_pos_smear_scale.push_back(pos_trk.getOmega() != 0. ? pos_omega_before / pos_trk.getOmega() : 1.);
         // Captured, not published -- see the PreselectedVertex comment above.
         TVector3 ele_track_p(ele_trk.getMomentum()[0], ele_trk.getMomentum()[1], ele_trk.getMomentum()[2]);
         TVector3 pos_track_p(pos_trk.getMomentum()[0], pos_trk.getMomentum()[1], pos_trk.getMomentum()[2]);
@@ -1026,6 +1103,8 @@ bool PreselectAndCategorize2021::process(IEvent*) {
 
     n_vertices_h_->Fill(vtxs.size(), preselected_vtx.size());
 
+    bus_.set("vtx_ele_smear_scale", vtx_ele_smear_scale);
+    bus_.set("vtx_pos_smear_scale", vtx_pos_smear_scale);
     bus_.set("pos_cl_min_dr", evt_pos_cl_min_dr);
     bus_.set("pos_cl_min_dr_t", evt_pos_cl_min_dr_t);
 
@@ -1366,7 +1445,7 @@ bool PreselectAndCategorize2021::process(IEvent*) {
     bus_.set("delta_y0_vtx_proj", delta_y0_vtx_proj);
 
     // set vertex object and tracks
-    bus_.set("weight", 1.);
+    bus_.set("weight", eh.getWeight());
     bus_.set("vertex", vtx);
     bus_.set("ele", ele);
     bus_.set("pos", pos);
@@ -1589,8 +1668,13 @@ bool PreselectAndCategorize2021::process(IEvent*) {
 }
 
 void PreselectAndCategorize2021::finalize() {
+    if (copyHitLevel_)
+        std::cout << "[PreselectAndCategorize2021] copyHitLevel: legs without a " << trkColl_
+                  << " track of the same ID: " << nHitLevelNoMatch_
+                  << "; matched legs without swap/robust values: " << nNoSwapRobust_ << std::endl;
     outF_->cd();
     output_tree_->Write();
+    if (svtPositionCounts_) svtPositionCounts_->Write();
     n_vertices_h_->Write();
     multivtx_chosen_chi2_h_->Write();
     multivtx_discarded_chi2_h_->Write();

@@ -1,4 +1,5 @@
 import argparse
+import os
 
 parser = argparse.ArgumentParser(description="The baseConfig options for hpstr. ")
 
@@ -23,6 +24,26 @@ parser.add_argument("-a", "--analysis", type=str, dest="analysis",
 parser.add_argument('--infile', '-i', type=str, dest="inFilename", metavar='infiles', nargs="+",
                     help="Input files, specify on or more.")
 parser.add_argument('--seed', '-s', type=int, dest='seed',metavar='seed',default=42)
+
+
+def parse_2021_preselection_args():
+    """Configure the 2021 real-data SVT position annotation and optional filter."""
+    parser.add_argument('--svt-position-mask', metavar='CSV',
+                        help='Override the installed 2021 data SVT position mask')
+    parser.add_argument('--apply-svt-position-veto', action='store_true',
+                        help='Drop events flagged by the padded SVT position veto')
+    options = parser.parse_args()
+    if (options.svt_position_mask or options.apply_svt_position_veto) and options.isData != 1:
+        parser.error('SVT position options require real data (-t 1)')
+    return options
+
+
+def configure_2021_svt_position(processor, options):
+    if processor.parameters["isData"]:
+        data_dir = os.environ.get("HPSTR_DATA") or os.path.join(os.environ["HPSTR_BASE"], "processors", "dat")
+        processor.parameters["svtPositionMaskFile"] = options.svt_position_mask or os.path.join(
+            data_dir, "svt_position_2021_v2.csv")
+        processor.parameters["applySvtPositionVeto"] = int(options.apply_svt_position_veto)
 
 
 #options = parser.parse_args()

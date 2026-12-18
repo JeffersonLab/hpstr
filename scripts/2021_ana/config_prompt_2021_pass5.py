@@ -60,7 +60,7 @@ base.parser.add_argument(
         help='MC: no z0 smearing (smearZ0 = 0), e.g. for samples simulated with the correct beamspot; default: the JSON smearing.smearZ0'
 )
 
-options = base.parser.parse_args()
+options = base.parse_2021_preselection_args()
 if options.trackCorrections is None:
     if abs(options.beamE - 3.74) < 0.05:
         options.trackCorrections = 'analysis/data/corrections/preselection_2021_pass5.json'
@@ -97,6 +97,7 @@ if not options.isData and options.sample == 'data':
 
 preselect = HpstrConf.Processor('preselect', 'PreselectAndCategorize2021')
 preselect.parameters["isData"] = 1 if ('data' in options.sample) else 0 
+base.configure_2021_svt_position(preselect, options)
 preselect.parameters["isSignal"] = 1 if ('signal' in options.sample) else 0
 preselect.parameters["isSimpSignal"] = 1 if ('simp' in options.sample) else 0
 preselect.parameters["isApSignal"] = 1 if ('ap' in options.sample) else 0
