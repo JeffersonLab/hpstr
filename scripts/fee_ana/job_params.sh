@@ -166,3 +166,31 @@ load_job_params() {
 job_exists() {
   [[ -n "${JOB_OUTPUT_DIR[${1:-}]:-}" ]]
 }
+
+# ============================================================================
+# FitV12 FEE validation: data with the FitV12 momentum-scale model, MC with the common curvature smearing
+# (analysis/data/corrections/fee_2021_{3p74,1p92}_v12.json; no run-by-run or hit-pattern scale).
+# track = raw, track_smeared = corrected (data) / smeared (MC). 3.74 GeV data: every 10th pass6_v9 FEE skim.
+# MC: beam-pres re-reconstruction, x1.0 hit smearing at 3.74 GeV, x0.75 at 1.92 GeV.
+# ============================================================================
+FEE_V12_OUT="/sdf/data/hps/physics2021/fee_ana/v12"
+JOB_FILE_LISTS["fee_v12_data_3p74"]="${LISTS_3P74_DIR}/feeskims_pass6_v9_every10.list"
+JOB_SAMPLE["fee_v12_data_3p74"]="data"
+JOB_OUTPUT_DIR["fee_v12_data_3p74"]="${FEE_V12_OUT}/3p74/data_pass6_v9"
+JOB_HPSTR_CONFIG["fee_v12_data_3p74"]="anaFeeSmearing_3p74_cfg.py"
+JOB_EXTRA_ARGS["fee_v12_data_3p74"]="--track-corrections analysis/data/corrections/fee_2021_3p74_v12.json --no-hit-pattern-scale"
+JOB_FILE_LISTS["fee_v12_mc_3p74"]="${MC_LISTS_3P74_DIR}/beam_rerecon_smearonly.list"
+JOB_SAMPLE["fee_v12_mc_3p74"]="sim_bkgd"
+JOB_OUTPUT_DIR["fee_v12_mc_3p74"]="${FEE_V12_OUT}/3p74/beam_rerecon_smearonly"
+JOB_HPSTR_CONFIG["fee_v12_mc_3p74"]="anaFeeSmearing_3p74_cfg.py"
+JOB_EXTRA_ARGS["fee_v12_mc_3p74"]="--track-corrections analysis/data/corrections/fee_2021_3p74_v12.json --no-hit-pattern-scale"
+JOB_FILE_LISTS["fee_v12_data_1p92"]="${LISTS_1P92_DIR}/data.list"
+JOB_SAMPLE["fee_v12_data_1p92"]="data"
+JOB_OUTPUT_DIR["fee_v12_data_1p92"]="${FEE_V12_OUT}/1p92/data"
+JOB_HPSTR_CONFIG["fee_v12_data_1p92"]="anaFeeSmearing_1p92_cfg.py"
+JOB_EXTRA_ARGS["fee_v12_data_1p92"]="--track-corrections analysis/data/corrections/fee_2021_1p92_v12.json --no-hit-pattern-scale"
+JOB_FILE_LISTS["fee_v12_mc_1p92"]="${MC_LISTS_1P92_DIR}/beam_rerecon_smear0p75.list"
+JOB_SAMPLE["fee_v12_mc_1p92"]="sim_bkgd"
+JOB_OUTPUT_DIR["fee_v12_mc_1p92"]="${FEE_V12_OUT}/1p92/beam_rerecon_smear0p75"
+JOB_HPSTR_CONFIG["fee_v12_mc_1p92"]="anaFeeSmearing_1p92_cfg.py"
+JOB_EXTRA_ARGS["fee_v12_mc_1p92"]="--track-corrections analysis/data/corrections/fee_2021_1p92_v12.json --no-hit-pattern-scale"

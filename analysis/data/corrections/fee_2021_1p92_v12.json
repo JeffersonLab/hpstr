@@ -1,0 +1,37 @@
+{
+    "_doc": "FeeAnaProcessor, 1.92 GeV (scripts/fee_ana/anaFeeSmearing_1p92_cfg.py --track-corrections): the FitV12 data momentum-scale model and the common MC curvature smearing of preselection_2021_pass5_1p92.json (sigma_omega 1.373e-6 top / 0.961e-6 bottom per mm, flat), no run-by-run scale, no z0 smearing. Use with --no-hit-pattern-scale. track_smeared = corrected (data) / smeared (MC); track = raw.",
+    "momentumScale": {
+        "model": {
+            "a": {
+                "top_ele": -0.021819464068546957,
+                "top_pos": -0.011743105422998168,
+                "bot_ele": -0.0014063355071041173,
+                "bot_pos": -0.02020059612091618
+            },
+            "b": {
+                "top_ele": -0.0034609673672387764,
+                "top_pos": 0.033123183637950526,
+                "bot_ele": -0.00737428262458506,
+                "bot_pos": 0.018290327797132022
+            },
+            "d": {
+                "top_ele": -0.31566693015874225,
+                "top_pos": 0.0,
+                "bot_ele": -1.9876407357964645,
+                "bot_pos": 0.0
+            },
+            "tanLambdaRef": 0.03,
+            "bRefBeamE": 3.742,
+            "beamE": 1.92,
+            "tanLambdaForm": "pscale"
+        }
+    },
+    "smearing": {
+        "cfg": "analysis/data/smearing/fee_fitv11_smearing_2021_3p74.json",
+        "smearingFactor": 1.0,
+        "smearOmega": true,
+        "variable": "tanLambda",
+        "requireTruthMatch": false,
+        "smearZ0": false
+    }
+}

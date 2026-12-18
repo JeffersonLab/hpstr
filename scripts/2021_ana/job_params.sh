@@ -309,6 +309,125 @@ for _piece in "${LHE_SLICE_PIECES[@]}"; do
 done
 unset _piece _sel _job
 
+# Momentum-scale study (HPS_momentum_scale_calibration_plan.md): fully resolved tridents. Same prompt
+# selection and TrackCorrector JSON as the physics jobs (MC smeared), but no psum cut and recoil-electron
+# candidates saved. Data: 1% list, raw momenta: pinned to preselection_2021_pass5_noMscale.json (the default applies the FitV12 scale).
+for _piece in tritrig_incl tritrig_m50 tritrig_m100; do
+  _job="mscale_trident_${_piece}"
+  JOB_FILE_LISTS["${_job}"]="${LHE_SLICES_DIR}/${_piece}.list"
+  JOB_SAMPLE["${_job}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/mscale_trident/${_piece}"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_job}"]="--smearing --psum-cut -1 --save-recoil --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+done
+unset _piece _job
+JOB_FILE_LISTS["mscale_trident_data_1pc"]="${DATA_LISTS_DIR}/data_1pc.txt"
+JOB_SAMPLE["mscale_trident_data_1pc"]="data"
+JOB_OUTPUT_DIR["mscale_trident_data_1pc"]="${LHE_OUTPUT_BASE}/mscale_trident/data_1pc"
+JOB_HPSTR_CONFIG["mscale_trident_data_1pc"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["mscale_trident_data_1pc"]="--psum-cut -1 --save-recoil --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+# 1.92 GeV (run 14629, field scaled with the beam energy): data = merged moller-run tuples; MC = pass5_v9_1pt92GeV
+# trigSingles tritrig, hadd'ed 50 tuples per input (inputs/tritrig_1p92). Same pass5 TrackCorrector JSON, MC smeared.
+JOB_FILE_LISTS["mscale_trident_data_1p92"]="${DATA_LISTS_DIR}/data_14629_1p92.txt"
+JOB_SAMPLE["mscale_trident_data_1p92"]="data"
+JOB_OUTPUT_DIR["mscale_trident_data_1p92"]="${LHE_OUTPUT_BASE}/mscale_trident/data_1p92"
+JOB_HPSTR_CONFIG["mscale_trident_data_1p92"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["mscale_trident_data_1p92"]="--psum-cut -1 --save-recoil --beam-energy 1.92 --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+JOB_FILE_LISTS["mscale_trident_tritrig_1p92"]="${MC_LISTS_DIR}/tritrig_1p92_mscale.list"
+JOB_SAMPLE["mscale_trident_tritrig_1p92"]="sim_bkgd"
+JOB_OUTPUT_DIR["mscale_trident_tritrig_1p92"]="${LHE_OUTPUT_BASE}/mscale_trident/tritrig_1p92"
+JOB_HPSTR_CONFIG["mscale_trident_tritrig_1p92"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["mscale_trident_tritrig_1p92"]="--smearing --psum-cut -1 --save-recoil --beam-energy 1.92 --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+# Nominal at 1.92 GeV: x1.0 hit smearing and NO curvature smearing, which matches data and is effectively x0.75 hits plus
+# the 3.74 GeV omega smearing (the x0.75 Moller MC gets the 3.74 sigma_omega offline to match).
+JOB_FILE_LISTS["mscale_trident_tritrig_1p92_nosmear"]="${MC_LISTS_DIR}/tritrig_1p92_mscale.list"
+JOB_SAMPLE["mscale_trident_tritrig_1p92_nosmear"]="sim_bkgd"
+JOB_OUTPUT_DIR["mscale_trident_tritrig_1p92_nosmear"]="${LHE_OUTPUT_BASE}/mscale_trident/tritrig_1p92_nosmear"
+JOB_HPSTR_CONFIG["mscale_trident_tritrig_1p92_nosmear"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["mscale_trident_tritrig_1p92_nosmear"]="--psum-cut -1 --save-recoil --beam-energy 1.92 --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+
+# Cross-check: the same trident inputs through the DISPLACED config (UnconstrainedV0Vertices_KF, vertex-fitted momenta,
+# displaced selection: >=10 hits on both tracks, vertex chi2 cut on); same lists, smearing and raw-momentum JSON as above.
+for _src in tritrig_incl tritrig_m50 tritrig_m100 data_1pc data_1p92 tritrig_1p92_nosmear; do
+  _job="mscale_trident_disp_${_src}"
+  JOB_FILE_LISTS["${_job}"]="${JOB_FILE_LISTS["mscale_trident_${_src}"]}"
+  JOB_SAMPLE["${_job}"]="${JOB_SAMPLE["mscale_trident_${_src}"]}"
+  JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/mscale_trident_displaced/${_src}"
+  JOB_HPSTR_CONFIG["${_job}"]="config_displaced_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_job}"]="${JOB_EXTRA_ARGS["mscale_trident_${_src}"]}"
+done
+unset _src _job
+
+# Momentum-scale validation with the FitV12 corrections applied in hpstr (fully resolved tridents and V0 psum, data vs
+# tritrig + WAB). Prompt selection, no psum cut, recoil-electron candidates saved. Track corrections are the --beam-energy
+# defaults (preselection_2021_pass5.json at 3.74 GeV, preselection_2021_pass5_1p92.json at 1.92 GeV; data scale + common
+# MC curvature smearing). Data also run uncorrected (_raw, preselection_2021_pass5_noMscale.json) for before/after.
+# MC: merged v2rad lists (mc_lists/pass5/lhe_slices_3pt74_v2rad, lhe_1pt92_v2rad; stitching in their READMEs); simulated with
+# the correct beamspot, so no z0 smearing (--no-smear-z0).
+MSCALE_V12_OUT="${LHE_OUTPUT_BASE}/mscale_v12"
+MSCALE_V12_ARGS="--psum-cut -1 --save-recoil"
+for _e in 3p74 1p92; do
+  if [[ ${_e} == 3p74 ]]; then _list="${DATA_LISTS_DIR}/data_1pc.txt"; _eargs=""
+  else _list="${DATA_LISTS_DIR}/data_14629_1p92.txt"; _eargs=" --beam-energy 1.92"; fi
+  for _v in "" _raw; do
+    _job="mscale_v12_data_${_e}${_v}"
+    JOB_FILE_LISTS["${_job}"]="${_list}"
+    JOB_SAMPLE["${_job}"]="data"
+    JOB_OUTPUT_DIR["${_job}"]="${MSCALE_V12_OUT}/data_${_e}${_v}"
+    JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+    JOB_EXTRA_ARGS["${_job}"]="${MSCALE_V12_ARGS}${_eargs}"
+    [[ -n ${_v} ]] && JOB_EXTRA_ARGS["${_job}"]+=" --track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+  done
+done
+for _piece in tritrig_incl tritrig_m50 tritrig_m100 tritrig_m200 tritrig_m300 wab_central wab_m50 wab_m100 wab_m200 wab_m300; do
+  _job="mscale_v12_${_piece}_3p74"
+  JOB_FILE_LISTS["${_job}"]="${MC_LISTS_DIR}/lhe_slices_3pt74_v2rad/${_piece}.list"
+  JOB_SAMPLE["${_job}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_job}"]="${MSCALE_V12_OUT}/${_piece}_3p74"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_job}"]="--smearing --no-smear-z0 ${MSCALE_V12_ARGS}"
+done
+for _proc in tritrig wab; do
+  _job="mscale_v12_${_proc}_1p92"
+  JOB_FILE_LISTS["${_job}"]="${MC_LISTS_DIR}/lhe_1pt92_v2rad/${_proc}.list"
+  JOB_SAMPLE["${_job}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_job}"]="${MSCALE_V12_OUT}/${_proc}_1p92"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_job}"]="--smearing --no-smear-z0 ${MSCALE_V12_ARGS} --beam-energy 1.92"
+done
+# Same MC without curvature smearing (_nosmear), to measure the curvature smearing each probe wants offline from the stored omega.
+for _job in $(printf '%s\n' "${!JOB_EXTRA_ARGS[@]}" | grep -E '^mscale_v12_(tritrig|wab)_' | grep -v _nosmear); do
+  _ns="${_job}_nosmear"
+  JOB_FILE_LISTS["${_ns}"]="${JOB_FILE_LISTS["${_job}"]}"
+  JOB_SAMPLE["${_ns}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_ns}"]="${JOB_OUTPUT_DIR["${_job}"]}_nosmear"
+  JOB_HPSTR_CONFIG["${_ns}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_ns}"]="${JOB_EXTRA_ARGS["${_job}"]/--smearing/--no-smearing}"
+done
+unset _ns
+unset _e _v _list _eargs _piece _proc _job
+
+# 10% pass5_v9 data through the prompt selection with the FitV12 data momentum scale: the --beam-energy 3.74 default
+# corrections (analysis/data/corrections/preselection_2021_pass5.json); nominal options otherwise (psum cut 2.8 GeV).
+JOB_FILE_LISTS["data_10pc_prompt_v12"]="${DATA_LISTS_DIR}/data_10pc.txt"
+JOB_SAMPLE["data_10pc_prompt_v12"]="data"
+JOB_OUTPUT_DIR["data_10pc_prompt_v12"]="${LHE_OUTPUT_BASE}/nominal/prompt/data_10pc_v12"
+JOB_HPSTR_CONFIG["data_10pc_prompt_v12"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["data_10pc_prompt_v12"]=""
+
+# 1% pass5_v9 data through the prompt selection with and without the FitV12 data momentum scale, for the mass-shape
+# comparison; the noMscale JSON differs from the default only by the momentumScale block.
+for _v in v12 noMscale; do
+  _job="data_1pc_prompt_${_v}"
+  JOB_FILE_LISTS["${_job}"]="${DATA_LISTS_DIR}/data_1pc.txt"
+  JOB_SAMPLE["${_job}"]="data"
+  JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/nominal/prompt/data_1pc_${_v}"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+done
+JOB_EXTRA_ARGS["data_1pc_prompt_v12"]=""
+JOB_EXTRA_ARGS["data_1pc_prompt_noMscale"]="--track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+unset _v _job
+
 # Nominal pass5_v9 14272 hitSmearKill samples, same selections and output version as the slices
 for _proc in tritrig wab rad rad_recoil_fix; do
   for _sel in displaced prompt; do

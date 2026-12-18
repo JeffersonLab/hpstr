@@ -3,6 +3,10 @@ import os
 import sys
 import baseConfig as base
 
+base.parser.add_argument('--track-corrections', dest='trackCorrections', default=None,
+                         help='TrackCorrector JSON relative to HPSTR_BASE (default: the config value below)')
+base.parser.add_argument('--no-hit-pattern-scale', dest='noHitPatternScale', action='store_true',
+                         help='do not apply the per-hit_pattern data momentum scale (track_corr)')
 options = base.parser.parse_args()
 
 # Use the input file to set the output file name
@@ -86,3 +90,9 @@ p.input_files = inFilename
 p.output_files = [outFilename]
 
 p.printProcess()
+
+# command-line overrides
+if options.trackCorrections:
+    anaTrks.parameters["trackCorrectionsCfg"] = os.environ['HPSTR_BASE'] + '/' + options.trackCorrections
+if options.noHitPatternScale:
+    anaTrks.parameters["doHitPatternScale"] = 0

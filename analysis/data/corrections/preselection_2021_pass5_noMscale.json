@@ -1,0 +1,19 @@
+{
+  "_doc": "PreselectAndCategorize2021, pass5 displaced and prompt: the default before 2026-12-10, kept for jobs that need raw data momenta (momentum-scale calibration inputs) or are not at 3.74 GeV (the momentumScale model is calibrated for 3.74 GeV only). Per-run v0-projection z0 offset, z0 calibration, MC omega smearing in tanLambda bins (tool_smearing.json) with z0 smearing; no momentum-scale correction.",
+  "z0Offset": {
+    "data": "analysis/data/v0_projection_2021_v9_config.json",
+    "mc": "analysis/data/v0_projection_2021_v9_mc_14272_config.json"
+  },
+  "z0Calib": {
+    "data": "analysis/data/smearing/z0_calib_2021.json",
+    "mc": "analysis/data/smearing/z0_calib_2021_mc.json"
+  },
+  "smearing": {
+    "cfg": "analysis/data/smearing/tool_smearing.json",
+    "smearingFactor": 1.0,
+    "smearOmega": true,
+    "variable": "tanLambda",
+    "requireTruthMatch": true,
+    "smearZ0": true
+  }
+}

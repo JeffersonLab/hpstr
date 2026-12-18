@@ -72,6 +72,41 @@ TrackCorrector::TrackCorrector(const std::string& cfgFile, const Options& opts)
         if (!runScale.empty() || !meanCorr.empty())
             momentumScale_ =
                 std::make_shared<RunScaleCorrectionTool>(runScale, meanCorr, ms.value("meanCorrVariable", ""));
+        if (ms.contains("model")) {
+            const json& m = ms["model"];
+            if (!m.contains("a") || !m.contains("b"))
+                throw std::runtime_error("[TrackCorrector] momentumScale.model needs 'a' and 'b' blocks in " + cfgFile_);
+            const double bFactor = m.value("bRefBeamE", 1.0) / m.value("beamE", m.value("bRefBeamE", 1.0));
+            const char* keys[2][2] = {{"top_ele", "top_pos"}, {"bot_ele", "bot_pos"}};
+            for (int v = 0; v < 2; ++v)
+                for (int q = 0; q < 2; ++q) {
+                    if (!m["a"].contains(keys[v][q]) || !m["b"].contains(keys[v][q]))
+                        throw std::runtime_error(std::string("[TrackCorrector] momentumScale.model lacks '") + keys[v][q] +
+                                                 "' in " + cfgFile_);
+                    modelA_[v][q] = m["a"][keys[v][q]].get<double>();
+                    modelB_[v][q] = m["b"][keys[v][q]].get<double>() * bFactor;
+                    if (m.contains("d") && m["d"].contains(keys[v][q])) modelD_[v][q] = m["d"][keys[v][q]].get<double>();
+                }
+            modelTlRef_ = m.value("tanLambdaRef", 0.0);
+            if (m.contains("g")) {
+                const double eb = m.value("beamE", m.value("bRefBeamE", 0.0));
+                if (eb <= 0.) throw std::runtime_error("[TrackCorrector] momentumScale.model 'g' needs beamE in " + cfgFile_);
+                for (int v = 0; v < 2; ++v)
+                    for (int q = 0; q < 2; ++q)
+                        if (m["g"].contains(keys[v][q])) modelG_[v][q] = m["g"][keys[v][q]].get<double>();
+                modelPhiRef_ = m.value("phi0Ref", 0.0);
+                modelGPInv_ = 1. / eb;
+            }
+            const std::string tlForm = m.value("tanLambdaForm", std::string("const"));
+            if (tlForm == "pscale") {
+                const double eb = m.value("beamE", m.value("bRefBeamE", 0.0));
+                if (eb <= 0.) throw std::runtime_error("[TrackCorrector] tanLambdaForm 'pscale' needs beamE in " + cfgFile_);
+                modelDPInv_ = 1. / eb;
+            } else if (tlForm != "const") {
+                throw std::runtime_error("[TrackCorrector] unknown tanLambdaForm '" + tlForm + "' in " + cfgFile_);
+            }
+            scaleModel_ = true;
+        }
     }
 
     if (cfg.contains("smearing")) {
@@ -92,14 +127,14 @@ TrackCorrector::TrackCorrector(const std::string& cfgFile, const Options& opts)
             // Data scale corrections come only from momentumScale, never from the smearing tool.
             smearing_->setApplyMeanCorr(false);
             smearOmega_ = sm.value("smearOmega", false);
-            smearZ0_ = sm.value("smearZ0", true);
+            smearZ0_ = opts_.smearZ0 >= 0 ? opts_.smearZ0 != 0 : sm.value("smearZ0", true);
         }
     }
     applySmearing_ = smearing_ && !opts_.isData && opts_.doSmearing;
 
     // Vertex momenta follow the tracks whenever a momentum step can run. With a smearing
     // file on data the vertex is still refreshed (ratios of 1), as the preselection always did.
-    updatesVertex_ = (smearing_ && (opts_.isData || opts_.doSmearing)) || momentumScale_;
+    updatesVertex_ = (smearing_ && (opts_.isData || opts_.doSmearing)) || momentumScale_ || scaleModel_;
 }
 
 void TrackCorrector::beginEvent(int run, const std::vector<MCParticle*>* mcParticles) {
@@ -147,6 +182,27 @@ std::vector<TrackCorrector::Result> TrackCorrector::correct(const std::vector<Tr
     if (momentumScale_)
         for (std::size_t i = 0; i < tracks.size(); ++i) results[i].pScale = momentumScale_->apply(*tracks[i], run_);
 
+    if (scaleModel_) {
+        for (std::size_t i = 0; i < tracks.size(); ++i) {
+            Track* trk = tracks[i];
+            const int charge = charges.empty() ? trk->getCharge() : charges[i];
+            const int v = trk->getTanLambda() > 0 ? 0 : 1;
+            const int q = charge > 0 ? 1 : 0;
+            std::vector<double> mom = trk->getMomentum();
+            const double p = std::sqrt(mom[0] * mom[0] + mom[1] * mom[1] + mom[2] * mom[2]);
+            const double den = 1. - modelB_[v][q] * p;
+            if (p <= 0. || den <= 0.) continue;
+            const double dfac = modelDPInv_ > 0. ? p * modelDPInv_ : 1.;
+            const double a = modelA_[v][q] + modelD_[v][q] * dfac * (std::fabs(trk->getTanLambda()) - modelTlRef_) +
+                             modelG_[v][q] * p * modelGPInv_ * (trk->getPhi() - modelPhiRef_);
+            const double s = (1. + a) / den;
+            for (double& c : mom) c *= s;
+            trk->setMomentum(mom);
+            trk->setOmega(trk->getOmega() / s);
+            results[i].pScale *= s;
+        }
+    }
+
     if (applySmearing_) {
         if (smearZ0_)
             for (Track* trk : tracks) smearing_->updateWithSmearZ0(*trk);
@@ -172,6 +228,14 @@ void TrackCorrector::printConfig() const {
     std::cout << "  z0Calib      : " << (z0CalibFile_.empty() ? "off" : z0CalibFile_) << std::endl;
     std::cout << "  momentumScale: " << (momentumScale_ ? "on (data)" : "off") << std::endl;
     if (momentumScale_) momentumScale_->printConfig();
+    if (scaleModel_)
+        std::cout << "  momentumScale model (data): a top e-/e+ " << modelA_[0][0] << "/" << modelA_[0][1] << ", bot e-/e+ "
+                  << modelA_[1][0] << "/" << modelA_[1][1] << "; b' [1/GeV] top e-/e+ " << modelB_[0][0] << "/"
+                  << modelB_[0][1] << ", bot e-/e+ " << modelB_[1][0] << "/" << modelB_[1][1] << "; d (|tanL| - "
+                  << modelTlRef_ << ") top e-/e+ " << modelD_[0][0] << "/" << modelD_[0][1] << ", bot e-/e+ " << modelD_[1][0]
+                  << "/" << modelD_[1][1] << (modelDPInv_ > 0. ? " (x p/beamE)" : "") << "; g (x p/beamE, phi0 - " << modelPhiRef_
+                  << ") top e-/e+ " << modelG_[0][0] << "/" << modelG_[0][1] << ", bot e-/e+ " << modelG_[1][0] << "/" << modelG_[1][1]
+                  << std::endl;
     std::cout << "  smearing     : "
               << (!smearing_ ? "off" : applySmearing_ ? (smearOmega_ ? "on (omega" : "on (p") : "configured, not applied (")
               << (smearing_ ? std::string(smearZ0_ ? ", z0" : ", no z0") + ")" : "") << std::endl;
