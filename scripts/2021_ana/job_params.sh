@@ -395,7 +395,38 @@ for _proc in tritrig wab; do
   JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
   JOB_EXTRA_ARGS["${_job}"]="--smearing --no-smear-z0 ${MSCALE_V12_ARGS} --beam-energy 1.92"
 done
+# Same MC without curvature smearing (_nosmear), to measure the curvature smearing each probe wants offline from the stored omega.
+for _job in $(printf '%s\n' "${!JOB_EXTRA_ARGS[@]}" | grep -E '^mscale_v12_(tritrig|wab)_' | grep -v _nosmear); do
+  _ns="${_job}_nosmear"
+  JOB_FILE_LISTS["${_ns}"]="${JOB_FILE_LISTS["${_job}"]}"
+  JOB_SAMPLE["${_ns}"]="sim_bkgd"
+  JOB_OUTPUT_DIR["${_ns}"]="${JOB_OUTPUT_DIR["${_job}"]}_nosmear"
+  JOB_HPSTR_CONFIG["${_ns}"]="config_prompt_2021_pass5.py"
+  JOB_EXTRA_ARGS["${_ns}"]="${JOB_EXTRA_ARGS["${_job}"]/--smearing/--no-smearing}"
+done
+unset _ns
 unset _e _v _list _eargs _piece _proc _job
+
+# 10% pass5_v9 data through the prompt selection with the FitV12 data momentum scale: the --beam-energy 3.74 default
+# corrections (analysis/data/corrections/preselection_2021_pass5.json); nominal options otherwise (psum cut 2.8 GeV).
+JOB_FILE_LISTS["data_10pc_prompt_v12"]="${DATA_LISTS_DIR}/data_10pc.txt"
+JOB_SAMPLE["data_10pc_prompt_v12"]="data"
+JOB_OUTPUT_DIR["data_10pc_prompt_v12"]="${LHE_OUTPUT_BASE}/nominal/prompt/data_10pc_v12"
+JOB_HPSTR_CONFIG["data_10pc_prompt_v12"]="config_prompt_2021_pass5.py"
+JOB_EXTRA_ARGS["data_10pc_prompt_v12"]=""
+
+# 1% pass5_v9 data through the prompt selection with and without the FitV12 data momentum scale, for the mass-shape
+# comparison; the noMscale JSON differs from the default only by the momentumScale block.
+for _v in v12 noMscale; do
+  _job="data_1pc_prompt_${_v}"
+  JOB_FILE_LISTS["${_job}"]="${DATA_LISTS_DIR}/data_1pc.txt"
+  JOB_SAMPLE["${_job}"]="data"
+  JOB_OUTPUT_DIR["${_job}"]="${LHE_OUTPUT_BASE}/nominal/prompt/data_1pc_${_v}"
+  JOB_HPSTR_CONFIG["${_job}"]="config_prompt_2021_pass5.py"
+done
+JOB_EXTRA_ARGS["data_1pc_prompt_v12"]=""
+JOB_EXTRA_ARGS["data_1pc_prompt_noMscale"]="--track-corrections analysis/data/corrections/preselection_2021_pass5_noMscale.json"
+unset _v _job
 
 # Nominal pass5_v9 14272 hitSmearKill samples, same selections and output version as the slices
 for _proc in tritrig wab rad rad_recoil_fix; do
